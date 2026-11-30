@@ -4346,28 +4346,28 @@ function viewSup() {
     const ok = isU(v) || v === 'cuenta', body = isU(v) ? uBody() : v === 'cuenta' ? vCuenta() : `<h1>Supervisor de Automotriz</h1><div class="panel" style="max-width:560px;margin-top:14px"><div style="font-size:18px;font-weight:600;margin-bottom:6px">Actualmente panel en creación</div><div class="muted">Aquí vas a colocar tus reportes de fallas del área automotriz. Por ahora este panel no tiene funciones.</div></div>`;
     return mShell('Mantenimiento', [['inicio', 'Inicio', 0], ['cuenta', 'Mi cuenta', 0]], ok ? (isU(v) ? v : 'cuenta') : 'inicio', body, u);
   }
-  const VS = ['recv', 'ots', 'plan', 'nuevo', 'pedidos', 'legacy', 'malm', 'stats', 'cuenta']; if (!isU(v) && !VS.includes(v)) v = 'recv';
+  const VS = ['recv', 'ots', 'plan', 'nuevo', 'pedidos', 'servicios', 'legacy', 'malm', 'stats', 'cuenta']; if (!isU(v) && !VS.includes(v)) v = 'recv';
   const rep = S.mant.filter(isFalla), open = rep.filter(r => r.state === 'enviada').sort((a, b) => b.ts - a.ts);
   const ots = rep.filter(r => r.ot && OTST.includes(r.state)).sort((a, b) => (b.ot.ts || 0) - (a.ot.ts || 0)), run = ots.filter(r => r.state !== 'terminada');
   const leg = S.mant.filter(r => r.pedido && ['pedido', 'gerente', 'contaduria', 'cobranza'].includes(r.state)).sort(tsDesc);
-  const body = isU(v) ? uBody() : v === 'cuenta' ? vCuenta() : v === 'malm' ? vMalm() : v === 'stats' ? tiStats() : v === 'nuevo' ? mantNewForm() : v === 'plan' ? planSupBody() : v === 'pedidos' ? pedSupBody() : v === 'legacy' ? legacyGrid(leg, 'sup') : v === 'ots'
+  const body = isU(v) ? uBody() : v === 'cuenta' ? vCuenta() : v === 'malm' ? vMalm() : v === 'stats' ? tiStats() : v === 'nuevo' ? mantNewForm() : v === 'plan' ? planSupBody() : v === 'pedidos' ? pedSupBody() : v === 'servicios' ? pedSupBody(true) : v === 'legacy' ? legacyGrid(leg, 'sup') : v === 'ots'
     ? `<div class="between"><div><h1>Órdenes de trabajo</h1><p class="sub">Cada orden es el método para resolver un reporte de falla. Cuando el trabajo esté listo, pulsa <b>Terminar orden</b>.</p></div><button class="btn" data-act="refresh">Actualizar</button></div>${otSections(ots, 'sup')}`
     : `<div class="between"><div><h1>Reportes de fallas por atender</h1><p class="sub">Elige un reporte y crea su <b>orden de trabajo</b>: quién lo hace, qué se repara y cómo se resuelve.</p></div><button class="btn" data-act="refresh">Actualizar</button></div><div class="stats"><div class="stat"><b>${open.length}</b><span>Por atender</span></div><div class="stat"><b>${run.length}</b><span>Órdenes en curso</span></div><div class="stat"><b>${ots.length - run.length}</b><span>Terminadas</span></div></div>${fallaTable(open, 'recv')}${quienSol(rep)}`;
-  const nav = [['recv', 'Reportes por atender', open.length], ['ots', 'Órdenes de trabajo', run.length], ['plan', 'Plan de trabajo', plSupBadge()], ['nuevo', 'Crear reporte de falla', 0], ['pedidos', 'Solicitudes de pedido', S.ped.filter(p => p.uid === u.id && ['pd_aprob', 'pd_rech', 'pd_comprado'].includes(p.state)).length], ...(leg.length ? [['legacy', 'Pedidos anteriores', leg.length]] : []), ['malm', 'Almacén de mantenimiento', 0], ['stats', 'Estadísticas', 0], ['cuenta', 'Mi cuenta', 0]];
+  const nav = [['recv', 'Reportes por atender', open.length], ['ots', 'Órdenes de trabajo', run.length], ['plan', 'Plan de trabajo', plSupBadge()], ['nuevo', 'Crear reporte de falla', 0], ['pedidos', 'Solicitudes de pedido', pdBadgeSup(false)], ['servicios', 'Trabajo externo', pdBadgeSup(true)], ...(leg.length ? [['legacy', 'Pedidos anteriores', leg.length]] : []), ['malm', 'Almacén de mantenimiento', 0], ['stats', 'Estadísticas', 0], ['cuenta', 'Mi cuenta', 0]];
   return mShell('Mantenimiento', nav, isU(v) ? v : v, body, u);
 }
 
 /* ---------- Panel del Gerente de Mantenimiento ---------- */
 function viewGer() {
   const u = cur(); let v = ui.view;
-  const VS = ['rep', 'ots', 'planes', 'nuevo', 'pedidos', 'legacy', 'malm', 'stats', 'cuenta']; if (!isU(v) && !VS.includes(v)) v = 'rep';
+  const VS = ['rep', 'ots', 'planes', 'nuevo', 'pedidos', 'servicios', 'legacy', 'malm', 'stats', 'cuenta']; if (!isU(v) && !VS.includes(v)) v = 'rep';
   const rep = S.mant.filter(isFalla).sort((a, b) => b.ts - a.ts), ots = rep.filter(r => r.ot && OTST.includes(r.state)).sort((a, b) => (b.ot.ts || 0) - (a.ot.ts || 0));
   const run = ots.filter(r => r.state !== 'terminada'), nosign = ots.filter(r => !r.ot.firmaGer);
   const leg = S.mant.filter(r => r.pedido && ['gerente', 'contaduria', 'cobranza'].includes(r.state)).sort(tsDesc), pend = leg.filter(r => r.state !== 'cobranza');
-  const body = isU(v) ? uBody() : v === 'cuenta' ? vCuenta() : v === 'malm' ? vMalm() : v === 'stats' ? vG1Stats() : v === 'nuevo' ? mantNewForm() : v === 'planes' ? planGerBody() : v === 'pedidos' ? pedGerBody() : v === 'legacy' ? legacyGrid(leg, 'ger') : v === 'ots'
+  const body = isU(v) ? uBody() : v === 'cuenta' ? vCuenta() : v === 'malm' ? vMalm() : v === 'stats' ? vG1Stats() : v === 'nuevo' ? mantNewForm() : v === 'planes' ? planGerBody() : v === 'pedidos' ? pedGerBody() : v === 'servicios' ? pedGerBody(true) : v === 'legacy' ? legacyGrid(leg, 'ger') : v === 'ots'
     ? `<div class="between"><div><h1>Órdenes de trabajo</h1><p class="sub">Las órdenes que asignan tus supervisores. Puedes ver la planilla y poner tu firma de visto bueno.</p></div><button class="btn" data-act="refresh">Actualizar</button></div>${otSections(ots, 'ger')}`
     : `<div class="between"><div><h1>Reportes de fallas</h1><p class="sub">Todo lo que se ha reportado, con quién lo reportó y en qué va cada uno.</p></div><button class="btn" data-act="refresh">Actualizar</button></div><div class="stats"><div class="stat"><b>${rep.filter(r => r.state === 'enviada').length}</b><span>Por atender</span></div><div class="stat"><b>${run.length}</b><span>Órdenes en curso</span></div><div class="stat"><b>${ots.length - run.length}</b><span>Resueltas</span></div></div>${fallaTable(rep, 'all')}${quienSol(rep)}`;
-  const nav = [['rep', 'Reportes de fallas', rep.filter(r => r.state === 'enviada').length], ['ots', 'Órdenes de trabajo', nosign.length], ['planes', 'Planes de trabajo', plGerBadge()], ['nuevo', 'Crear reporte de falla', 0], ['pedidos', 'Solicitudes de pedido', S.ped.filter(p => p.state === 'pd_comprado').length], ...(leg.length ? [['legacy', 'Pedidos anteriores', pend.length]] : []), ['malm', 'Almacén de mantenimiento', 0], ['stats', 'Estadísticas', 0], ['cuenta', 'Mi cuenta', 0]];
+  const nav = [['rep', 'Reportes de fallas', rep.filter(r => r.state === 'enviada').length], ['ots', 'Órdenes de trabajo', nosign.length], ['planes', 'Planes de trabajo', plGerBadge()], ['nuevo', 'Crear reporte de falla', 0], ['pedidos', 'Solicitudes de pedido', pdBadgeGer(false)], ['servicios', 'Trabajo externo', pdBadgeGer(true)], ...(leg.length ? [['legacy', 'Pedidos anteriores', pend.length]] : []), ['malm', 'Almacén de mantenimiento', 0], ['stats', 'Estadísticas', 0], ['cuenta', 'Mi cuenta', 0]];
   return mShell('Gerencia de Mantenimiento', nav, v, body, u);
 }
 
@@ -4484,7 +4484,7 @@ const pdHist = (p, a) => { p.hist = p.hist || []; p.hist.push({ ts: Date.now(), 
 
 /* ---------- Formularios: pedido rápido y compra ---------- */
 function pdRow(compra, i) {
-  return `<tr><td>${i}</td><td><input name="d" placeholder="¿Qué se necesita?"></td><td style="width:78px"><input name="c" type="number" min="0" step="any" data-chg="pdcalc"></td><td style="width:84px"><input name="m" placeholder="un."></td>${compra ? '<td style="width:100px"><input name="pu" type="number" min="0" step="any" data-chg="pdcalc" placeholder="$"></td><td class="pdt" style="width:96px">$0,00</td>' : ''}</tr>`;
+  return `<tr><td>${i}</td><td><input name="d" placeholder="¿Qué se necesita?"></td><td style="width:78px"><input name="c" type="number" min="0" step="any" data-chg="pdcalc"></td><td style="width:84px"><input name="m" placeholder="un."></td></tr>`;
 }
 function pdForm(tipo, ref) {
   if (needFirma()) return;
@@ -4493,11 +4493,10 @@ function pdForm(tipo, ref) {
     <div class="ot-h">${OT_GEAR}<div><b>${c ? 'SOLICITUD DE COMPRA' : 'SOLICITUD DE PEDIDO RÁPIDO'}</b><small>MANTENIMIENTO · GANADERÍA INDUSTRIAL LOS ANDES, C.A.</small></div><div class="ot-no">NUEVA</div></div>
     <div class="ot-g"><div><div class="ot-k"><span>Fecha</span><b>${dateEs(today)}</b></div><div class="ot-k"><span>Área / Departamento</span><b>${esc(u.dept || '—')}</b></div><div class="ot-k"><span>Solicitante</span><b>${esc(dn(u))}</b></div>${r ? `<div class="ot-k"><span>Orden de trabajo</span><b>${esc(r.ot ? r.ot.no : '')} · ${esc(r.place)}</b></div>` : ''}</div>
       <div><div style="margin:2px 0 6px"><span style="color:#667085;font-size:12px">Prioridad</span><div class="ot-in"><label class="chk"><input type="radio" name="prio" value="Normal" checked>Normal</label><label class="chk"><input type="radio" name="prio" value="Urgente">Urgente</label></div></div><label style="display:block">Se necesita para el día (opcional)<input type="date" name="req" min="${today}"></label>${c ? '<label style="display:block;margin-top:6px">Proveedor sugerido (opcional)<input type="text" name="prov" placeholder="Ej.: Ferretería El Tornillo"></label>' : ''}</div></div>
-    <div class="ot-s"><h4>Qué se necesita</h4><div style="overflow-x:auto"><table><thead><tr><th style="width:36px">#</th><th>Descripción</th><th>Cant.</th><th>Unidad</th>${c ? '<th>P. unit. ($)</th><th>Total</th>' : ''}</tr></thead><tbody id="pdit">${[1, 2, 3].map(i => pdRow(c, i)).join('')}</tbody></table></div><button type="button" class="btn sm" style="margin-top:8px" data-act="pdaddi" data-c="${c ? 1 : ''}">+ Añadir ítem</button>
-      <div style="margin-top:10px">${c ? '<div style="text-align:right;font-size:15px"><b>Total general: <span id="pdtot">$0,00</span></b></div>' : '<label style="display:block;max-width:260px;margin-left:auto">Costo estimado total ($)<input type="number" name="total" min="0" step="any" required data-chg="pdcalc"></label>'}
-      <div id="pdnote" class="small" style="text-align:right;margin-top:4px;color:#667085"></div></div></div>
+    <div class="ot-s"><h4>Qué se necesita</h4><div style="overflow-x:auto"><table><thead><tr><th style="width:36px">#</th><th>Descripción</th><th>Cant.</th><th>Unidad</th></tr></thead><tbody id="pdit">${[1, 2, 3].map(i => pdRow(c, i)).join('')}</tbody></table></div><button type="button" class="btn sm" style="margin-top:8px" data-act="pdaddi" data-c="${c ? 1 : ''}">+ Añadir ítem</button>
+      <div class="small" style="margin-top:8px;color:#667085">Sin precios: compras los registra al revisar la solicitud.</div></div></div>
     <div class="ot-s"><h4>${c ? 'Justificación' : 'Motivo'}</h4><textarea name="just" rows="3" required placeholder="${c ? '¿Para qué se necesita y por qué es importante comprarlo?' : '¿Por qué se necesita con urgencia?'}"></textarea><label style="display:block;margin-top:8px">Observaciones (opcional)<textarea name="obs" rows="2"></textarea></label></div>
-    <div class="ot-s"><div class="muted" style="font-size:12px">Al enviarla se estampa tu firma con la fecha y hora. La recibe la compradora; si supera ${usd(PED_LIM)}, pasa a aprobación de Alvaro Then.</div></div>
+    <div class="ot-s"><div class="muted" style="font-size:12px">Al enviarla se estampa tu firma con la fecha y hora. La recibe Richard (gerente); si la aprueba, pasa a compras.</div></div>
   </div></div><div class="modal-f"><button type="button" class="btn" data-act="close">Cancelar</button><button class="btn primary">Firmar y enviar</button></div></form></div>`);
 }
 function pdCalc() {
@@ -4542,14 +4541,14 @@ Object.assign(ACT, {
   pdpdf: t => { const p = pdFind(t); if (p) pdPdf(p); },
   pdapr: t => { const p = pdFind(t), u = cur(); if (!p || u.role !== 'compradora' || p.state !== 'pd_comp') return; if (p.total > PED_LIM) return toast('Supera ' + usd(PED_LIM) + ': debe aprobarla Alvaro Then'); askConfirm('¿Aprobar la compra de ' + usd(p.total) + '?', () => { p.comp = { by: dn(u), ts: Date.now(), dec: 'aprobada' }; p.state = 'pd_aprob'; pdHist(p, 'Aprobada por compras'); save(); closeModal(); toast('Compra aprobada: ya le llega a Richard'); render(); }, 'Aprobar'); },
   pdalv: t => { const p = pdFind(t), u = cur(); if (!p || u.role !== 'compradora' || p.state !== 'pd_comp') return; askConfirm('El monto (' + usd(p.total) + ') supera ' + usd(PED_LIM) + '. ¿Enviarla a Alvaro Then?', () => { p.comp = { by: dn(u), ts: Date.now(), dec: 'a_alvaro' }; p.state = 'pd_alvaro'; pdHist(p, 'Enviada a Alvaro Then'); save(); closeModal(); toast('Enviada a Alvaro Then'); render(); }, 'Enviar'); },
-  pdrech: t => { const p = pdFind(t), r = cur().role; if (!p || !((r === 'compradora' && p.state === 'pd_comp') || (r === 'aprobador' && p.state === 'pd_alvaro'))) return; if (r === 'aprobador' && needFirma()) return; openModal(`<div class="modal" style="max-width:480px"><form data-form="pdrech" data-id="${p.id}"><div class="modal-h"><h2 style="margin:0">Rechazar ${esc(pdNo(p))}</h2></div><div class="modal-b stack"><label>Motivo (lo verá el supervisor)<textarea name="motivo" rows="3" required></textarea></label></div><div class="modal-f"><button type="button" class="btn" data-act="close">Cancelar</button><button class="btn danger">Rechazar</button></div></form></div>`); },
+  pdrech: t => { const p = pdFind(t), r = cur().role; if (!p || !((r === 'compradora' && ['pd_comp', 'pd_rev'].includes(p.state)) || (r === 'aprobador' && p.state === 'pd_alvaro'))) return; if (r === 'aprobador' && needFirma()) return; openModal(`<div class="modal" style="max-width:480px"><form data-form="pdrech" data-id="${p.id}"><div class="modal-h"><h2 style="margin:0">Rechazar ${esc(pdNo(p))}</h2></div><div class="modal-b stack"><label>Motivo (lo verá el supervisor)<textarea name="motivo" rows="3" required></textarea></label></div><div class="modal-f"><button type="button" class="btn" data-act="close">Cancelar</button><button class="btn danger">Rechazar</button></div></form></div>`); },
   pdaprob: t => { const p = pdFind(t), u = cur(); if (!p || u.role !== 'aprobador' || p.state !== 'pd_alvaro' || needFirma()) return; askConfirm('¿Aprobar y firmar la compra de ' + usd(p.total) + '?', () => { p.alv = { by: dn(u), ts: Date.now(), dec: 'aprobada', firma: myFirma() }; p.state = 'pd_aprob'; pdHist(p, 'Aprobada por Alvaro Then'); save(); closeModal(); toast('Aprobada: se refleja a Danyeris y a Richard'); render(); }, 'Aprobar y firmar'); },
   pdbuy: t => { const p = pdFind(t); if (!p || cur().role !== 'compradora' || p.state !== 'pd_aprob') return; openModal(`<div class="modal" style="max-width:480px"><form data-form="pdbuy" data-id="${p.id}"><div class="modal-h"><h2 style="margin:0">Marcar ${esc(pdNo(p))} como comprado</h2></div><div class="modal-b stack"><label>Proveedor / agencia (opcional)<input name="prov" value="${esc(p.prov || '')}"></label><label>Monto real pagado en $ (opcional)<input name="real" type="number" min="0" step="any"></label><label>Observaciones (opcional)<textarea name="obs" rows="2"></textarea></label></div><div class="modal-f"><button type="button" class="btn" data-act="close">Cancelar</button><button class="btn primary">Ya compré</button></div></form></div>`); },
   pdgsign: t => { const p = pdFind(t), u = cur(); if (!p || u.role !== 'gerente_mant' || p.state !== 'pd_comprado' || needFirma()) return; p.ger = { by: dn(u), ts: Date.now(), firma: myFirma() }; p.state = 'pd_cerrado'; if (p.compra && !p.compra.recv) p.compra.recv = Date.now(); pdHist(p, 'Recibido y firmado por el gerente'); save(); toast('Solicitud cerrada'); render(); }
 });
 FORM.pdrech = f => {
   const p = S.ped.find(x => x.id === f.dataset.id), u = cur(), motivo = f.elements.motivo.value.trim(); if (!p || !motivo) return toast('Escribe el motivo');
-  if (u.role === 'compradora' && p.state === 'pd_comp') p.comp = { by: dn(u), ts: Date.now(), dec: 'rechazada', motivo };
+  if (u.role === 'compradora' && ['pd_comp', 'pd_rev'].includes(p.state)) p.comp = { by: dn(u), ts: Date.now(), dec: 'rechazada', motivo };
   else if (u.role === 'aprobador' && p.state === 'pd_alvaro') { const firma = myFirma(); if (!firma) return needFirma(); p.alv = { by: dn(u), ts: Date.now(), dec: 'rechazada', motivo, firma }; }
   else return;
   p.state = 'pd_rech'; pdHist(p, 'Rechazada'); save(); closeModal(); toast('Solicitud rechazada'); render();
@@ -4678,8 +4677,8 @@ function svForm(ref) {
         <label style="display:block;margin-top:6px">Agencia o cuadrilla sugerida (opcional)<input type="text" name="prov" list="dl_ag" autocomplete="off"></label><datalist id="dl_ag">${agencias().map(x => `<option value="${esc(x)}">`).join('')}</datalist></div></div>
     <div class="ot-s"><h4>Motivo</h4><textarea name="just" rows="3" required placeholder="¿Por qué se necesita contratar este trabajo?"></textarea></div>
     <div class="ot-s"><h4>Objetivos del trabajo</h4><textarea name="obj" rows="3" required placeholder="¿Qué se quiere lograr cuando termine?"></textarea></div>
-    <div class="ot-s"><h4>Costo</h4><label style="display:block;max-width:280px">Costo estimado total ($)<input type="number" name="total" min="0" step="any" required data-chg="pdcalc"></label><div id="pdnote" class="small" style="margin:4px 0 8px;color:#667085"></div><label style="display:block">Detalle del costo (opcional)<textarea name="obs" rows="2" placeholder="Ej.: mano de obra, materiales, traslado"></textarea></label></div>
-    <div class="ot-s"><div class="muted" style="font-size:12px">Al enviarla se estampa tu firma. La recibe la compradora; si supera ${usd(PED_LIM)}, pasa a aprobación de Alvaro Then. Cuando termine el servicio, registrarás tu experiencia.</div></div>
+    <div class="ot-s"><h4>Detalles</h4><div class="small" style="margin-bottom:8px;color:#667085">Sin costo: compras lo registra al revisar la solicitud.</div><label style="display:block">Detalles (opcional)<textarea name="obs" rows="2" placeholder="Ej.: mano de obra, materiales, traslado"></textarea></label></div>
+    <div class="ot-s"><div class="muted" style="font-size:12px">Al enviarla se estampa tu firma. La recibe Richard (gerente); si la aprueba, pasa a compras. Cuando termine el servicio, registrarás tu experiencia.</div></div>
   </div></div><div class="modal-f"><button type="button" class="btn" data-act="close">Cancelar</button><button class="btn primary">Firmar y enviar</button></div></form></div>`);
 }
 function svSubmit(f) {
@@ -4701,21 +4700,24 @@ function pdCard(p, mode) {
   const sv = isSrv(p), big = p.total > PED_LIM, V = p.srv || {}, ex = p.exp, eg = p.expGer;
   const its = sv ? esc(V.tipo) + ' · ' + V.nTrab + (V.nTrab === 1 ? ' trabajador' : ' trabajadores') + ' · ' + nq(V.hest) + ' d · ' + esc(V.lugar) : p.items.slice(0, 3).map(x => esc(x.desc) + ' ×' + nq(x.cant)).join(' · ') + (p.items.length > 3 ? ' · +' + (p.items.length - 3) : '');
   let a = '';
-  if (mode === 'comp' && p.state === 'pd_comp') a = (big ? `<button class="btn sm primary" data-act="pdalv" data-id="${p.id}">Enviar a Alvaro Then</button>` : `<button class="btn sm primary" data-act="pdapr" data-id="${p.id}">Aprobar ${sv ? 'servicio' : 'compra'}</button>`) + `<button class="btn sm" data-act="pdrech" data-id="${p.id}">Rechazar</button>`;
+  if (mode === 'comp' && p.state === 'pd_comp') a = `<button class="btn sm primary" data-act="pdprecio" data-id="${p.id}">${p.priced ? 'Corregir precios' : 'Registrar precios'}</button>` + (p.priced ? `<button class="btn sm primary" data-act="pdapr" data-id="${p.id}">Aprobar</button>` : '') + `<button class="btn sm" data-act="pdrech" data-id="${p.id}">Rechazar</button>`;
+  if (mode === 'comp' && p.state === 'pd_rev') a = `<label class="chk"><input type="checkbox" class="pdsel" value="${p.id}">Elegir</label>` + (big ? '<span class="pill warn">Requiere a Alvaro</span>' : `<button class="btn sm" data-act="pddir" data-id="${p.id}">Aprobar sin Alvaro</button>`) + `<button class="btn sm" data-act="pdrech" data-id="${p.id}">Rechazar</button>`;
+  if (mode === 'ger' && p.state === 'pd_ger') a = `<button class="btn sm primary" data-act="pdgapr" data-id="${p.id}">Aprobar y firmar</button><button class="btn sm" data-act="pdgrech" data-id="${p.id}">Rechazar</button>`;
+  if (mode === 'sup' && p.state === 'pd_rech' && !p.reint && cur().role === 'sup_infra') a = `<button class="btn sm primary" data-act="pdre2" data-id="${p.id}">Hacer otra solicitud</button>`;
   if (mode === 'comp' && p.state === 'pd_aprob') a = `<button class="btn sm primary" data-act="pdbuy" data-id="${p.id}">${sv ? 'Marcar como contratado' : 'Marcar como comprado'}</button>`;
   if (mode === 'comp' && p.state === 'sv_exp_comp') a = `<button class="btn sm primary" data-act="pdhist" data-id="${p.id}">Registrar en historial</button>`;
   if (mode === 'alv' && p.state === 'pd_alvaro') a = `<button class="btn sm primary" data-act="pdaprob" data-id="${p.id}">Aprobar y firmar</button><button class="btn sm" data-act="pdrech" data-id="${p.id}">Rechazar</button>`;
   if (mode === 'ger' && p.state === 'pd_comprado') a = `<button class="btn sm primary" data-act="pdgsign" data-id="${p.id}">${sv ? 'Firmar y confirmar contratación' : 'Firmar y cerrar'}</button>`;
   if (mode === 'ger' && p.state === 'sv_exp_ger') a = `<button class="btn sm primary" data-act="pdgeval" data-id="${p.id}">Evaluar y enviar a compras</button>`;
   if (mode === 'sup' && p.state === 'sv_ejec') a = `<button class="btn sm primary" data-act="pdexp" data-id="${p.id}">Registrar experiencia</button>`;
-  const info = p.state === 'pd_rech' ? `<div class="small" style="color:var(--danger,#ff5a4f)"><b>Rechazada${p.alv && p.alv.dec === 'rechazada' ? ' por Alvaro Then' : ' por compras'}:</b> ${esc((p.alv && p.alv.dec === 'rechazada' ? p.alv.motivo : p.comp && p.comp.motivo) || '')}</div>`
+  const info = p.state === 'pd_rech' ? `<div class="small" style="color:var(--danger,#ff5a4f)"><b>Rechazada ${pdRB(p)[0]}:</b> ${esc(pdRB(p)[1])}</div>`
     : p.state === 'pd_aprob' ? `<div class="small"><b>Aprobada</b> ${p.alv && p.alv.dec === 'aprobada' ? 'por Alvaro Then · ' + fp(p.alv.ts) : 'por la compradora · ' + fp(p.comp.ts)}</div>`
     : p.compra ? `<div class="small"><b>${sv ? 'Contratado' : 'Comprada'}:</b> ${fp(p.compra.ts)} por ${esc(p.compra.by)}${p.compra.prov ? ' · ' + esc(p.compra.prov) : ''}${sv && p.compra.real ? ' · ' + usd(p.compra.real) : ''}</div>` : '';
   const info2 = ex ? `<div class="small"><b>Experiencia:</b> ${svStars(ex.cal)} · ${nq(V.hest)} d estimados → ${nq(ex.hreal)} d reales${desvTxt(desv(V.hest, ex.hreal))} · Volver a contratar: ${esc(ex.recontr)}</div>` : '';
   const info3 = eg ? `<div class="small"><b>Evaluación del gerente:</b> ${svStars(eg.cal)}</div>` : '';
   return `<div class="panel stack" data-q="${esc(norm([pdNo(p), p.uname, p.dept, its, svAg(p), (p.items || []).map(x => x.desc).join(' ')].join(' ')))}"><div class="between"><div><b>${esc(pdNo(p))}</b> <span class="pill gray">${pdTipo(p)}</span>${p.prio === 'Urgente' ? ' <span class="pill danger">Urgente</span>' : ''}<div class="small">${esc(p.uname)}${p.dept ? ' · ' + esc(p.dept) : ''}${p.refInfo && p.refInfo.ot ? ' · ' + esc(p.refInfo.ot) : ''}</div></div>${pdP(p.state, p.tipo)}</div>
-  <div style="font-size:20px;font-weight:700">${usd(p.total)}${big ? ' <span class="pill warn" style="font-size:11px;vertical-align:middle">Supera ' + usd(PED_LIM) + '</span>' : ''}</div>
-  <div class="small">${its}</div>${info}${info2}${info3}${pdExtra(p, mode)}<div class="small">Enviada ${fp(p.ts)}${p.req ? (sv ? ' · Inicio previsto ' : ' · Se necesita para ') + dateEs(p.req) : ''}</div>
+  <div style="font-size:20px;font-weight:700">${pdTot(p)}${big ? ' <span class="pill warn" style="font-size:11px;vertical-align:middle">Supera ' + usd(PED_LIM) + '</span>' : ''}</div>
+  <div class="small">${its}</div>${info}${info2}${info3}${pdGA(p)}${pdExtra(p, mode)}<div class="small">Enviada ${fp(p.ts)}${p.req ? (sv ? ' · Inicio previsto ' : ' · Se necesita para ') + dateEs(p.req) : ''}</div>
   <div class="row" style="flex-wrap:wrap"><button class="btn sm" data-act="pdview" data-id="${p.id}">Ver planilla</button><button class="btn sm" data-act="pdpdf" data-id="${p.id}">PDF</button>${pdBtns(p, mode)}${a}</div></div>`;
 }
 
@@ -4793,11 +4795,12 @@ function svHistTable(rs) {
 
 /* ---------- Panel de la compradora (con servicios) ---------- */
 function viewCompra() {
-  const u = cur(); let v = ui.view; const VS = ['inbox', 'alv', 'buy', 'arr', 'srv', 'agen', 'hist', 'prec', 'gasto', 'cuenta']; if (!isU(v) && !VS.includes(v)) v = 'inbox';
-  const L = s => pdSort(S.ped.filter(p => s.includes(p.state))), inb = L(['pd_comp']), alv = L(['pd_alvaro']), buy = L(['pd_aprob']), srv = L(['sv_exp_comp', 'sv_exp_ger', 'sv_ejec']), hist = L(['pd_comprado', 'pd_cerrado', 'pd_rech']), ag = S.ped.filter(p => p.state === 'sv_hist').sort((a, b) => b.histSrv.ts - a.histSrv.ts);
+  const u = cur(); let v = ui.view; const VS = ['inbox', 'rev', 'alv', 'buy', 'arr', 'srv', 'agen', 'hist', 'prec', 'gasto', 'cuenta']; if (!isU(v) && !VS.includes(v)) v = 'inbox';
+  const L = s => pdSort(S.ped.filter(p => s.includes(p.state))), inb = L(['pd_comp']), rev = L(['pd_rev']), alv = L(['pd_alvaro']), buy = L(['pd_aprob']), srv = L(['sv_exp_comp', 'sv_exp_ger', 'sv_ejec']), hist = L(['pd_comprado', 'pd_cerrado', 'pd_rech']), ag = S.ped.filter(p => p.state === 'sv_hist').sort((a, b) => b.histSrv.ts - a.histSrv.ts);
   const H = (t, s, x) => `<div class="between"><div><h1>${t}</h1><p class="sub">${s}</p></div><div class="row" style="flex-wrap:wrap">${x || ''}<button class="btn" data-act="refresh">Actualizar</button></div></div>`;
   const G = (id, list, empty) => pdBar(id) + `<div id="${id}">${pdGrid(pdFilt(list), 'comp', list.length ? 'Ningún pedido coincide con los filtros.' : empty)}</div>`;
   const body = isU(v) ? uBody() : v === 'cuenta' ? vCuenta()
+    : v === 'rev' ? H('Aprobadas', 'Elige las que pasan de ' + usd(PED_LIM) + ' (o las que quieras) y envíalas juntas a Alvaro Then. Las de hasta ' + usd(PED_LIM) + ' puedes aprobarlas tú.', '<button class="btn primary" data-act="pdalvsel">Enviar seleccionadas a Alvaro Then</button>') + G('pd_r', rev, 'No hay solicitudes aprobadas esperando.')
     : v === 'alv' ? H('En aprobación de Alvaro Then', 'Pasan de ' + usd(PED_LIM) + ' y esperan su decisión. Se actualizan solas cuando él responde.') + G('pd_a', alv, 'No hay solicitudes esperando a Alvaro.')
     : v === 'buy' ? H('Aprobadas por comprar o contratar', 'Cuando compres o contrates, márcalas: Richard recibe el aviso.', buy.some(p => !isSrv(p)) ? '<button class="btn primary" data-act="pdlista">Lista de compras</button>' : '') + G('pd_b', buy, 'No hay compras ni contrataciones pendientes.')
     : v === 'arr' ? vPdArr()
@@ -4806,8 +4809,8 @@ function viewCompra() {
     : v === 'hist' ? H('Historial de pedidos', 'Compradas, cerradas y rechazadas.') + G('pd_h', hist, 'Aún no hay historial.')
     : v === 'prec' ? vPdPrec()
     : v === 'gasto' ? vPdGasto()
-    : H('Solicitudes por evaluar', 'Hasta ' + usd(PED_LIM) + ' las apruebas tú; si pasan de ' + usd(PED_LIM) + ', las envías a Alvaro Then.') + G('pd_i', inb, 'No hay solicitudes por evaluar.');
-  return mShell('Compras', [['inbox', 'Por evaluar', inb.length], ['alv', 'En aprobación de Alvaro', alv.length], ['buy', 'Aprobadas por comprar', buy.length], ['arr', 'Por llegar', pdLate()], ['srv', 'Servicios en curso', srv.filter(p => p.state === 'sv_exp_comp').length], ['agen', 'Historial de servicios', 0], ['hist', 'Historial de pedidos', 0], ['prec', 'Precios por artículo', 0], ['gasto', 'Gasto del mes', 0], ['cuenta', 'Mi cuenta', 0]], isU(v) ? v : v, body, u);
+    : H('Solicitudes por revisar', 'Ya las aprobó Richard. Registra los precios y apruébalas: pasan a «Aprobadas», donde eliges cuáles enviar a Alvaro Then.') + G('pd_i', inb, 'No hay solicitudes por evaluar.');
+  return mShell('Compras', [['inbox', 'Por revisar', inb.length], ['rev', 'Aprobadas', rev.length], ['alv', 'En aprobación de Alvaro', alv.length], ['buy', 'Aprobadas por comprar', buy.length], ['arr', 'Por llegar', pdLate()], ['srv', 'Servicios en curso', srv.filter(p => p.state === 'sv_exp_comp').length], ['agen', 'Historial de servicios', 0], ['hist', 'Historial de pedidos', 0], ['prec', 'Precios por artículo', 0], ['gasto', 'Gasto del mes', 0], ['cuenta', 'Mi cuenta', 0]], isU(v) ? v : v, body, u);
 }
 
 /* ---------- Compras: precios por artículo, cotizaciones, llegada, lista por proveedor, filtros, gasto y repetir pedido ---------- */
@@ -4924,6 +4927,7 @@ FORM.pdbuy = f => {
   const p = S.ped.find(x => x.id === f.dataset.id), u = cur(); if (!p || u.role !== 'compradora' || p.state !== 'pd_aprob') return;
   const ips = [...f.querySelectorAll('[name=ipu]')]; let items = null, real = parseFloat(f.elements.real.value) || 0;
   if (ips.length) { items = p.items.map((x, i) => ({ desc: x.desc, cant: x.cant, um: x.um || '', pu: parseFloat(ips[i].value) || 0 })); real = r2(items.reduce((t, x) => t + x.cant * x.pu, 0)); }
+  if (!isSrv(p) && !(f.elements.eta && f.elements.eta.value)) return toast('Indica el día en que debe llegar');
   p.compra = { by: dn(u), ts: Date.now(), prov: f.elements.prov.value.trim(), real, obs: f.elements.obs.value.trim() };
   if (items && items.some(x => x.pu > 0)) p.compra.items = items; if (f.elements.eta && f.elements.eta.value) p.compra.eta = f.elements.eta.value; if (p.cotSel) p.compra.cotId = p.cotSel;
   p.state = 'pd_comprado'; pdHist(p, 'Comprada'); save(); closeModal(); toast('Listo: se le avisa a Richard y al supervisor'); render();
@@ -4945,10 +4949,10 @@ function quienSol(rs) {
 /* ---------- Notificaciones ---------- */
 function nItems() {
   const o = nItemsBase(), u = cur(); if (!u) return o;
-  if (u.role === 'compradora') S.ped.forEach(p => { if (p.state === 'pd_comp') o.push(['pc|' + p.id + '|c', 'Nueva ' + pdTipo(p).toLowerCase() + ' de ' + p.uname, usd(p.total)]); if (p.state === 'pd_aprob') o.push(['pc|' + p.id + '|b', isSrv(p) ? 'Aprobada: falta contratar' : 'Aprobada: falta comprar', usd(p.total) + ' · ' + pdNo(p)]); if (p.state === 'sv_exp_comp') o.push(['pc|' + p.id + '|h', 'Servicio evaluado: regístralo en el historial', pdNo(p) + ' · ' + svAg(p)]); });
+  if (u.role === 'compradora') S.ped.forEach(p => { if (p.state === 'pd_comp') o.push(['pc|' + p.id + '|c', 'Nueva ' + pdTipo(p).toLowerCase() + ' de ' + p.uname, 'Ya la aprobó Richard · ' + pdNo(p)]); if (p.state === 'pd_aprob') o.push(['pc|' + p.id + '|b', isSrv(p) ? 'Aprobada: falta contratar' : 'Aprobada: falta comprar', usd(p.total) + ' · ' + pdNo(p)]); if (p.state === 'sv_exp_comp') o.push(['pc|' + p.id + '|h', 'Servicio evaluado: regístralo en el historial', pdNo(p) + ' · ' + svAg(p)]); });
   S.ped.forEach(p => { if (p.state === 'pd_comprado' && !isSrv(p) && p.compra && p.compra.eta && !p.compra.recv && p.compra.eta < todayYmd() && (u.role === 'compradora' || u.id === p.uid)) o.push(['pe|' + p.id + '|' + p.compra.eta, 'Compra atrasada: ' + pdNo(p), 'Debía llegar el ' + dateEs(p.compra.eta)]); });
   if (u.role === 'aprobador') S.ped.filter(p => p.state === 'pd_alvaro').forEach(p => o.push(['pa|' + p.id + '|a', (isSrv(p) ? 'Servicio' : 'Compra') + ' por aprobar de ' + p.uname, usd(p.total)]));
-  if (u.role === 'gerente_mant') S.ped.forEach(p => { if (p.state === 'pd_comprado') o.push(['pg|' + p.id + '|c', isSrv(p) ? 'Compras ya contrató el servicio' : 'Compras ya compró lo solicitado', pdNo(p) + ' · ' + usd(p.total)]); if (p.state === 'sv_exp_ger') o.push(['pg|' + p.id + '|e', 'Experiencia de servicio por evaluar', pdNo(p) + ' · ' + svAg(p)]); if (p.state === 'pd_aprob') o.push(['pi|' + p.id + '|a', 'Solicitud aprobada, en trámite', pdNo(p) + ' · ' + usd(p.total)]); });
+  if (u.role === 'gerente_mant') S.ped.forEach(p => { if (p.state === 'pd_ger') o.push(['pg|' + p.id + '|r', 'Nueva ' + pdTipo(p).toLowerCase() + ' por revisar', p.uname + ' · ' + pdNo(p)]); if (p.state === 'pd_comprado') o.push(['pg|' + p.id + '|c', isSrv(p) ? 'Compras ya contrató el servicio' : 'Compras ya compró lo solicitado', pdNo(p) + ' · ' + usd(p.total)]); if (p.state === 'sv_exp_ger') o.push(['pg|' + p.id + '|e', 'Experiencia de servicio por evaluar', pdNo(p) + ' · ' + svAg(p)]); if (p.state === 'pd_aprob') o.push(['pi|' + p.id + '|a', 'Solicitud aprobada, en trámite', pdNo(p) + ' · ' + usd(p.total)]); });
   if (u.role === 'sup_infra') S.ped.filter(p => p.uid === u.id).forEach(p => { if (['pd_aprob', 'pd_rech', 'pd_comprado'].includes(p.state)) o.push(['pm|' + p.id + '|' + p.state, p.state === 'pd_rech' ? 'Tu solicitud fue rechazada' : p.state === 'pd_aprob' ? 'Tu solicitud fue aprobada' : isSrv(p) ? 'Tu servicio ya fue contratado' : 'Tu solicitud ya fue comprada', pdNo(p) + ' · ' + usd(p.total)]); if (p.state === 'sv_ejec') o.push(['pe|' + p.id + '|e', 'Registra la experiencia del servicio', pdNo(p) + ' · ' + svAg(p)]); });
   if (u.role === 'gerente_mant') S.plan.filter(p => p.state === 'enviado' && !p.revisado).forEach(p => o.push(['gp|' + p.id + '|r', 'Plan de trabajo por revisar', p.uname + ' · ' + p.titulo]));
   if (u.role === 'sup_infra') S.plan.filter(p => p.uid === u.id && p.state === 'enviado' && (p.gerAdd || 0) > (p.supVisto || 0)).forEach(p => o.push(['sp|' + p.id + '|' + p.gerAdd, 'El gerente añadió trabajo a tu plan', p.titulo]));
@@ -5079,6 +5083,116 @@ function planGerBody() {
 }
 
 (async () => { try { await enter(); } catch (e) { console.error(e); render(); } })();
+
+/* ============================================================================
+   PEDIDOS · FLUJO NUEVO (30/11/2026)
+   Supervisor (Fulgencio) solo envía, sin precios → Gerente (Richard) aprueba y firma → Compras (Danyeris) registra precios y aprueba
+   → elige cuáles enviar a Alvaro Then → compra y avisa el día de llegada. Trabajo externo: mismo proceso, en su propia sección.
+   ============================================================================ */
+Object.assign(PDS, { pd_ger: ['Esperando a Richard', 'warn'], pd_comp: ['Aprobada por Richard · en compras', 'ok'], pd_rev: ['En espera · aprobada por compras', 'warn'] });
+(() => { const s = document.createElement('style'); s.textContent = '.pfgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:16px 0}.pfbox{cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:128px;justify-content:center;transition:transform .12s}.pfbox:hover{transform:translateY(-2px)}.pfbox .pfn{font-size:32px;font-weight:700;line-height:1}.pfbox.hot{border-color:#e11d2e}'; document.head.appendChild(s); })();
+const pdTot = p => p.total > 0 ? usd(p.total) : '<span class="muted" style="font-size:14px;font-weight:500">Precio por definir (compras)</span>';
+const pdRB = p => p.gApr && p.gApr.dec === 'rechazada' ? ['por Richard', p.gApr.motivo || ''] : p.alv && p.alv.dec === 'rechazada' ? ['por Alvaro Then', p.alv.motivo || ''] : ['por compras', (p.comp && p.comp.motivo) || ''];
+const pdGA = p => p.gApr && p.gApr.dec === 'aprobada' ? `<div class="small"><b>Aprobada por Richard:</b> ${fp(p.gApr.ts)}</div>` : '';
+const pdCalc0 = () => { };
+pdCalc = pdCalc0;
+const PFH = p => ['pd_cerrado', 'sv_hist'].includes(p.state) || (p.state === 'pd_rech' && ((p.gApr && p.gApr.dec === 'rechazada') || p.reint));
+const PFS = {
+  ger0: p => p.state === 'pd_ger', rich: p => p.state === 'pd_comp', esp: p => ['pd_rev', 'pd_alvaro'].includes(p.state),
+  apr: p => ['pd_aprob', 'pd_comprado', 'sv_ejec', 'sv_exp_ger', 'sv_exp_comp'].includes(p.state), rech: p => p.state === 'pd_rech' && !PFH(p),
+  grev: p => p.state === 'pd_ger', gact: p => ['pd_comprado', 'sv_exp_ger'].includes(p.state),
+  gproc: p => ['pd_comp', 'pd_rev', 'pd_alvaro', 'pd_aprob', 'sv_ejec', 'sv_exp_comp'].includes(p.state), ghist: p => ['pd_cerrado', 'sv_hist', 'pd_rech'].includes(p.state)
+};
+const pdBadgeSup = srv => S.ped.filter(p => p.uid === cur().id && !!isSrv(p) === !!srv && (PFS.rech(p) || p.state === 'sv_ejec')).length;
+const pdBadgeGer = srv => S.ped.filter(p => !!isSrv(p) === !!srv && (p.state === 'pd_ger' || PFS.gact(p))).length;
+function pdFlow(role, srv) {
+  if (ui.pfFor !== ui.view) { ui.pf = {}; ui.pfFor = ui.view; }
+  const pf = ui.pf || {}, mode = role, S0 = pf.s || '', B = pf.b || '', C = pf.c || '', sup = role === 'sup';
+  const all = S.ped.filter(p => !!isSrv(p) === !!srv && (!sup || p.uid === cur().id)), L = fn => pdSort(all.filter(fn));
+  const T = srv ? 'Trabajo externo' : 'Solicitudes de pedido', one = srv ? 'trabajo externo' : 'pedido';
+  const go = (s, b, c) => `data-act="pfgo" data-s="${s || ''}" data-b="${b || ''}" data-c="${c || ''}"`;
+  const box = (t, n, s, a, hot) => `<div class="panel pfbox${hot && n ? ' hot' : ''}" role="button" ${a}><span class="pfn">${n}</span><b>${t}</b><span class="small">${s}</span></div>`;
+  const head = (t, s, back) => `<div class="between"><div>${back ? `<button class="btn sm" ${back}>← Volver</button>` : ''}<h1>${t}</h1><p class="sub">${s}</p></div><button class="btn" data-act="refresh">Actualizar</button></div>`;
+  const grid = (list, e) => pdGrid(list, mode, e);
+  const act = L(p => !PFH(p)), hist = L(p => sup ? PFH(p) : PFS.ghist(p));
+  if (sup) {
+    if (S0 === 'env') return head('Solicitudes enviadas', 'Todo lo que has enviado y sigue en trámite.', go('')) + grid(act, 'No tienes solicitudes en trámite.');
+    if (S0 === 'hist') return head('Historial', 'Solicitudes terminadas o rechazadas definitivamente.', go('')) + grid(hist, 'Aún no hay historial.');
+    if (S0 === 'proc') {
+      const g = L(PFS.ger0), r = L(PFS.rich), c = L(p => PFS.esp(p) || PFS.apr(p) || PFS.rech(p));
+      if (B === 'ger') return head('Sin atender', 'Richard aún no las revisa.', go('proc')) + grid(g, 'No hay solicitudes sin atender.');
+      if (B === 'rich') return head('Aprobadas por Richard', 'Ya las aprobó Richard y llegan a compras.', go('proc')) + grid(r, 'No hay solicitudes en esta etapa.');
+      if (B === 'comp') {
+        const e = L(PFS.esp), a = L(PFS.apr), x = L(PFS.rech);
+        if (C === 'esp') return head('En compras · En espera', 'Compras ya las revisó; esperan la decisión final.', go('proc', 'comp')) + grid(e, 'Nada en espera.');
+        if (C === 'apr') return head('En compras · Aprobadas', 'Aprobadas: por comprar, compradas o en curso.', go('proc', 'comp')) + grid(a, 'Nada aprobado todavía.');
+        if (C === 'rech') return head('En compras · Rechazadas', 'Puedes hacer otra solicitud a partir de la rechazada.', go('proc', 'comp')) + grid(x, 'No hay rechazadas.');
+        return head('En compras', 'Elige el estado.', go('proc')) + `<div class="pfgrid">${box('En espera', e.length, 'Esperan decisión', go('proc', 'comp', 'esp'))}${box('Aprobadas', a.length, 'Aprobadas', go('proc', 'comp', 'apr'))}${box('Rechazadas', x.length, 'Puedes volver a solicitar', go('proc', 'comp', 'rech'), 1)}</div>`;
+      }
+      return head('Solicitudes en proceso', 'Dónde va cada solicitud.', go('')) + `<div class="pfgrid">${box('Sin atender', g.length, 'Richard aún no las revisa', go('proc', 'ger'))}${box('Aprobadas por Richard', r.length, 'Ya pasaron a compras', go('proc', 'rich'))}${box('En compras', c.length, 'En espera, aprobadas o rechazadas', go('proc', 'comp'), 1)}</div>`;
+    }
+    return head(T, srv ? 'Pide un trabajo externo: sin precios. Compras registra el costo.' : 'Solo describes lo que necesitas: sin precios. Compras los registra.') + `<div class="pfgrid">${box('Crear solicitud', '+', 'Nueva solicitud de ' + one, `data-act="pfnew" data-srv="${srv ? 1 : ''}"`)}${box('Solicitudes enviadas', act.length, 'Lo que sigue en trámite', go('env'))}${box('Solicitudes en proceso', act.length, 'Sin atender · aprobadas · en compras', go('proc'), 0)}${box('Historial', hist.length, 'Terminadas y rechazadas', go('hist'))}</div>`;
+  }
+  const rv = L(PFS.grev), ac = L(PFS.gact), pr = L(PFS.gproc);
+  if (S0 === 'rev') return head('Por revisar', 'Apruébalas con tu firma o recházalas con el motivo.', go('')) + grid(rv, 'No hay solicitudes por revisar.');
+  if (S0 === 'act') return head('Por firmar o evaluar', 'Compras ya compró o contrató, o hay una experiencia por evaluar.', go('')) + grid(ac, 'No hay nada por firmar ni evaluar.');
+  if (S0 === 'proc') return head('En proceso', 'Ya aprobadas por ti y en manos de compras o de Alvaro Then.', go('')) + grid(pr, 'No hay solicitudes en proceso.');
+  if (S0 === 'hist') return head('Historial', 'Cerradas y rechazadas.', go('')) + grid(hist, 'Aún no hay historial.');
+  return head(T, 'Revisas lo que envían tus supervisores. Las que apruebas pasan a compras.') + `<div class="pfgrid">${box('Por revisar', rv.length, 'Esperan tu aprobación', go('rev'), 1)}${box('Por firmar o evaluar', ac.length, 'Compradas o experiencias', go('act'), 1)}${box('En proceso', pr.length, 'En compras o con Alvaro', go('proc'))}${box('Historial', hist.length, 'Cerradas y rechazadas', go('hist'))}</div>`;
+}
+function pedSupBody(srv) { return pdFlow('sup', !!srv); }
+function pedGerBody(srv) { return pdFlow('ger', !!srv); }
+
+Object.assign(ACT, {
+  pfgo: t => { ui.pf = { s: t.dataset.s || '', b: t.dataset.b || '', c: t.dataset.c || '' }; ui.pfFor = ui.view; render(); },
+  pfnew: t => {
+    if (t.dataset.srv) return ACT.pdnew({ dataset: { tipo: 'servicio' } });
+    openModal(`<div class="modal" style="max-width:520px"><div class="modal-h"><h2 style="margin:0">¿Qué necesitas solicitar?</h2></div><div class="modal-b stack"><button class="btn" style="text-align:left;padding:14px" data-act="pdnew" data-tipo="rapido"><b>Pedido rápido</b><div class="small">Algo puntual y urgente: lista corta de lo que se necesita.</div></button><button class="btn" style="text-align:left;padding:14px" data-act="pdnew" data-tipo="compra"><b>Solicitud de compra</b><div class="small">Lista de artículos con justificación.</div></button></div><div class="modal-f"><button class="btn" data-act="close">Cancelar</button></div></div>`);
+  },
+  pdre2: t => {
+    const p = pdFind(t); if (!p || cur().role !== 'sup_infra' || p.state !== 'pd_rech') return;
+    p.reint = true; p.upd = Date.now(); pdHist(p, 'Se hizo otra solicitud a partir de esta'); save(); render();
+    if (isSrv(p)) { svForm(''); const f = $('form[data-form=pdnew]'); if (f) { const E = f.elements, v = p.srv || {}; E.stipo.value = v.tipo || ''; E.lugar.value = v.lugar || ''; E.ntrab.value = v.nTrab || ''; E.hest.value = v.hest || ''; E.just.value = p.just || ''; E.obj.value = v.obj || ''; E.prov.value = p.prov || ''; E.obs.value = p.obs || ''; } }
+    else ACT.pdrep(t);
+  },
+  pdgapr: t => { const p = pdFind(t), u = cur(); if (!p || u.role !== 'gerente_mant' || p.state !== 'pd_ger' || needFirma()) return; askConfirm('¿Aprobar y firmar ' + pdNo(p) + '? Pasa a compras.', () => { const now = Date.now(); p.gApr = { by: dn(u), ts: now, dec: 'aprobada' }; p.ger = { by: dn(u), ts: now, firma: myFirma() }; p.state = 'pd_comp'; pdHist(p, 'Aprobada y firmada por el gerente'); save(); closeModal(); toast('Aprobada: ya le llega a Danyeris'); render(); }, 'Aprobar y firmar'); },
+  pdgrech: t => { const p = pdFind(t); if (!p || cur().role !== 'gerente_mant' || p.state !== 'pd_ger') return; openModal(`<div class="modal" style="max-width:480px"><form data-form="pdgrech" data-id="${p.id}"><div class="modal-h"><h2 style="margin:0">Rechazar ${esc(pdNo(p))}</h2></div><div class="modal-b stack"><label>Motivo (lo verá el supervisor)<textarea name="motivo" rows="3" required></textarea></label></div><div class="modal-f"><button type="button" class="btn" data-act="close">Cancelar</button><button class="btn primary">Rechazar</button></div></form></div>`); },
+  pdprecio: t => {
+    const p = pdFind(t); if (!p || cur().role !== 'compradora' || p.state !== 'pd_comp') return; const sv = isSrv(p);
+    openModal(`<div class="modal" style="max-width:620px"><form data-form="pdprecio" data-id="${p.id}"><div class="modal-h"><h2 style="margin:0">Precios · ${esc(pdNo(p))}</h2></div><div class="modal-b stack">${sv ? `<div class="muted">${esc(p.srv.tipo)} · ${esc(p.srv.lugar)} · ${p.srv.nTrab} trabajador(es) · ${nq(p.srv.hest)} d</div><label>Costo del servicio ($)<input name="total" type="number" min="0" step="any" required value="${p.total || ''}"></label>` : `<div class="tw"><table><thead><tr><th>Artículo</th><th>Cantidad</th><th>Precio unit. ($)</th></tr></thead><tbody>${p.items.map(x => `<tr><td>${esc(x.desc)}</td><td>${nq(x.cant)} ${esc(x.um || '')}</td><td style="width:130px"><input type="number" name="ipu" min="0" step="any" required value="${x.pu != null ? esc(x.pu) : ''}"></td></tr>`).join('')}</tbody></table></div>`}<div class="small">Si el total pasa de ${usd(PED_LIM)}, al aprobarla la eliges en «Aprobadas» para enviarla a Alvaro Then.</div></div><div class="modal-f"><button type="button" class="btn" data-act="close">Cancelar</button><button class="btn primary">Guardar precios</button></div></form></div>`);
+  },
+  pdapr: t => { const p = pdFind(t), u = cur(); if (!p || u.role !== 'compradora' || p.state !== 'pd_comp') return; if (!p.priced) return toast('Primero registra los precios'); askConfirm('¿Aprobar ' + pdNo(p) + ' por ' + usd(p.total) + '?', () => { p.revCompra = { by: dn(u), ts: Date.now() }; p.state = 'pd_rev'; pdHist(p, 'Aprobada por compras'); save(); closeModal(); toast('Pasó a «Aprobadas»'); render(); }, 'Aprobar'); },
+  pddir: t => { const p = pdFind(t), u = cur(); if (!p || u.role !== 'compradora' || p.state !== 'pd_rev' || p.total > PED_LIM) return; askConfirm('¿Aprobar sin Alvaro (' + usd(p.total) + ')?', () => { p.comp = { by: dn(u), ts: Date.now(), dec: 'aprobada' }; p.state = 'pd_aprob'; pdHist(p, 'Aprobada por compras (dentro del límite)'); save(); closeModal(); toast('Lista para comprar: se avisa a Richard y al supervisor'); render(); }, 'Aprobar'); },
+  pdalvsel: () => {
+    const u = cur(), ids = [...document.querySelectorAll('.pdsel:checked')].map(x => x.value); if (u.role !== 'compradora') return; if (!ids.length) return toast('Elige al menos una solicitud');
+    askConfirm('¿Enviar ' + ids.length + (ids.length === 1 ? ' solicitud' : ' solicitudes') + ' a Alvaro Then?', () => { ids.forEach(id => { const p = S.ped.find(x => x.id === id); if (p && p.state === 'pd_rev') { p.comp = { by: dn(u), ts: Date.now(), dec: 'a_alvaro' }; p.state = 'pd_alvaro'; pdHist(p, 'Enviada a Alvaro Then'); } }); save(); closeModal(); toast('Enviadas a Alvaro Then'); render(); }, 'Enviar');
+  }
+});
+FORM.pdgrech = f => { const p = S.ped.find(x => x.id === f.dataset.id), u = cur(), m = f.elements.motivo.value.trim(); if (!p || u.role !== 'gerente_mant' || p.state !== 'pd_ger') return; if (!m) return toast('Escribe el motivo'); p.gApr = { by: dn(u), ts: Date.now(), dec: 'rechazada', motivo: m }; p.state = 'pd_rech'; pdHist(p, 'Rechazada por el gerente'); save(); closeModal(); toast('Solicitud rechazada'); render(); };
+FORM.pdprecio = f => {
+  const p = S.ped.find(x => x.id === f.dataset.id), u = cur(); if (!p || u.role !== 'compradora' || p.state !== 'pd_comp') return; let total;
+  if (isSrv(p)) total = r2(parseFloat(f.elements.total.value));
+  else { const ips = [...f.querySelectorAll('[name=ipu]')]; if (ips.some(i => !(parseFloat(i.value) >= 0))) return toast('Falta el precio de algún artículo'); p.items = p.items.map((x, i) => ({ ...x, pu: parseFloat(ips[i].value) })); total = r2(p.items.reduce((s, x) => s + x.cant * x.pu, 0)); }
+  if (!(total > 0)) return toast('El total debe ser mayor que cero'); p.total = total; p.priced = true; pdHist(p, 'Precios registrados: ' + usd(total)); save(); closeModal(); toast('Precios guardados'); render();
+};
+FORM.pdnew = f => {
+  const u = cur(), now = Date.now(), tipo = f.dataset.tipo, ref = f.dataset.ref || '', E = f.elements;
+  if (u.role !== 'sup_infra') return toast('Solo el supervisor puede crear solicitudes');
+  const rr = ref ? S.mant.find(x => x.id === ref) : null, just = E.just.value.trim(); let items = [], srv = null;
+  if (tipo === 'servicio') {
+    const stipo = E.stipo.value.trim(), lugar = E.lugar.value.trim(), nTrab = parseInt(E.ntrab.value, 10), hest = parseFloat(E.hest.value), obj = E.obj.value.trim();
+    if (!stipo) return toast('Indica el tipo de trabajo'); if (!lugar) return toast('Indica el lugar del trabajo'); if (!(nTrab > 0)) return toast('Indica cuántos trabajadores se necesitan'); if (!(hest > 0)) return toast('Indica el tiempo estimado en días');
+    if (!just) return toast('Escribe el motivo'); if (!obj) return toast('Escribe los objetivos del trabajo'); srv = { tipo: stipo, lugar, nTrab, hest, obj };
+  } else {
+    const ds = [...f.querySelectorAll('[name=d]')], cs = [...f.querySelectorAll('[name=c]')], ms = [...f.querySelectorAll('[name=m]')];
+    for (let i = 0; i < ds.length; i++) { const desc = ds[i].value.trim(), cant = parseFloat(cs[i].value); if (!desc && !cs[i].value) continue; if (!desc) return toast('Falta la descripción en el ítem ' + (i + 1)); if (!(cant > 0)) return toast('Indica la cantidad del ítem ' + (i + 1)); items.push({ desc, cant, um: ms[i].value.trim() }); }
+    if (!items.length) return toast('Agrega al menos un ítem'); if (!just) return toast(tipo === 'compra' ? 'Escribe la justificación' : 'Escribe el motivo');
+  }
+  const firma = myFirma(); if (!firma) return needFirma();
+  const p = { id: uid(), uid: u.id, uname: dn(u), dept: u.dept || '', org: u.role, tipo, ts: now, fecha: todayYmd(), state: 'pd_ger', ref, refInfo: rr ? { rep: cod(rr), place: rr.place, text: rr.text, ot: rr.ot ? rr.ot.no : '' } : null, prio: E.prio.value, req: E.req.value || '', prov: E.prov ? E.prov.value.trim() : '', items, total: 0, just, obs: E.obs.value.trim(), firmaSol: firma, hist: [{ ts: now, a: 'Enviada al gerente', by: dn(u) }], upd: now };
+  if (srv) p.srv = srv; S.ped.push(p); save(); closeModal(); ui.view = srv ? 'servicios' : 'pedidos'; ui.pf = { s: 'env' }; ui.pfFor = ui.view; toast('Solicitud enviada a Richard'); render();
+};
+
 </script>
 </body>
 </html>
