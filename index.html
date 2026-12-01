@@ -504,7 +504,7 @@ function snapNow() {
   const m = {};
   for (const c in COLL) for (const x of COLL[c]()) m[c + '|' + x.id] = JSON.stringify(x);
   m['settings|lockdown'] = JSON.stringify({ v: !!S.lockdown });
-  S.users.forEach(u => m['users|' + u.id] = JSON.stringify({ name: u.name, dept: u.dept, role: u.role, download: u.download !== false, full_name: u.full || '' }));
+  S.users.forEach(u => m['users|' + u.id] = JSON.stringify({ name: u.name, dept: u.dept, role: u.role0 || u.role, extra_roles: u.extra || [], download: u.download !== false, full_name: u.full || '' }));
   return m;
 }
 function merge3(b, m, t) {
@@ -567,9 +567,10 @@ function save() {
 }
 async function loadAll() {
   const itemsAll = async () => { const out = []; for (let from = 0; ; from += 1000) { const r = await SB.from('items').select('coll,id,data').order('coll').order('id').range(from, from + 999); if (r.error) return r; out.push(...r.data); if (r.data.length < 1000) break; } return { data: out, error: null }; };
+  const MYID = ui.user || (((await SB.auth.getSession()).data.session || { user: {} }).user || {}).id;
   const [p, it] = await Promise.all([SB.from('profiles').select('*'), itemsAll()]);
   if (p.error || it.error) throw (p.error || it.error);
-  S = { users: p.data.map(r => ({ id: r.id, name: r.name, dept: r.dept, role: r.role, download: r.download, full: r.full_name || '', cargo: '' })), choferes: [], dirs: [], clientes: [], depts: [], cargos: [], ticat: TICAT_FIX.slice(), docs: [], fixed: [], logs: [], msgs: [], mails: [], docinfo: [], ti: [], mant: [], ped: [], plan: [], tk: [], viajes: [], stock: [], mstock: [], tstock: [], sdoc: [], proj: [], ptask: [], tkdir: [], tkpay: [], tkprice: [], tkrate: [], asis: [], asisrh: [], fin: [], firmas: [], sdeleg: [], lockdown: false };
+  S = { users: p.data.map(r => { const ex = Array.isArray(r.extra_roles) ? r.extra_roles : [], ar = (r.id === MYID && r.active_role && r.active_role !== r.role && ex.some(e => e.role === r.active_role && (!e.until || e.until >= todayYmd()))) ? r.active_role : r.role; return { id: r.id, name: r.name, dept: r.dept, role: ar, ...(ar !== r.role ? { role0: r.role } : {}), extra: ex, download: r.download, full: r.full_name || '', cargo: '' }; }), choferes: [], dirs: [], clientes: [], depts: [], cargos: [], ticat: TICAT_FIX.slice(), docs: [], fixed: [], logs: [], msgs: [], mails: [], docinfo: [], ti: [], mant: [], ped: [], plan: [], tk: [], viajes: [], stock: [], mstock: [], tstock: [], sdoc: [], proj: [], ptask: [], tkdir: [], tkpay: [], tkprice: [], tkrate: [], asis: [], asisrh: [], fin: [], firmas: [], sdeleg: [], lockdown: false };
   const UC = {}; for (const r of it.data) { if (r.coll === 'depts') S.depts.push(r.data.n); else if (r.coll === 'cargos') S.cargos.push(r.data.n); else if (r.coll === 'ucargo') UC[r.id] = r.data.cargo; else if (r.coll === 'settings') S.lockdown = !!r.data.v; else if (r.coll === 'tema') { if (String(r.id).indexOf('snd_') === 0) { const k = String(r.id).slice(4); if (!SND_L[k] && r.data && ['vaca', 'cencerro', 'campana', 'timbre', 'none'].includes(r.data.s)) SND[k] = r.data.s; } else if (!TEMA_L[r.id]) TEMA[r.id] = r.data && r.data.m === 'light' ? 'light' : 'dark'; } else if (r.coll === 'ticat') { /* categorías ahora fijas: se ignoran las guardadas antes */ } else if (S[r.coll]) S[r.coll].push(r.data); }
   S.users.forEach(u => { u.cargo = UC[u.id] || ''; });
   SNAP = snapNow();
@@ -693,7 +694,7 @@ document.addEventListener('input', e => {
 
 /* ============ Modal / confirmación ============ */
 let confirmCb = null;
-function openModal(html) { $('#modal').innerHTML = `<div class="overlay" data-act="close">${html}</div>`; }
+function openModal(html) { const hasX = /data-act="close"/.test(html); $('#modal').innerHTML = `<div class="overlay">${html}</div>`; if (!hasX) { const m = $('#modal .modal'); if (m) { m.style.position = 'relative'; m.insertAdjacentHTML('afterbegin', '<button type="button" class="btn sm mclose" data-act="close" aria-label="Cerrar">✕ Cerrar</button>'); } } }
 function closeModal() { try { REC && REC.stop(); } catch (e) {} document.body.classList.remove('noprint-doc'); $('#modal').innerHTML = ''; revokeUrl('modal'); }
 function askConfirm(text, cb, label = 'Confirmar') {
   confirmCb = cb;
@@ -701,8 +702,8 @@ function askConfirm(text, cb, label = 'Confirmar') {
 }
 
 /* ============ Modo oscuro / Modo claro ============ */
-const temaOk = u => !!u && u.role !== 'admin';
-const temaGet = u => { if (!temaOk(u)) return 'dark'; if (TEMA[u.id]) return TEMA[u.id]; try { const v = localStorage.getItem('gilapp_tema_' + u.id); if (v === 'light' || v === 'dark') return v; } catch (e) { } return 'dark'; };
+const temaOk = u => !!u;
+const temaGet = u => { if (!temaOk(u)) return 'dark'; if (TEMA[u.id]) return TEMA[u.id]; try { const v = localStorage.getItem('gilapp_tema_' + u.id); if (v === 'light' || v === 'dark') return v; } catch (e) { } return u.role === 'admin' ? ((window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light') : 'dark'; };
 const temaApply = u => { const r = document.documentElement; if (temaOk(u)) r.setAttribute('data-theme', temaGet(u)); else r.removeAttribute('data-theme'); };
 const temaBtn = u => { if (!temaOk(u)) return ''; const d = temaGet(u) === 'dark'; return `<button class="tm" data-act="tema" role="switch" aria-checked="${d}" title="Cambiar entre modo oscuro y modo claro"><span class="tmt">${d ? '☾ Modo oscuro' : '☀ Modo claro'}</span><span class="tmsw"></span></button>`; };
 async function temaSave(id, m) {
@@ -714,14 +715,14 @@ async function temaSave(id, m) {
 
 /* ============ Render principal ============ */
 function render() {
-  const app = $('#app');
+  roleGuard(); const app = $('#app');
   if (!ui.user) { document.documentElement.removeAttribute('data-theme'); app.className = ''; app.innerHTML = viewAuth(); return; }
   const u = cur(); if (!u) { ui.user = null; return render(); }
   if (ui.uview !== 'ti') ui.tiv = ''; if (ui.uview !== 'mant') hub().mant = '';
   const own = u.role !== 'user' && ui.mode === 'own';
   app.className = own && u.role === 'admin' && ui.panel !== 'sdoc' ? '' : 'gw' + (temaGet(u) === 'light' ? ' light' : '');
   temaApply(u);
-  app.innerHTML = (!own ? viewUser() : '<button class="btn sm" data-act="home" style="position:fixed;right:16px;bottom:' + (temaOk(u) ? 62 : 16) + 'px;z-index:60">⌂ Inicio</button>' + (u.role === 'admin' ? (ui.panel === 'sdoc' ? viewSdoc() : viewAdmin()) : u.role === 'admin_users' ? viewUAdm() : u.role === 'admin_sdoc' ? viewSdoc() : u.role === 'admin_ti' ? viewTI() : u.role === 'gerente_mant' ? viewGer() : u.role === 'compradora' ? viewCompra() : u.role === 'super' ? viewSuper() : u.role === 'aprobador' ? viewAprob() : u.role === 'rrhh' ? viewRH() : TKR[u.role] ? viewTK() : u.role === 'admin_mant' ? viewMant() : (u.role === 'sup_auto' || u.role === 'sup_infra') ? viewSup() : viewUser())) + temaBtn(u) + guiaBtn();
+  app.innerHTML = (!own ? viewUser() : '<button class="btn sm" data-act="home" style="position:fixed;right:16px;bottom:' + (temaOk(u) ? 62 : 16) + 'px;z-index:60">⌂ Inicio</button>' + (u.role === 'admin' ? (ui.panel === 'sdoc' ? viewSdoc() : viewAdmin()) : u.role === 'admin_users' ? viewUAdm() : u.role === 'admin_sdoc' ? viewSdoc() : u.role === 'admin_ti' ? viewTI() : u.role === 'gerente_mant' ? viewGer() : u.role === 'compradora' ? viewCompra() : u.role === 'super' ? viewSuper() : u.role === 'aprobador' ? viewAprob() : u.role === 'rrhh' ? viewRH() : TKR[u.role] ? viewTK() : u.role === 'admin_mant' ? viewMant() : (u.role === 'sup_auto' || u.role === 'sup_infra') ? viewSup() : viewUser())) + temaBtn(u) + roleSwitch(u) + guiaBtn();
   if (own && u.role === 'admin' && ui.panel !== 'sdoc' && ui.view === 'subir') initUpload();
   if (STROLES.includes(u.role) && ui.view === 'stats') { tiStatsDraw(); if (u.role === 'cobranza' && ui.fsub !== 'tk') factDraw(); }
 }
@@ -789,13 +790,14 @@ function vDocs() {
   return `<div class="between"><div><h1>Documentos</h1><p class="sub">Gestiona permisos, descarga y eliminación.</p></div><button class="btn primary" data-act="nav" data-v="subir">Subir documento</button></div>
   ${docs.length ? searchBox('tb_docs', 'Buscar documentos subidos…', MASCOT.admin) : ''}<div class="tw">${docs.length ? `<table><thead><tr><th>Documento</th><th>Compartido con</th><th>Con acceso</th><th>Descargar</th><th></th></tr></thead><tbody id="tb_docs">
   ${docs.map(d => `<tr data-q="${docQ(d)}">
-    <td><b>${esc(d.title)}</b><div class="small">${esc(d.fileName)} · ${fmt(d.created)}</div>${physTag(d)}</td>
+    <td><b>${esc(d.title)}</b><div class="small">${esc(d.fileName)} · ${fmt(d.created)}${(d.vers || []).length ? ` · <span class="pill">v${docVer(d)}</span>` : ''}</div>${physTag(d)}</td>
     <td>${docVisCell(d)}</td>
     <td>${workers().filter(u => effective(d, u)).length} usuarios</td>
     <td><label class="sw"><input type="checkbox" data-chg="dl" data-id="${d.id}" ${canDl(d) ? 'checked' : ''}><span></span></label><div class="small" style="max-width:200px">${esc(dlScope(d))}</div></td>
     <td style="white-space:nowrap;text-align:right">
       <button class="btn sm" data-act="ficha" data-id="${d.id}">Ficha</button>
       <button class="btn sm" data-act="view" data-id="${d.id}">Ver</button>
+      <button class="btn sm" data-act="docvers" data-id="${d.id}">Versiones</button>
       <button class="btn sm" data-act="docperm" data-id="${d.id}">Permisos</button>
       <button class="btn sm" data-act="toobs" data-id="${d.id}">Obsoleto</button>
       <button class="btn sm danger" data-act="totrash" data-id="${d.id}">Eliminar</button>
@@ -890,18 +892,19 @@ function vUsers() {
   <div class="tw"><table><thead><tr><th>Usuario</th><th>Contraseña</th><th>Departamento</th><th>Cargo</th><th>Rol</th><th>Descarga</th><th>Aperturas / descargas</th><th></th></tr></thead><tbody>
   ${S.users.filter(u => (cur().role === 'admin' || (u.role !== 'admin' && u.role !== 'super')) && (!ui.ucargo || (ui.ucargo === '__none' ? !u.cargo : u.cargo === ui.ucargo))).map(u => { const c = counts(u.id); return `<tr>
     <td><b>${esc(dn(u))}</b><div class="small">C.I. ${esc(u.name)}</div></td><td class="mono">${esc(u.pass)}</td><td>${esc(u.dept) || '<span class="muted">Sin asignar</span>'}</td><td>${esc(u.cargo) || '<span class="muted">Sin cargo</span>'}</td>
-    <td><span class="pill ${u.role === 'user' ? 'gray' : ''}">${RL[u.role] || 'Usuario'}</span></td>
+    <td><span class="pill ${(u.role0 || u.role) === 'user' ? 'gray' : ''}">${RL[u.role0 || u.role] || 'Usuario'}</span>${(u.extra || []).map(e => `<div class="small" style="margin-top:3px">+ ${esc(RL[e.role] || e.role)} · ${e.until ? (e.until < todayYmd() ? 'vencido ' : 'hasta ') + fmtYmd(e.until) : 'permanente'}</div>`).join('')}</td>
     <td>${!LIBROLES.includes(u.role) ? '<span class="pill gray">—</span>' : `<span class="pill ${userDl(u) ? 'ok' : 'danger'}">${userDl(u) ? 'Activada' : 'Desactivada'}</span>`}</td>
     <td>${c.o} / ${c.d}</td>
     <td style="white-space:nowrap;text-align:right">
       ${LIBROLES.includes(u.role) ? `<button class="btn sm" data-act="userperm" data-id="${u.id}">Permisos</button>` : ''}
+      <button class="btn sm" data-act="userroles" data-id="${u.id}">Roles</button>
       <button class="btn sm" data-act="edituser" data-id="${u.id}">Editar</button>
       ${u.id !== ui.user ? `<button class="btn sm danger" data-act="deluser" data-id="${u.id}">Eliminar</button>` : ''}
     </td></tr>`; }).join('')}</tbody></table></div>`;
 }
 
 function userForm(u) {
-  const e = !!u; u = u || {};
+  const e = !!u; u = u || {}; if (u.role0) u = { ...u, role: u.role0 };
   openModal(`<div class="modal"><form data-form="user" data-id="${u.id || ''}">
     <div class="modal-h"><h2 style="margin:0">${e ? 'Editar usuario' : 'Nuevo usuario'}</h2></div>
     <div class="modal-b stack">
@@ -1060,7 +1063,7 @@ function docPermModal(id, arch) {
         </div></div>
       <label class="chk"><input type="checkbox" id="p_pr" ${d.print !== false ? 'checked' : ''}> Permitir imprimir / guardar como PDF</label>
       <label class="chk"><input type="checkbox" id="p_rev" ${d.revision ? 'checked' : ''}> Poner en revisión (el documento queda congelado hasta subir la actualización)</label>
-      <label>Subir actualización (sustituye al documento anterior)<input type="file" id="p_upd"></label>
+      <label>Subir actualización (queda como nueva versión; la anterior se guarda en «Versiones»)<input type="file" id="p_upd"></label>
     </div>
     <div class="modal-f"><button class="btn" data-act="close">Cancelar</button><button class="btn primary" data-act="saveperm">${arch ? 'Guardar y activar' : 'Guardar'}</button></div>
   </div>`);
@@ -1131,7 +1134,7 @@ const objUrl = (blob, scope) => { const u = URL.createObjectURL(blob); urls[scop
 
 const CDN = 'https://cdnjs.cloudflare.com/ajax/libs/';
 const libs = {};
-function loadLib(key, list, test) {
+function loadLibMulti(key, list, test) {
   if (test()) return Promise.resolve();
   if (libs[key]) return libs[key];
   libs[key] = new Promise((res, rej) => {
@@ -1142,8 +1145,8 @@ function loadLib(key, list, test) {
   libs[key].catch(() => { delete libs[key]; });
   return libs[key];
 }
-const loadMammoth = () => loadLib('mammoth', [CDN + 'mammoth/1.6.0/mammoth.browser.min.js', CDN + 'mammoth/1.4.2/mammoth.browser.min.js'], () => window.mammoth);
-const loadXlsx = () => loadLib('xlsx', [CDN + 'xlsx/0.18.5/xlsx.full.min.js'], () => window.XLSX);
+const loadMammoth = () => loadLibMulti('mammoth', [CDN + 'mammoth/1.6.0/mammoth.browser.min.js', CDN + 'mammoth/1.4.2/mammoth.browser.min.js', 'https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js'], () => window.mammoth);
+const loadXlsx = () => loadLibMulti('xlsx', [CDN + 'xlsx/0.18.5/xlsx.full.min.js', 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'], () => window.XLSX);
 
 function cleanHtml(html) {
   const doc = new DOMParser().parseFromString(html, 'text/html');
@@ -1256,7 +1259,7 @@ const ACT = {
   totrash: t => askConfirm('¿Enviar este documento a la papelera?', () => { const d = S.docs.find(x => x.id === t.dataset.id); d.status = 'trash'; d.deleted = Date.now(); save(); toast('Enviado a la papelera'); render(); }, 'Enviar a papelera'),
   toobs: t => askConfirm('¿Enviar este documento a Obsoleto? Nadie podrá abrirlo hasta que le des acceso de nuevo o lo elimines.', () => { const d = S.docs.find(x => x.id === t.dataset.id); d.status = 'archive'; d.obsolete = Date.now(); save(); toast('Enviado a Obsoleto'); render(); }, 'Enviar a Obsoleto'),
   restore: t => { const d = S.docs.find(x => x.id === t.dataset.id); d.status = 'archive'; d.obsolete = Date.now(); save(); toast('Restaurado en Obsoleto'); render(); },
-  purge: t => askConfirm('¿Eliminar definitivamente? Esta acción no se puede deshacer.', () => { idbDel(t.dataset.id); S.docs = S.docs.filter(x => x.id !== t.dataset.id); save(); render(); }, 'Eliminar definitivamente'),
+  purge: t => askConfirm('¿Eliminar definitivamente? Esta acción no se puede deshacer.', () => { const dd = S.docs.find(x => x.id === t.dataset.id); ((dd && dd.vers) || []).forEach(v => idbDel(v.key)); idbDel(t.dataset.id); S.docs = S.docs.filter(x => x.id !== t.dataset.id); save(); render(); }, 'Eliminar definitivamente'),
   newuser: () => { ui.view = 'newu'; render(); },
   edituser: t => userForm(S.users.find(x => x.id === t.dataset.id)),
   deluser: t => askConfirm('¿Eliminar este usuario?', () => { S.users = S.users.filter(x => x.id !== t.dataset.id); save(); render(); }, 'Eliminar'),
@@ -1279,7 +1282,7 @@ const ACT = {
     const perms = {}; $$('.p_sel').forEach(s => { if (s.value) perms[s.dataset.uid] = s.value; }); d.perms = perms;
     d.print = $('#p_pr').checked; d.revision = $('#p_rev').checked;
     const nf = $('#p_upd').files[0];
-    if (nf) { try { await idbPut(d.id, nf); } catch (e) { return toast('No se pudo subir la actualización'); } Object.assign(d, { fileName: nf.name, mime: nf.type || 'application/octet-stream', size: nf.size, updated: Date.now(), revision: false }); }
+    if (nf) { try { await docReplace(d, nf, 'Actualización desde Permisos'); } catch (e) { return toast('No se pudo subir la actualización'); } }
     if (box.dataset.arch) d.status = 'active';
     save(); closeModal(); toast('Permisos guardados'); render();
   },
@@ -1347,7 +1350,7 @@ const FORM = {
       if (u.role === 'admin' && f.role.value !== 'admin' && S.users.filter(x => x.role === 'admin').length === 1) return bad('Debe existir al menos un administrador');
       const np = f.pass.value.trim();
       if (np) { if (np.length < 8) return bad('La contraseña debe tener al menos 8 caracteres'); const { error } = await SB.rpc('admin_set_password', { p_id: id, p_pass: np }); if (error) return bad(error.message || 'No se pudo cambiar la contraseña'); toast('Contraseña restablecida. Entrégasela al usuario: después no se puede volver a ver'); }
-      Object.assign(u, { name: n, full: fl, dept: f.dept.value, role: f.role.value, cargo: mkCargo(f) });
+      if (u.role0 !== undefined) { u.role0 = f.role.value; Object.assign(u, { name: n, full: fl, dept: f.dept.value, cargo: mkCargo(f) }); } else Object.assign(u, { name: n, full: fl, dept: f.dept.value, role: f.role.value, cargo: mkCargo(f) });
     } else {
       if (f.pass.value.length < 8) return bad('La contraseña debe tener al menos 8 caracteres');
       const { data: nid, error } = await SB.rpc('admin_create_user', { p_name: n, p_pass: f.pass.value, p_dept: f.dept.value, p_role: f.role.value, p_full: fl });
@@ -1745,7 +1748,7 @@ ST_CFG.anarut = { name: 'rutas y choferes', file: 'rutas-camiones', def: 'ruta',
   row: r => [stD(r.ts), r.chofer, r.salida || '', routeLabel(r), (r.paradas || []).length, (r.paradas || []).map((p, i) => (i + 1) + '. ' + p.lugar + ' (llegada ' + (p.lleg || '—') + ', salida ' + (p.sal || '—') + ')').join('; ')],
   detail: c => { const ps = c.rs.flatMap(v => v.paradas || []), avg = a => a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) + ' min' : '—', stay = ps.map(p => minDiff(p.lleg, p.sal)).filter(x => x != null), trip = c.rs.map(v => { const l = [...(v.paradas || [])].reverse().find(p => p.sal || p.lleg); return minDiff(v.salida, l && (l.sal || l.lleg)); }).filter(x => x != null); return `<div class="stats"><div class="stat"><b>${avg(stay)}</b><span>Tiempo promedio en cada destino</span></div><div class="stat"><b>${avg(trip)}</b><span>Duración promedio de un viaje (hasta la última parada)</span></div></div>`; } };
 
-const STROLES = ['admin_ti', 'sup_auto', 'sup_infra', 'tk_alm', 'tk_anal', 'cobranza', 'gerente_mant'];
+const STROLES = ['admin_ti', 'sup_auto', 'sup_infra', 'tk_alm', 'tk_crea', 'tk_anal', 'cobranza', 'gerente_mant'];
 const stM = () => ST_CFG[({ admin_ti: 'ti', tk_alm: 'alm', tk_crea: 'crea', cobranza: 'cob', tk_anal: 'ana' + (ui.asub || 'inc'), gerente_mant: 'g1' + (ui.gsub || 's2') })[cur().role] || 'mant'];
 const CHART_URL = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js', XLS_URL = 'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js';
 let TICH = null, ST_ANIM = true; const LIBP = {};
@@ -1753,6 +1756,12 @@ const stS = () => (ui.st = Object.assign({ an: '', ct: 'bar', grp: 'day', from: 
 const fIso = x => new Date(x.getTime() - x.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 const fDMY = s => s ? s.split('-').reverse().join('/') : '';
 function loadLib(url, g) {
+  if (window[g]) return Promise.resolve();
+  const alt = { jspdf: 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js', Chart: 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js', ExcelJS: 'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js' }[g];
+  if (alt && !LIBP[g + '_try']) return LIBP[g + '_try'] = loadLibOne(url, g).catch(() => { delete LIBP[g]; return loadLibOne(alt, g); }).catch(e => { delete LIBP[g + '_try']; throw e; });
+  return loadLibOne(url, g);
+}
+function loadLibOne(url, g) {
   if (window[g]) return Promise.resolve();
   return LIBP[g] = LIBP[g] || new Promise((ok, no) => { const el = document.createElement('script'); el.src = url; el.onload = () => window[g] ? ok() : (delete LIBP[g], no(new Error(g))); el.onerror = () => { delete LIBP[g]; no(new Error(g)); }; document.head.appendChild(el); });
 }
@@ -1958,7 +1967,7 @@ function tkCard(r, role) {
     + (role === 'tk_desp' && r.state === 'devuelto' ? b('tkout', 'Corregir y reenviar a verificación', 'primary') : '')
         + (role === 'tk_anal' && r.state === 'encamino' ? b('tkhoja', 'Imprimir hoja de entrega', 'primary') + b('tkarr', 'Llegó sin novedad', 'primary') + b('tkdest', 'Editar salida') : '')
     + (role === 'cobranza' && r.state === 'cobranza' ? b('tkfact', r.fact ? 'Reimprimir factura' : 'Imprimir factura', 'primary') : '');
-  return `<div class="panel tkc" style="position:relative">${cowBadge(r)}<div class="tkc-h ${(TKS[r.state] || [0, 'gray'])[1]}"><b>${esc((TKS[r.state] || [r.state])[0])}</b><span>${fmt(r.ts)}</span></div><div class="tkc-b stack"><div><b style="font-size:15px">${esc(r.cliente)}</b><div class="small">${tkIc(r)}${esc(cod(r))} · ${esc(r.tipo || 'Sin tipo de cliente')} · ${esc(r.uname)}</div></div>${tkRestBox(r)}${lines}${r.nota ? `<div class="muted" style="font-size:13px;white-space:pre-wrap">${esc(r.nota)}</div>` : ''}${r.state === 'cancelado' ? `<div style="font-size:13px;white-space:pre-wrap"><b>Motivo de cancelación:</b> ${esc(r.cancelMotivo)}</div>` : ''}${r.state === 'devuelto' ? `<div style="font-size:13px"><b>Devuelto por ${esc(r.devBy || 'verificación')}:</b> el marcaje no coincide.${r.devNota ? '<div class="muted" style="white-space:pre-wrap">' + esc(r.devNota) + '</div>' : ''}</div>` : ''}${tkExtra(r, role === 'tk_anal')}${role === 'tk_anal' ? tkIncBox(r) : ''}${role === 'tk_anal' && r.state === 'confirmado' ? `<label class="row" style="gap:8px"><input type="checkbox" style="width:auto" data-chg="evasel" data-id="${r.id}" ${evaSel().includes(r.id) ? 'checked' : ''}><b>Incluir en la salida</b></label>` : ''}<div class="row" style="flex-wrap:wrap">${b('tkview', 'Ver')}${b('tkpdf', 'Descargar')}${r.planilla && role === 'tk_anal' ? b('tkresumen', 'Resumen del envío') : ''}${r.planilla && role === 'tk_anal' && ['encamino', 'planilla', 'despachado', 'cobranza'].includes(r.state) ? b('tkentrega', r.entrega ? 'Editar entrega' : 'Foto o descripción de entrega') : ''}${r.planilla && (role === 'tk_alm' || role === 'cobranza') ? b('tkplpdfn', 'Planilla de salida') : ''}${tkNotes(r).length ? b('tknotes', 'Notas (' + tkNotes(r).length + ')') : ''}${acts}</div></div></div>`;
+  return `<div class="panel tkc" style="position:relative">${cowBadge(r)}<div class="tkc-h ${(TKS[r.state] || [0, 'gray'])[1]}"><b>${esc((TKS[r.state] || [r.state])[0])}</b><span>${fmt(r.ts)}</span></div><div class="tkc-b stack"><div><b style="font-size:15px">${esc(r.cliente)}</b><div class="small">${tkIc(r)}${esc(cod(r))} · ${esc(r.tipo || 'Sin tipo de cliente')} · ${esc(r.uname)}</div></div>${tkRestBox(r)}${lines}${r.nota ? `<div class="muted" style="font-size:13px;white-space:pre-wrap">${esc(r.nota)}</div>` : ''}${r.state === 'cancelado' ? `<div style="font-size:13px;white-space:pre-wrap"><b>Motivo de cancelación:</b> ${esc(r.cancelMotivo)}</div>` : ''}${r.state === 'devuelto' ? `<div style="font-size:13px"><b>Devuelto por ${esc(r.devBy || 'verificación')}:</b> el marcaje no coincide.${r.devNota ? '<div class="muted" style="white-space:pre-wrap">' + esc(r.devNota) + '</div>' : ''}</div>` : ''}${tkExtra(r, role === 'tk_anal')}${role === 'tk_anal' ? tkIncBox(r) + ordBox(r) : ''}${role === 'tk_anal' && r.state === 'confirmado' && r.ent !== 'personal' ? `<label class="row" style="gap:8px"><input type="checkbox" style="width:auto" data-chg="evasel" data-id="${r.id}" ${evaSel().includes(r.id) ? 'checked' : ''}><b>Incluir en la salida</b></label>` : ''}<div class="row" style="flex-wrap:wrap">${b('tkview', 'Ver')}${b('tkpdf', 'Descargar')}${r.planilla && role === 'tk_anal' ? b('tkresumen', 'Resumen del envío') : ''}${r.planilla && role === 'tk_anal' && ['encamino', 'planilla', 'despachado', 'cobranza'].includes(r.state) ? b('tkentrega', r.entrega ? 'Editar entrega' : 'Foto o descripción de entrega') : ''}${r.planilla && (role === 'tk_alm' || role === 'cobranza') ? b('tkplpdfn', 'Planilla de salida') : ''}${tkNotes(r).length ? b('tknotes', 'Notas (' + tkNotes(r).length + ')') : ''}${acts}</div></div></div>`;
 }
 const tkGrid = (rs, role, empty) => rs.length ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:12px">${rs.map(r => tkCard(r, role)).join('')}</div>` : `<div class="tw"><div class="empty">${empty}</div></div>`;
 
@@ -1967,7 +1976,7 @@ function vAlm(role) {
   const rows = [...S.stock].sort((a, b) => a.name.localeCompare(b.name, 'es'));
   return `<div class="between"><div><h1>Almacén</h1><p class="sub">${ed ? 'Registra los productos y su existencia, en kilos o en unidades.' : 'Existencias del almacén (solo lectura).'} <b>Por salir</b> es lo que despacho ya marcó pero almacén aún no dio salida: todavía no se descuenta.</p></div><button class="btn" data-act="refresh">Actualizar</button></div>
   ${ed ? `<form data-form="stockadd" class="panel row" style="flex-wrap:wrap;margin-bottom:14px"><input name="n" placeholder="Nombre del producto" required style="flex:2;min-width:180px"><select name="u" style="width:auto"><option value="kg">Kilos</option><option value="un">Unidades</option></select><input name="q" type="number" min="0" step="any" placeholder="Cantidad" required style="flex:1;min-width:110px">${role === 'tk_desp' ? '<input name="mn" type="number" min="0" step="any" placeholder="Mínimo" style="flex:1;min-width:90px" title="Mínimo aceptado"><input name="mx" type="number" min="0" step="any" placeholder="Máximo" style="flex:1;min-width:90px" title="Máximo">' : ''}<button class="btn primary">Agregar producto</button></form>` : ''}
-  ${stBanner()}${rows.length ? searchBox('tb_stock', 'Buscar producto…') : ''}<div class="tw"><table><thead><tr><th>Producto</th><th>Unidad</th><th>Existencia</th><th>Mín.</th><th>Máx.</th><th>Por salir</th><th>Disponible</th>${ed ? '<th></th>' : ''}</tr></thead><tbody id="tb_stock">${rows.map(p => { const rv = stReserved(p.id); return `<tr data-q="${esc(norm(p.name))}"><td><b>${esc(p.name)}</b></td><td>${p.unit === 'kg' ? 'Kilos' : 'Unidades'}</td><td>${stCow(p)}</td><td>${p.min != null ? nq(p.min) : '—'}</td><td>${p.max != null ? nq(p.max) : '—'}</td><td>${rv ? nq(rv) : '<span class="muted">0</span>'}</td><td><b>${nq(p.qty - rv)}</b></td>${ed ? `<td style="text-align:right;white-space:nowrap"><button class="btn sm" data-act="stockedit" data-id="${p.id}">Editar</button> <button class="btn sm danger" data-act="stockdel" data-id="${p.id}">Eliminar</button></td>` : ''}</tr>`; }).join('') || `<tr><td colspan="${ed ? 8 : 7}" class="empty">El almacén aún no tiene productos.</td></tr>`}${rows.length ? NORES(ed ? 8 : 7) : ''}</tbody></table></div>`;
+  ${cur().role === 'tk_crea' ? '' : stBanner()}${rows.length ? searchBox('tb_stock', 'Buscar producto…') : ''}<div class="tw"><table><thead><tr><th>Producto</th><th>Unidad</th><th>Existencia</th><th>Mín.</th><th>Máx.</th><th>Por salir</th><th>Disponible</th>${ed ? '<th></th>' : ''}</tr></thead><tbody id="tb_stock">${rows.map(p => { const rv = stReserved(p.id); return `<tr data-q="${esc(norm(p.name))}"><td><b>${esc(p.name)}</b></td><td>${p.unit === 'kg' ? 'Kilos' : 'Unidades'}</td><td>${stCow(p)}</td><td>${p.min != null ? nq(p.min) : '—'}</td><td>${p.max != null ? nq(p.max) : '—'}</td><td>${rv ? nq(rv) : '<span class="muted">0</span>'}</td><td><b>${nq(p.qty - rv)}</b></td>${ed ? `<td style="text-align:right;white-space:nowrap"><button class="btn sm" data-act="stockedit" data-id="${p.id}">Editar</button> <button class="btn sm danger" data-act="stockdel" data-id="${p.id}">Eliminar</button></td>` : ''}</tr>`; }).join('') || `<tr><td colspan="${ed ? 8 : 7}" class="empty">El almacén aún no tiene productos.</td></tr>`}${rows.length ? NORES(ed ? 8 : 7) : ''}</tbody></table></div>`;
 }
 const tkRowHtml = i => `<div class="row" style="flex-wrap:nowrap;margin-bottom:6px"><select name="p${i}" style="flex:2"><option value="">Producto…</option>${S.stock.map(p => `<option value="${esc(p.id)}">${esc(p.name)} (${uTxt(p.unit)})</option>`).join('')}</select><input name="q${i}" type="number" min="0" step="any" placeholder="Cantidad" style="flex:1"></div>`;
 function vTkNew() {
@@ -1986,10 +1995,10 @@ function vTkNew() {
 function viewTK() {
   const u = cur(), role = u.role, N = tkNav(u), G = TKGRP[role], v = (isU(ui.view) || N.some(x => x[0] === ui.view)) ? ui.view : N[0][0], SUBG = !!G && G.items.includes(v), SUBC = role === 'tk_crea' && ['mis', 'act', 'nuevo'].includes(v);
   const list = k => S.tk.filter(TKF[role][k] || (() => false)).sort((a, b) => b.ts - a.ts);
-  const cnt = k => k === 'bandeja' ? G.items.reduce((a, x) => a + cnt(x), 0) : k === 'inicio' ? tkActive().length : k === 'alm' ? stLow().length : ['por', 'ruta', 'cob', 'tk', 'dev'].includes(k) ? list(k).length : k === 'inc' ? incOpen().length : k === 'act' ? tkActive().length : k === 'ped' ? S.mant.filter(r => r.state === 'cobranza' && !r.cobDec).length : 0;
-  const nav = N.filter(x => !(G && G.items.includes(x[0])) && (role !== 'tk_crea' || !['mis', 'act', 'nuevo'].includes(x[0]))).map(([k, l]) => [k, k === 'alm' && stLow().length ? l + '<span class="lowdot" title="Producto en mínimo"></span>' : l, cnt(k)]);
+  const cnt = k => k === 'bandeja' ? G.items.reduce((a, x) => a + cnt(x), 0) : k === 'inicio' ? tkActive().length : k === 'alm' ? (role === 'tk_crea' ? 0 : stLow().length) : ['por', 'ruta', 'cob', 'tk', 'dev'].includes(k) ? list(k).length : k === 'inc' ? incOpen().length : k === 'act' ? tkActive().length : k === 'ped' ? S.mant.filter(r => r.state === 'cobranza' && !r.cobDec).length : k === 'ord' ? ordPend().length : 0;
+  const nav = N.filter(x => !(G && G.items.includes(x[0])) && (role !== 'tk_crea' || !['mis', 'act', 'nuevo'].includes(x[0]))).map(([k, l]) => [k, k === 'alm' && role !== 'tk_crea' && stLow().length ? l + '<span class="lowdot" title="Producto en mínimo"></span>' : l, cnt(k)]);
   let body;
-  if (isU(v)) body = uBody(); else if (v === 'cuenta') body = vCuenta(); else if (v === 'stats') body = role === 'tk_anal' ? anaStats() : role === 'tk_crea' ? '' : role === 'cobranza' ? vFactStats() : tiStats(); else if (v === 'pla') body = vPla(); else if (v === 'rut') body = vRut(); else if (v === 'inc') body = vInc(); else if (v === 'alm') body = vAlm(role); else if (v === 'act') body = vTkAct(); else if (v === 'pend') body = vTkPend(); else if (v === 'nuevo') body = vTkNew(); else if (v === 'cli') body = vCli(); else if (v === 'chof') body = vChof(); else if (v === 'dir') body = vDir(); else if (v === 'pre') body = vPre(role);
+  if (isU(v)) body = uBody(); else if (v === 'cuenta') body = vCuenta(); else if (v === 'stats') body = role === 'tk_anal' ? anaStats() : role === 'cobranza' ? vFactStats() : tiStats(); else if (v === 'pla') body = vPla(); else if (v === 'rut') body = vRut(); else if (v === 'inc') body = vInc(); else if (v === 'alm') body = vAlm(role); else if (v === 'act') body = vTkAct(); else if (v === 'pend') body = vTkPend(); else if (v === 'nuevo') body = vTkNew(); else if (v === 'cli') body = vCli(); else if (v === 'chof') body = vChof(); else if (v === 'dir') body = vDir(); else if (v === 'pre') body = vPre(role); else if (v === 'ord') body = vOrd();
   else if (v === 'inicio') body = tkInicio();
   else if (v === 'bandeja' && G) body = bandejaHub(G.l, 'Elige una sección.', G.items.map(k => [k, (N.find(x => x[0] === k) || [0, k])[1], G.desc[k], cnt(k)]));
   else if (v === 'ped') body = `<div class="between"><div><h1>Pedidos de mantenimiento</h1><p class="sub">Solicitudes de pedido firmadas que envió el gerente de mantenimiento. Marca qué hacer con cada una: procesar, mantener en espera, devolver al solicitante o no procesar. G1, S1 y S2 ven tu decisión en tiempo real.</p></div><button class="btn" data-act="refresh">Actualizar</button></div>${cobStats()}${pgrid(S.mant.filter(r => r.state === 'cobranza').sort((a, b) => (b.cobTs || b.ts) - (a.cobTs || a.ts)), 'cob', 'Aún no has recibido solicitudes de pedido.')}`;
@@ -2026,12 +2035,12 @@ const isoDay = n => { const d = new Date(); d.setDate(d.getDate() + n); const p 
 const dayLbl = iso => iso === isoDay(0) ? 'Hoy' : iso === isoDay(1) ? 'Mañana' : iso.split('-').reverse().join('/');
 
 /* ============ Choferes (Eva) ============ */
-const chFields = c => `<div class="grid2"><label>Nombre<input name="cn" value="${esc(c.nombre || '')}"></label><label>Apellido<input name="ca" value="${esc(c.apellido || '')}"></label></div><label>Número de teléfono<input name="ct" type="tel" value="${esc(c.tel || '')}"></label>`;
+const chFields = c => `<div class="grid2"><label>Nombre<input name="cn" value="${esc(c.nombre || '')}"></label><label>Apellido<input name="ca" value="${esc(c.apellido || '')}"></label></div><label>Número de teléfono <span class="small muted">(11 dígitos)</span><input name="ct" type="tel" inputmode="numeric" maxlength="11" pattern="[0-9]{11}" placeholder="04141234567" value="${esc(c.tel || '')}"></label>`;
 function chRead(f) {
   const v = f.cid.value; if (!v) { toast('Elige un chofer o crea uno nuevo'); return null; }
   if (v !== '__new') return S.choferes.find(c => c.id === v);
   const nombre = f.cn.value.trim(), apellido = f.ca.value.trim(); if (!nombre || !apellido) { toast('Escribe nombre y apellido del chofer'); return null; }
-  const tel = f.ct.value.trim(); if (!tel) { toast('Escribe el teléfono del chofer'); return null; }
+  const tel = f.ct.value.trim(); if (!telOk(tel)) { toast(TEL_MSG); return null; }
   const c = { id: uid(), nombre, apellido, tel, ts: Date.now() }; S.choferes.push(c); return c;
 }
 Object.assign(CHG, { chsel: t => { const f = t.form, nw = f.querySelector('#chnew'); if (nw) nw.style.display = t.value === '__new' ? '' : 'none'; const c = S.choferes.find(x => x.id === t.value); if (c) { if (f.ruta && !f.ruta.value) f.ruta.value = c.ruta || ''; if (f.hsal && !f.hsal.value) f.hsal.value = c.salida || ''; } } });
@@ -2054,8 +2063,8 @@ function vChof() {
   <form data-form="chofnew" class="panel stack" style="max-width:640px">${chFields({})}<button class="btn primary">Guardar chofer</button></form>
   <h2 style="margin-top:22px">Choferes guardados</h2>${l.length ? `<div class="stack">${l.map(c => `<div class="panel between"><div><b>${esc(c.nombre + ' ' + c.apellido)}</b><div class="small">Tel.: ${esc(c.tel || '—')}</div>${chInfo(c)}</div><div class="row"><button class="btn sm" data-act="chofedit" data-id="${c.id}">Editar</button><button class="btn sm danger" data-act="chofdel" data-id="${c.id}">Eliminar</button></div></div>`).join('')}</div>` : '<div class="panel muted">Aún no has creado choferes.</div>'}`;
 }
-FORM.chofnew = f => { const nombre = f.cn.value.trim(), apellido = f.ca.value.trim(); if (!nombre || !apellido) return toast('Escribe nombre y apellido'); if (!f.ct.value.trim()) return toast('Escribe el teléfono del chofer'); S.choferes.push({ id: uid(), nombre, apellido, tel: f.ct.value.trim(), ts: Date.now() }); save(); toast('Chofer guardado'); render(); };
-FORM.chofsave = f => { const c = S.choferes.find(x => x.id === f.dataset.id); if (!c) return closeModal(); const nombre = f.cn.value.trim(), apellido = f.ca.value.trim(); if (!nombre || !apellido) return toast('Escribe nombre y apellido'); if (!f.ct.value.trim()) return toast('Escribe el teléfono del chofer'); Object.assign(c, { nombre, apellido, tel: f.ct.value.trim() }); save(); closeModal(); toast('Chofer actualizado'); render(); };
+FORM.chofnew = f => { const nombre = f.cn.value.trim(), apellido = f.ca.value.trim(); if (!nombre || !apellido) return toast('Escribe nombre y apellido'); if (!telOk(f.ct.value)) return toast(TEL_MSG); S.choferes.push({ id: uid(), nombre, apellido, tel: f.ct.value.trim(), ts: Date.now() }); save(); toast('Chofer guardado'); render(); };
+FORM.chofsave = f => { const c = S.choferes.find(x => x.id === f.dataset.id); if (!c) return closeModal(); const nombre = f.cn.value.trim(), apellido = f.ca.value.trim(); if (!nombre || !apellido) return toast('Escribe nombre y apellido'); if (!telOk(f.ct.value)) return toast(TEL_MSG); Object.assign(c, { nombre, apellido, tel: f.ct.value.trim() }); save(); closeModal(); toast('Chofer actualizado'); render(); };
 async function resumenPdf(r) {
   toast('Preparando PDF…'); let d; try { d = await pdfNew(); } catch (e) { return toast('No se pudo cargar el generador de PDF. Revisa tu conexión a internet.'); }
   const p = r.planilla || {}, v = tkViaje(r), W = 210, m = 15; let y = 18;
@@ -2078,7 +2087,7 @@ Object.assign(ACT, {
 /* ============ Clientes (Paola y Daylin) ============ */
 const ciRow = (k = '', v = '') => `<div class="row cirow" style="flex-wrap:nowrap;margin-bottom:6px"><input name="ck" placeholder="Característica (ej.: Dirección)" value="${esc(k)}" style="flex:1"><input name="cv" placeholder="Detalle" value="${esc(v)}" style="flex:1"></div>`;
 const cliFields = c => `<label>Nombre del cliente<input name="cn" value="${esc(c.nombre || '')}"></label><label>Tipo de cliente<input name="ct" list="tk_tipos" value="${esc(c.tipo || '')}" placeholder="Ej.: Mayorista"></label><div><label>Características propias del cliente</label><div class="cirows" style="margin-top:6px">${((c.car || []).length ? c.car : [{}, {}]).map(x => ciRow(x.k, x.v)).join('')}</div><button type="button" class="btn sm" data-act="cliaddrow">+ Añadir característica</button></div><div class="stack"><label>Dirección del cliente<select name="cd" data-chg="cdsel"><option value="">Elige una dirección…</option>${[...S.dirs].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es')).map(d => `<option value="${esc(d.id)}" ${c.dirId === d.id ? 'selected' : ''}>${esc(d.nombre)}</option>`).join('')}<option value="__new">＋ Crear dirección nueva</option></select></label><input name="cdn" placeholder="Nombre de la dirección nueva" style="display:none"></div>`;
-const cliRead = f => { const nombre = f.cn.value.trim(); if (!nombre) { toast('Escribe el nombre del cliente'); return null; } const ks = [...f.querySelectorAll('[name=ck]')], vs = [...f.querySelectorAll('[name=cv]')]; const dv = f.cd ? f.cd.value : ''; if (!dv) { toast('Elige la dirección del cliente'); return null; } let dirId = dv, nd = null; if (dv === '__new') { const tx = f.cdn.value.trim(); if (!tx) { toast('Escribe el nombre de la dirección nueva'); return null; } const ex = S.dirs.find(x => x.nombre.toLowerCase() === tx.toLowerCase()); if (ex) dirId = ex.id; else { nd = { id: uid(), nombre: tx, by: dn(cur()), ts: Date.now() }; dirId = nd.id; } } if (nd) S.dirs.push(nd);
+const cliRead = f => { if (!telCheckCli(f)) return null; const nombre = f.cn.value.trim(); if (!nombre) { toast('Escribe el nombre del cliente'); return null; } const ks = [...f.querySelectorAll('[name=ck]')], vs = [...f.querySelectorAll('[name=cv]')]; const dv = f.cd ? f.cd.value : ''; if (!dv) { toast('Elige la dirección del cliente'); return null; } let dirId = dv, nd = null; if (dv === '__new') { const tx = f.cdn.value.trim(); if (!tx) { toast('Escribe el nombre de la dirección nueva'); return null; } const ex = S.dirs.find(x => x.nombre.toLowerCase() === tx.toLowerCase()); if (ex) dirId = ex.id; else { nd = { id: uid(), nombre: tx, by: dn(cur()), ts: Date.now() }; dirId = nd.id; } } if (nd) S.dirs.push(nd);
   return { nombre, tipo: f.ct.value.trim(), car: ks.map((k, i) => ({ k: k.value.trim(), v: vs[i].value.trim() })).filter(x => x.k || x.v), dirId }; };
 const cliTxt = c => (c.car || []).map(x => x.k + ': ' + x.v).join(' · ');
 function vCli() {
@@ -2129,7 +2138,7 @@ async function tkPdf(r) {
 /* ---- Precios, tasa y factura: Paola registra los precios; Facturación los ve, cambia la tasa e imprime la factura ---- */
 const PRICE_USER = '29637230';
 const isPaola = u => !!u && u.role === 'tk_crea' && u.name === PRICE_USER;
-const tkNav = u => { const a = TKN[u.role].slice(), at = k => a.findIndex(x => x[0] === k); if (isPaola(u)) a.splice(at('stats'), 0, ['pre', 'Precios']); if (u.role === 'cobranza') a.splice(at('stats'), 0, ['pre', 'Precios y tasa']); return a; };
+const tkNav = u => { const a = TKN[u.role].slice(), at = k => a.findIndex(x => x[0] === k); if (isPaola(u)) a.splice(at('stats'), 0, ['pre', 'Precios']); if (u.role === 'cobranza') a.splice(at('stats'), 0, ['ord', 'Órdenes de pedido'], ['pre', 'Precios y tasa']); return a; };
 const tkRate = () => S.tkrate.find(x => x.id === 'rate') || null, tkRateV = () => { const x = tkRate(); return x && +x.v > 0 ? +x.v : 0; };
 const tkMoney = (n, c) => (c === 'VES' ? 'Bs. ' : '$') + (+n || 0).toLocaleString('es', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const tkConv = (a, from, to, rate) => from === to ? a : from === 'USD' ? a * rate : a / rate;
@@ -2143,16 +2152,16 @@ function tkInv(r, to) {
 }
 const tkMontoLine = r => { const a = tkInv(r, 'USD'); if (a.err) return `<div class="small"><b>Monto:</b> sin calcular · ${esc(a.err)}</div>`; const b = tkRateV() ? tkInv(r, 'VES') : null; return `<div style="font-size:13px"><b>Monto:</b> ${tkMoney(a.total, 'USD')}${b && !b.err ? ' · ' + tkMoney(b.total, 'VES') : ''}</div>`; };
 function vPre(role) {
-  const u = cur(), ed = isPaola(u), rt = tkRate(), rate = tkRateV(), nm = (a, b) => a.name.localeCompare(b.name, 'es');
+  const u = cur(), ed = isPaola(u) || u.role === 'cobranza', rt = tkRate(), rate = tkRateV(), nm = (a, b) => a.name.localeCompare(b.name, 'es');
   const prods = (ed ? S.stock : S.tkprice).map(p => ({ id: p.id, name: p.name, unit: p.unit })).sort(nm);
   const rateCard = `<div class="panel stack" style="max-width:640px;margin-bottom:14px"><b>Tasa del día</b><div style="font-size:22px"><b>${esc(tkRateTxt())}</b></div><div class="small">Última modificación: ${rt ? `<b>${esc(rt.by)}</b> (${esc(rt.rl || '')}) · ${fp(rt.upd)}` : '—'}</div><form data-form="tkrate" class="row" style="flex-wrap:wrap"><input name="v" type="number" min="0" step="any" required placeholder="Bolívares por cada $1" style="flex:1;min-width:170px" aria-label="Tasa"><button class="btn primary">Actualizar tasa</button></form>${rt && (rt.hist || []).length ? `<div class="small">Anteriores: ${rt.hist.slice(0, 4).map(h => 'Bs. ' + (+h.v).toLocaleString('es') + ' (' + esc(h.by) + ', ' + fp(h.ts) + ')').join(' · ')}</div>` : ''}</div>`;
   const row = p => { const pr = S.tkprice.find(x => x.id === p.id), oc = pr ? (pr.cur === 'USD' ? 'VES' : 'USD') : '', eq = pr && rate ? tkMoney(tkConv(+pr.amt, pr.cur, oc, rate), oc) : '<span class="muted">—</span>';
     return `<tr data-q="${esc(norm(p.name))}"><td><b>${esc(p.name)}</b></td><td>${p.unit === 'kg' ? 'Por kilo' : 'Por unidad'}</td><td>${ed ? `<input type="number" min="0" step="any" class="pr_a" value="${pr ? esc(pr.amt) : ''}" placeholder="0,00" style="width:120px" aria-label="Precio">` : pr ? tkMoney(pr.amt, pr.cur) : '<span class="pill danger">Sin precio</span>'}</td>${ed ? `<td><select class="pr_c" style="width:auto" aria-label="Moneda"><option value="USD" ${!pr || pr.cur === 'USD' ? 'selected' : ''}>Dólares ($)</option><option value="VES" ${pr && pr.cur === 'VES' ? 'selected' : ''}>Bolívares (Bs.)</option></select></td>` : ''}<td>${eq}</td><td class="small">${pr ? esc(pr.by || '') + '<br>' + fp(pr.upd) : '—'}</td>${ed ? `<td style="text-align:right"><button class="btn sm primary" data-act="prsave" data-id="${esc(p.id)}">Guardar</button></td>` : ''}</tr>`; };
   const cols = ed ? 7 : 5;
-  return `<div class="between"><div><h1>${ed ? 'Precios' : 'Precios y tasa'}</h1><p class="sub">${ed ? 'Registra el precio de cada producto en dólares o en bolívares. Solo Facturación ve estos precios.' : 'Precios que registró Paola y tasa del día. Tú también puedes actualizar la tasa.'}</p></div><button class="btn" data-act="refresh">Actualizar</button></div>${rateCard}${prods.length ? searchBox('tb_pre', 'Buscar producto…') : ''}<div class="tw"><table><thead><tr><th>Producto</th><th>Se cobra</th><th>Precio</th>${ed ? '<th>Moneda</th>' : ''}<th>Equivale a</th><th>Modificado</th>${ed ? '<th></th>' : ''}</tr></thead><tbody id="tb_pre">${prods.map(row).join('') || `<tr><td colspan="${cols}" class="empty">${ed ? 'El almacén aún no tiene productos.' : 'Paola aún no ha registrado precios.'}</td></tr>`}${prods.length ? NORES(cols) : ''}</tbody></table></div>`;
+  return `<div class="between"><div><h1>${isPaola(u) ? 'Precios' : 'Precios y tasa'}</h1><p class="sub">${ed ? (isPaola(u) ? 'Registra el precio de cada producto en dólares o en bolívares. Solo Facturación ve estos precios.' : 'Aquí ves todos los productos creados en el almacén: añade o corrige el precio de cada uno en dólares o en bolívares, y actualiza la tasa del día.') : 'Precios que registró Paola y tasa del día. Tú también puedes actualizar la tasa.'}</p></div><button class="btn" data-act="refresh">Actualizar</button></div>${rateCard}${prods.length ? searchBox('tb_pre', 'Buscar producto…') : ''}<div class="tw"><table><thead><tr><th>Producto</th><th>Se cobra</th><th>Precio</th>${ed ? '<th>Moneda</th>' : ''}<th>Equivale a</th><th>Modificado</th>${ed ? '<th></th>' : ''}</tr></thead><tbody id="tb_pre">${prods.map(row).join('') || `<tr><td colspan="${cols}" class="empty">${ed ? 'El almacén aún no tiene productos.' : 'Paola aún no ha registrado precios.'}</td></tr>`}${prods.length ? NORES(cols) : ''}</tbody></table></div>`;
 }
 Object.assign(ACT, {
-  prsave: t => { const u = cur(); if (!isPaola(u)) return; const tr = t.closest('tr'), sp = S.stock.find(x => x.id === t.dataset.id); if (!sp) return; const amt = parseFloat(tr.querySelector('.pr_a').value), c = tr.querySelector('.pr_c').value === 'VES' ? 'VES' : 'USD';
+  prsave: t => { const u = cur(); if (!(isPaola(u) || u.role === 'cobranza')) return; const tr = t.closest('tr'), sp = S.stock.find(x => x.id === t.dataset.id); if (!sp) return; const amt = parseFloat(tr.querySelector('.pr_a').value), c = tr.querySelector('.pr_c').value === 'VES' ? 'VES' : 'USD';
     if (!(amt >= 0)) return toast('Escribe el precio de ' + sp.name); let o = S.tkprice.find(x => x.id === sp.id); if (!o) { o = { id: sp.id }; S.tkprice.push(o); } Object.assign(o, { name: sp.name, unit: sp.unit, amt, cur: c, upd: Date.now(), by: dn(u) }); save(); toast('Precio de ' + sp.name + ' guardado'); render(); },
   tkfact: t => { const u = cur(), r = S.tk.find(x => x.id === t.dataset.id); if (!r || u.role !== 'cobranza') return; const to = t.dataset.cur === 'VES' ? 'VES' : 'USD', c = tkInv(r, to), pg = S.tkpay.find(x => x.id === r.id), seg = (k, l) => `<button class="btn sm ${to === k ? 'primary' : ''}" data-act="tkfact" data-id="${r.id}" data-cur="${k}">${l}</button>`, rt = tkRate();
     openModal(`<div class="modal" style="max-width:720px"><div class="modal-h"><h2 style="margin:0">Factura · ${esc(cod(r))}</h2><div class="small">${esc(r.cliente)}${pg ? ' · Pago: ' + esc(pg.v) : ''}</div></div><div class="modal-b stack"><div class="row" style="flex-wrap:wrap">${seg('USD', 'En dólares ($)')}${seg('VES', 'En bolívares (Bs.)')}</div>${c.err ? `<div class="notice" style="border-color:var(--danger)">${esc(c.err)}</div>` : ''}<div class="tw"><table><thead><tr><th>Producto</th><th>Cantidad</th><th>Precio</th><th>Total</th></tr></thead><tbody>${c.L.map(l => `<tr><td>${esc(l.name)}</td><td>${nq(l.q)} ${uTxt(l.unit)}</td><td>${c.err ? '—' : tkMoney(l.pu, to)}</td><td>${c.err ? '—' : tkMoney(l.tot, to)}</td></tr>`).join('')}</tbody></table></div>${c.err ? '' : `<div style="text-align:right;font-size:18px"><b>Total: ${tkMoney(c.total, to)}</b></div>`}<div class="small">Tasa: ${esc(tkRateTxt())}${rt ? ' · modificada por ' + esc(rt.by) + ' el ' + fp(rt.upd) : ''}</div></div><div class="modal-f"><button class="btn" data-act="close">Cerrar</button><button class="btn primary" data-act="tkfactpdf" data-id="${r.id}" data-cur="${to}" ${c.err ? 'disabled' : ''}>Imprimir factura (PDF)</button></div></div>`); },
@@ -2771,7 +2780,7 @@ ACT.tkplan = t => {
   const r = S.tk.find(x => x.id === t.dataset.id); if (!r) return; const p = r.planilla || {}, fr = (!p.choferId && S.tk.filter(x => x.id !== r.id && x.clienteId === r.clienteId && x.planilla).sort((a, b) => (b.planilla.ts || 0) - (a.planilla.ts || 0))[0] || {}).planilla || {};
   const uniq = k => [...new Set(S.tk.map(x => x.planilla && x.planilla[k]).filter(Boolean))].map(v => `<option value="${esc(v)}">`).join('');
   openModal(`<div class="modal"><form data-form="tkplan" data-id="${r.id}"><div class="modal-h"><h2 style="margin:0">Planilla de salida del camión</h2></div><div class="modal-b stack"><div class="muted">${esc(r.cliente)} · ${esc(cod(r))}. Marca el producto que se lleva el camión y los kilos. Aquí corriges el chofer, las cantidades y las observaciones de este ticket.</div>
-  ${dispHint(r)}${fr.choferId ? '<div class="small">Chofer y ruta sugeridos por el último envío a este cliente; puedes cambiarlos.</div>' : ''}<label>Nombre de chofer<select name="cid" data-chg="chsel" required><option value="">Elige un chofer…</option>${S.choferes.map(c => `<option value="${esc(c.id)}" ${(p.choferId || fr.choferId) === c.id ? 'selected' : ''}>${esc(c.nombre + ' ' + c.apellido)}</option>`).join('')}<option value="__new">＋ Crear chofer nuevo</option></select></label>
+  ${dispHint(r)}${fr.choferId ? '<div class="small">Chofer y ruta sugeridos por el último envío a este cliente; puedes cambiarlos.</div>' : ''}<label>Nombre de chofer<select name="cid" data-chg="chsel" required><option value="">Elige un chofer…</option>${S.choferes.filter(c => chFree(c) || c.id === (p.choferId || fr.choferId)).map(c => `<option value="${esc(c.id)}" ${(p.choferId || fr.choferId) === c.id ? 'selected' : ''}>${esc(c.nombre + ' ' + c.apellido)}</option>`).join('')}<option value="__new">＋ Crear chofer nuevo</option></select></label>
   <div id="chnew" class="panel stack" style="display:none">${chFields({})}</div>
   <label>Hora de salida<input type="time" name="hsal" value="${esc(p.hsal || '')}"></label>
   ${r.ent === 'agente' ? '<div class="small">Agente de entregas: no trabaja después de las 2:00 p. m., la hora de salida no puede ser mayor.</div>' : ''}${r.ent === 'personal' ? `<label>Hora en que lo busca el cliente<input type="time" name="retiro" required value="${esc(r.retiro || '')}"></label><div class="small">Esta hora la verán Paola y Daylin para avisarle al cliente.</div>` : ''}
@@ -2780,7 +2789,7 @@ ACT.tkplan = t => {
 };
 FORM.tkplan = f => {
   const r = S.tk.find(x => x.id === f.dataset.id); if (!r || !['confirmado', 'encamino', 'planilla'].includes(r.state)) { closeModal(); return toast('Este ticket ya no está en tu bandeja'); }
-  const obs = f.obs.value.trim(), ch = chRead(f); if (!ch) return; const chofer = ch.nombre + ' ' + ch.apellido, ruta = (r.planilla || {}).ruta || '', hsal = f.hsal.value;
+  const obs = f.obs.value.trim(), ch = chRead(f); if (!ch) return; if (!chFree(ch) && (r.planilla || {}).choferId !== ch.id) return toast('Ese chofer no está disponible: elige uno disponible'); const chofer = ch.nombre + ' ' + ch.apellido, ruta = (r.planilla || {}).ruta || '', hsal = f.hsal.value;
   if (r.ent === 'agente' && hsal && hsal > '14:00') return toast('El agente de entregas no trabaja después de las 2:00 p. m. Elige una hora de salida más temprana');
   if (r.ent === 'personal' && !f.retiro.value) return toast('Indica la hora en que lo busca el cliente');
   const its = [];
@@ -2907,7 +2916,7 @@ FORM.tkentrega = async f => {
   const x = S.tk.find(y => y.id === r.id); if (!x || (arr && x.state !== 'encamino')) return closeModal();
   x.entrega = { foto, desc, by: dn(cur()), ts: Date.now() };
   tkLog(x, (foto ? 'Cargó la foto de la hoja firmada' : 'Sin foto de la hoja firmada') + (desc ? '; envió a facturación la descripción de lo entregado' : ''));
-  if (arr) { const nw = new Date(), hh = hhmm(); x.state = 'planilla'; x.llegoTs = nw.getTime(); x.llegoBy = dn(cur()); if (x.planilla) x.planilla.regreso = hh; const vj = tkViaje(x); if (vj && !vj.regreso) vj.regreso = hh; tkLog(x, 'Llegó sin novedad: la persona regresó a las ' + hh + '; ticket enviado a Yorgely (almacén)'); if (x.restOf) tkRestDone(x); }
+  if (arr) { const nw = new Date(), hh = hhmm(); x.state = 'planilla'; x.llegoTs = nw.getTime(); x.llegoBy = dn(cur()); if (x.planilla) x.planilla.regreso = hh; const vj = tkViaje(x); if (vj && !vj.regreso) vj.regreso = hh; if (vj && !(vj.paradas || []).some(pp => pp.tk !== x.id && (S.tk.find(z => z.id === pp.tk) || {}).state === 'encamino')) { const chx = S.choferes.find(c => c.id === vj.choferId || c.nombre + ' ' + c.apellido === vj.chofer); if (chx && chx.disp === 'Ocupado') chx.disp = 'Disponible'; } tkLog(x, 'Llegó sin novedad: la persona regresó a las ' + hh + '; ticket enviado a Yorgely (almacén)'); if (x.restOf) tkRestDone(x); }
   save(); closeModal(); toast(arr ? 'Ticket enviado a Yorgely con la entrega registrada' : 'Entrega guardada: Facturación la verá en el ticket'); render();
 };
 Object.assign(ACT, {
@@ -2916,7 +2925,7 @@ Object.assign(ACT, {
 });
 
 /* ============ Salidas (Eva): varios tickets en un mismo camión ============ */
-const evaSel = () => { const ok = new Set(S.tk.filter(r => r.state === 'confirmado').map(r => r.id)); ui.evasel = (ui.evasel || []).filter(id => ok.has(id)); return ui.evasel; };
+const evaSel = () => { const ok = new Set(S.tk.filter(r => r.state === 'confirmado' && r.ent !== 'personal').map(r => r.id)); ui.evasel = (ui.evasel || []).filter(id => ok.has(id)); return ui.evasel; };
 const evaSelUpd = () => { const n = evaSel().length, c = $('#evacount'), b = $('#evacrear'); if (c) c.textContent = n + ' ticket(s) seleccionado(s)'; if (b) b.disabled = !n; };
 const evaSelBar = () => { const n = evaSel().length; return `<div class="panel row" style="margin-bottom:12px;justify-content:space-between;flex-wrap:wrap"><div><b id="evacount">${n} ticket(s) seleccionado(s)</b><div class="small">Marca los tickets que salen juntos en el mismo camión y crea la salida.</div></div><div class="row" style="flex-wrap:wrap"><button class="btn sm" data-act="evaall">Seleccionar todos</button><button class="btn sm" data-act="evanone">Quitar selección</button><button id="evacrear" class="btn primary" data-act="salnew" ${n ? '' : 'disabled'}>Crear salida</button></div></div>`; };
 const salRenum = () => $$('.srow .sn').forEach((e, i) => { e.textContent = i + 1; });
@@ -2939,7 +2948,7 @@ function salModal(ids, vid) {
   const pl = rs.map(r => r.planilla).find(p => p && p.choferId) || {};
   const chId = pl.choferId || (S.choferes.find(c => v && c.nombre + ' ' + c.apellido === v.chofer) || {}).id || '';
   openModal(`<div class="modal wide"><form data-form="salida" data-vid="${esc(vid || '')}"><div class="modal-h"><h2 style="margin:0">${v ? 'Editar salida' : 'Crear salida'}</h2></div><div class="modal-b stack"><div class="muted">${rs.length} ticket(s) en el mismo camión. Elige el chofer, la hora de salida y deja las direcciones en el <b>orden en que las recorre el camión</b> (usa ↑ ↓). Al marcar la salida los tickets pasan a <b>Pedido entregándose</b> y Paola y Daylin ven el chofer y su teléfono.</div>
-  <label>Chofer<select name="cid" data-chg="chsel"><option value="">Elige un chofer…</option>${S.choferes.map(c => `<option value="${esc(c.id)}" ${chId === c.id ? 'selected' : ''}>${esc(c.nombre + ' ' + c.apellido)}${c.tel ? ' · ' + esc(c.tel) : ''}</option>`).join('')}<option value="__new">＋ Crear chofer nuevo</option></select></label>
+  <label>Chofer <span class="small muted">(solo aparecen los disponibles)</span><select name="cid" data-chg="chsel"><option value="">Elige un chofer…</option>${S.choferes.filter(c => chFree(c) || c.id === chId).map(c => `<option value="${esc(c.id)}" ${chId === c.id ? 'selected' : ''}>${esc(c.nombre + ' ' + c.apellido)}${c.tel ? ' · ' + esc(c.tel) : ''}</option>`).join('')}<option value="__new">＋ Crear chofer nuevo</option></select></label>
   <div id="chnew" class="panel stack" style="display:none">${chFields({})}</div>
   <label>Hora de salida<input type="time" name="hsal" value="${esc(v ? v.salida || '' : '')}"></label>${rs.some(r => r.ent === 'agente') ? '<div class="small">Hay tickets de agente de entregas: no trabaja después de las 2:00 p. m., la hora de salida no puede ser mayor.</div>' : ''}
   <div id="salrows" class="stack">${rs.map((r, i) => salRowHtml(r, i, v ? v.paradas.find(p => p.tk === r.id) : null)).join('')}</div></div><div class="modal-f"><button type="button" class="btn" data-act="close">Cancelar</button><button class="btn primary">${v ? 'Guardar cambios' : 'Marcar salida'}</button></div></form></div>`);
@@ -2947,7 +2956,7 @@ function salModal(ids, vid) {
 FORM.salida = f => {
   const vid = f.dataset.vid, rows = [...f.querySelectorAll('.srow')], hsal = f.hsal.value, v = vid ? S.viajes.find(x => x.id === vid) : null;
   if (!hsal) return toast('Escribe la hora de salida');
-  const ch = chRead(f); if (!ch) return;
+  const ch = chRead(f); if (!ch) return; if (!chFree(ch) && !(v && v.choferId === ch.id)) return toast('Ese chofer no está disponible: elige uno disponible');
   const chofer = ch.nombre + ' ' + ch.apellido, now = Date.now(), stops = [], newDirs = [];
   for (const row of rows) {
     const r = S.tk.find(x => x.id === row.dataset.tk);
@@ -2986,7 +2995,7 @@ FORM.salida = f => {
     const cli = S.clientes.find(c => c.id === r.clienteId); if (cli && !cli.dirId && s.dirId) cli.dirId = s.dirId;
     tkLog(r, (first ? 'Salida marcada' : 'Salida editada') + ' (parada ' + (i + 1) + ' de ' + stops.length + '): chofer ' + chofer + (ch.tel ? ' (tel. ' + ch.tel + ')' : '') + ', ruta ' + ruta + ', sale a las ' + hsal);
   });
-  if (!v && nSn === stops.length) vj.regreso = hhmm();
+  if (!v && nSn === stops.length) vj.regreso = hhmm(); else if (!v) ch.disp = 'Ocupado';
   ui.evasel = []; save(); closeModal(); toast(v ? 'Salida actualizada' : 'Salida marcada: ' + ((stops.length - nSn) ? (stops.length - nSn) + ' ticket(s) en Pedido entregándose' : '') + (nSn ? ((stops.length - nSn) ? ' y ' : '') + nSn + ' con salida sin novedad enviado(s) a Yorgely' : '') + '. Ya los ven Paola y Daylin' + (nRest ? '. ' + nRest + ' cantidad(es) restante(s) enviada(s) a despacho rápido' : '')); render();
 };
 Object.assign(CHG, {
@@ -3019,7 +3028,7 @@ async function entregaPdf(rs) {
 }
 Object.assign(ACT, {
   salnew: () => { const ids = evaSel(); if (!ids.length) return toast('Marca al menos un ticket'); salModal(ids, ''); },
-  evaall: () => { ui.evasel = S.tk.filter(r => r.state === 'confirmado' && (!ui.eft || r.ent === ui.eft)).map(r => r.id); render(); },
+  evaall: () => { ui.evasel = S.tk.filter(r => r.state === 'confirmado' && r.ent !== 'personal' && (!ui.eft || r.ent === ui.eft)).map(r => r.id); render(); },
   evanone: () => { ui.evasel = []; render(); },
   salup: t => { const r = t.closest('.srow'), p = r.previousElementSibling; if (p) r.parentNode.insertBefore(r, p); salRenum(); },
   saldn: t => { const r = t.closest('.srow'), n = r.nextElementSibling; if (n) r.parentNode.insertBefore(n, r); salRenum(); },
@@ -3107,7 +3116,7 @@ Object.assign(ACT, { fent: t => fModal(t, false), fanul: t => fModal(t, true) })
 FORM.fent = f => {
   const r = S.tk.find(x => x.id === f.dataset.id), x = r && r.faltas.find(y => y.pid === f.dataset.p); if (!x) return; const q = parseFloat(f.q.value);
   if (!(q > 0) || q > x.falta - x.got + 1e-9) return toast('Escribe una cantidad válida (máximo lo que falta)');
-  x.got = Math.round((x.got + q) * 1000) / 1000; x.hist.push({ ts: Date.now(), qty: q, by: dn(cur()), nota: f.n.value.trim() }); if (x.got >= x.falta) x.doneTs = Date.now();
+  x.got = Math.round((x.got + q) * 1000) / 1000; x.hist.push({ ts: Date.now(), qty: q, by: dn(cur()), nota: f.n.value.trim() }); if (x.got >= x.falta) { x.doneTs = Date.now(); tkCumplido(r, x, q); }
   tkLog(r, 'Faltante entregado: ' + x.name + ' ' + nq(q) + ' ' + uTxt(x.unit) + (x.got >= x.falta ? ' (completado)' : ' (aún faltan ' + nq(x.falta - x.got) + ')')); save(); closeModal(); toast('Entrega registrada'); render();
 };
 FORM.fanul = f => {
@@ -3196,9 +3205,12 @@ function nItemsBase() {
   if (u.role === 'tk_desp') S.tk.filter(r => r.state === 'devuelto').forEach(r => o.push(['tdv|' + r.id, 'Ticket devuelto por verificación: ' + r.cliente, cod(r)]));
   if (u.role === 'tk_desp') { stLow().forEach(p => o.push(['sl|' + p.id + '|' + p.qty, 'Almacén en mínimo: ' + p.name + ' (' + nq(p.qty) + ')', 'Hay que producir más'])); }
   if (u.role === 'tk_crea') S.tk.filter(r => r.state === 'encamino' && !r.avisadoR).forEach(r => o.push(['sa|' + r.id, (r.restOf ? 'Cantidad restante saliendo, avisa al cliente: ' : 'Pedido entregándose: ') + r.cliente, cod(r) + (r.planilla ? ' · chofer ' + r.planilla.chofer + (r.planilla.tel ? ' · tel. ' + r.planilla.tel : '') : '')]));
+  if (u.role === 'tk_crea') S.tk.filter(r => r.state !== 'cancelado' && (r.faltas || []).length && !incOpen().includes(r)).forEach(r => { const ts = Math.max(...r.faltas.map(f => f.doneTs || (f.anulado && f.anulado.ts) || 0)); if (ts && Date.now() - ts < 7 * 864e5) o.push(['ic|' + r.id + '|' + ts, 'Salió de incompletos: avisa al cliente ' + r.cliente, cod(r) + ' · pedido completado o cerrado']); });
+  if (u.role === 'cobranza') S.tk.filter(r => r.ord && !r.ord.copia && r.state === 'confirmado').forEach(r => o.push(['oq|' + r.id, 'Orden de pedido (retiro en persona): envía la copia a Eva', r.cliente + ' · ' + cod(r)]));
+  if (u.role === 'tk_anal') S.tk.filter(r => r.ord && r.ord.copia && r.state === 'confirmado').forEach(r => o.push(['oc|' + r.id, 'Facturación te envió la copia de la orden de pedido', r.cliente + ' · ' + cod(r)]));
   if (u.role === 'tk_ver') S.tk.filter(r => r.state === 'salida').forEach(r => o.push(['tv|' + r.id, 'Ticket por verificar: ' + r.cliente, cod(r)])); if (u.role === 'tk_ver') S.tk.filter(r => r.rapido && r.state === 'enviado').forEach(r => o.push(['tr|' + r.id, 'Despacho rápido: puedes pesar el restante de ' + r.cliente, cod(r)]));
   if (u.role === 'tk_alm') S.tk.filter(r => r.state === 'planilla').forEach(r => o.push(['ta|' + r.id, 'El camión llegó sin novedades: da la salida del almacén', r.cliente + ' · ' + cod(r)]));
-  if (u.role === 'tk_anal') { S.tk.filter(r => r.state === 'confirmado').forEach(r => o.push(['tn|' + r.id, 'Osmerly te envió un pedido: inclúyelo en una salida', r.cliente + ' · ' + cod(r)])); incOpen().forEach(r => o.push(['tf|' + r.id, 'Ticket incompleto marcado por Osmerly: recuérdale el pendiente', r.cliente + ' · ' + cod(r)])); }
+  if (u.role === 'tk_anal') { S.tk.filter(r => r.state === 'confirmado').forEach(r => o.push(['tn|' + r.id, (r.cumplido ? 'Faltante cumplido: registra su salida' : 'Osmerly te envió un pedido: inclúyelo en una salida'), r.cliente + ' · ' + cod(r)])); incOpen().forEach(r => o.push(['tf|' + r.id, 'Ticket incompleto marcado por Osmerly: recuérdale el pendiente', r.cliente + ' · ' + cod(r)])); }
   if (u.role === 'cobranza') { S.tk.filter(r => r.state === 'cobranza').forEach(r => o.push(['tc|' + r.id, 'Nuevo ticket en facturación', r.cliente + ' · ' + cod(r)])); S.mant.filter(r => r.state === 'cobranza').forEach(r => o.push(['mq|' + r.id, 'Solicitud de pedido firmada recibida', r.place])); }
   if (u.role === 'admin') S.msgs.forEach(m => o.push(['msg|' + m.id, 'Nuevo mensaje de ' + m.uname, m.subject || '']));
   if (u.role === 'admin_ti') tsLow().forEach(p => o.push(['tl|' + p.id + '|' + p.qty, 'Almacén de TI en mínimo: ' + p.name + ' (' + nq(p.qty) + ')', 'Hay que reponer']));
@@ -3712,7 +3724,7 @@ function mantNewForm() {
 function mantBoard(mine) {
   const cat = ui.rcat || '', c = CFG.mant, rs = mine.filter(r => !cat || r.place === cat).sort((a, b) => b.ts - a.ts);
   return hubBoard('mant', { t: 'Mis solicitudes', all: mine, items: rs, fbar: fbar('mant', 0), empty: 'Aún no has enviado solicitudes de mantenimiento.',
-    cols: c.st.map((x, i) => [x[1], HUBCOL[x[2]] || HUBCOL[''], r => r.state === x[0], i < 3]),
+    cols: c.st.filter(x => x[0] !== 'pedido').map((x, i) => [x[1], HUBCOL[x[2]] || HUBCOL[''], r => r.state === x[0], i < 3]),
     card: (r, col) => `<div class="kcard" style="--kc:${col}" data-q="${esc(norm([cod(r), r.place, r.text].join(' ')))}"><code>N.º ${cod(r)}</code><div class="kr">${esc(r.place)}</div><div class="kt">${esc(r.text)}</div><div class="kf">${fmt(r.ts)}</div>${uActs(r, 'mant')}${satBlock(r, 'mant')}</div>` });
 }
 const uMantHome = () => { const mine = S.mant.filter(r => r.uid === cur().id);
@@ -4060,9 +4072,9 @@ let NREAD = null, nGreet = false;
 const nKey = () => 'gilapp_nread_' + (ui.user || '');
 const NMOD = { mail: 'mail', doc: 'lib', msg: 'lib', sd: 'sdoc', sr: 'sdoc', pi: 'sdoc', pm: 'sdoc', pt: 'sdoc', ma: 'mant', mg: 'mant', mc: 'mant', mt: 'mant', cd: 'mant', tp: 'ti', tt: 'ti', ti: 'ti', tl: 'ti' };
 const MODN = { lib: 'Biblioteca', ti: 'Soporte técnico (TI)', mant: 'Mantenimiento', sdoc: 'Proyectos y documentos', own: 'Tu panel de trabajo', mail: 'Correos' };
-const NCOD = { mt: 'mant', mg: 'mant', mc: 'mant', mq: 'mant', ma: 'mant', cd: 'mant', ti: 'ti', tp: 'ti', tt: 'ti', sd: 'sdoc', sr: 'sdoc', td: 'tk', tdv: 'tk', tn: 'tk', tf: 'tk', tc: 'tk', ta: 'tk', sa: 'tk' };
+const NCOD = { mt: 'mant', mg: 'mant', mc: 'mant', mq: 'mant', ma: 'mant', cd: 'mant', ti: 'ti', tp: 'ti', tt: 'ti', sd: 'sdoc', sr: 'sdoc', td: 'tk', tdv: 'tk', tn: 'tk', tf: 'tk', tc: 'tk', ta: 'tk', sa: 'tk', ic: 'tk', oq: 'tk', oc: 'tk' };
 const nCode = k => { const p = k.split('|')[0], c = p === 'tv' ? (cur().role === 'tk_ver' ? 'tk' : 'ti') : NCOD[p]; if (!c || !Array.isArray(S[c])) return ''; const rest = k.slice(p.length + 1), r = S[c].find(x => x.id && rest.indexOf(x.id) === 0); const x = r ? cod(r) : ''; return x === '…' ? '' : x; };
-const WORK = { admin_ti: ['ti', 'tl'], admin_mant: ['mt'], sup_auto: ['mt', 'mc'], sup_infra: ['mt', 'mc'], gerente_mant: ['mg'], admin_sdoc: ['sd'], admin: ['sd', 'msg'], tk_desp: ['td', 'tdv', 'sl'], tk_ver: ['tv'], tk_alm: ['ta'], tk_anal: ['tn', 'tf'], tk_crea: ['sa'], cobranza: ['tc', 'mq'], rrhh: ['as'] };
+const WORK = { admin_ti: ['ti', 'tl'], admin_mant: ['mt'], sup_auto: ['mt', 'mc'], sup_infra: ['mt', 'mc'], gerente_mant: ['mg'], admin_sdoc: ['sd'], admin: ['sd', 'msg'], tk_desp: ['td', 'tdv', 'sl'], tk_ver: ['tv'], tk_alm: ['ta'], tk_anal: ['tn', 'tf', 'oc'], tk_crea: ['sa', 'ic'], cobranza: ['tc', 'mq', 'oq'], rrhh: ['as'] };
 function nTodoBar() {
   document.querySelectorAll('.ntodo').forEach(e => e.remove());
   const u = cur(), w = u && (WORK[u.role] || []), v = ui.view || '';
@@ -4311,7 +4323,7 @@ FORM.mant = f => {
 function mantBoard(mine) {
   const cat = ui.rcat || '', c = CFG.mant, rs = mine.filter(r => !cat || r.place === cat).sort((a, b) => b.ts - a.ts);
   return hubBoard('mant', { t: 'Mis reportes de fallas', all: mine, items: rs, fbar: fbar('mant', 0), empty: 'Aún no has enviado reportes de fallas.',
-    cols: c.st.map((x, i) => [x[1], HUBCOL[x[2]] || HUBCOL[''], r => r.state === x[0], i < 4]),
+    cols: c.st.filter(x => x[0] !== 'pedido').map((x, i) => [x[1], HUBCOL[x[2]] || HUBCOL[''], r => r.state === x[0], i < 3]),
     card: (r, col) => `<div class="kcard" style="--kc:${col}" data-q="${esc(norm([cod(r), r.place, r.text].join(' ')))}"><code>N.º ${cod(r)}</code><div class="kr">${esc(r.place)}</div><div class="kt">${esc(r.text)}</div><div class="kf">${fmt(r.ts)}${r.ot ? ' · Orden ' + esc(r.ot.no) : ''}</div>${r.state === 'atencion' ? uActs(r, 'mant') : ''}${satBlock(r, 'mant')}</div>` });
 }
 
@@ -5192,6 +5204,101 @@ FORM.pdnew = f => {
   const p = { id: uid(), uid: u.id, uname: dn(u), dept: u.dept || '', org: u.role, tipo, ts: now, fecha: todayYmd(), state: 'pd_ger', ref, refInfo: rr ? { rep: cod(rr), place: rr.place, text: rr.text, ot: rr.ot ? rr.ot.no : '' } : null, prio: E.prio.value, req: E.req.value || '', prov: E.prov ? E.prov.value.trim() : '', items, total: 0, just, obs: E.obs.value.trim(), firmaSol: firma, hist: [{ ts: now, a: 'Enviada al gerente', by: dn(u) }], upd: now };
   if (srv) p.srv = srv; S.ped.push(p); save(); closeModal(); ui.view = srv ? 'servicios' : 'pedidos'; ui.pf = { s: 'env' }; ui.pfFor = ui.view; toast('Solicitud enviada a Richard'); render();
 };
+
+
+/* ============================================================================
+   AJUSTES 30/11/2026 (2): teléfonos de 11 dígitos, choferes disponibles, retiro en persona,
+   faltante cumplido, aviso de incompletos, cifras visibles y precios para Facturación
+   ============================================================================ */
+(() => { const s = document.createElement('style'); s.textContent = '.tkc .tkt td+td{overflow-wrap:normal;word-break:normal}.tkc .tkt td b,.tkc .tkt td+td{font-variant-numeric:tabular-nums}.tkc .tkt td b{white-space:nowrap}.tkc .tkt th:first-child,.tkc .tkt td:first-child{width:42%}.tkc .tkt td+td,.tkc .tkt th+th{width:58%}.stq{flex-wrap:nowrap;white-space:nowrap}.qtybig{white-space:nowrap}td .stq,td .qtybig{min-width:max-content}.modal input[type=number]{width:100%;min-width:110px;font-variant-numeric:tabular-nums}.modal .qtyhint{font-size:18px;font-weight:700;white-space:nowrap}.mclose{position:absolute;right:10px;top:8px}'; document.head.appendChild(s); })();
+const TEL_MSG = 'El número de teléfono debe tener exactamente 11 dígitos';
+const telOk = v => /^\d{11}$/.test(String(v || '').trim());
+const TELK = /tel|tlf|cel|whats|m[oó]vil/i;
+function telCheckCli(f) { const ks = [...f.querySelectorAll('[name=ck]')], vs = [...f.querySelectorAll('[name=cv]')]; for (let i = 0; i < ks.length; i++) if (TELK.test(ks[i].value) && vs[i].value.trim() && !telOk(vs[i].value)) { toast(TEL_MSG); return false; } return true; }
+document.addEventListener('input', e => {
+  const t = e.target; if (!t || !t.matches) return;
+  const tel = t.matches('input[name=ct][type=tel]') || (t.name === 'cv' && t.closest('.cirow') && TELK.test((t.closest('.cirow').querySelector('[name=ck]') || {}).value || ''));
+  if (tel) { const d = t.value.replace(/\D/g, '').slice(0, 11); if (d !== t.value) t.value = d; }
+});
+const chFree = c => (c.disp || 'Disponible') === 'Disponible';
+
+/* ---- Faltante cumplido: vuelve a «Por registrar» para registrar su salida ---- */
+function tkCumplido(r, x, q) {
+  if (r.restId && S.tk.some(y => y.id === r.restId && !['cancelado', 'cobranza', 'despachado'].includes(y.state))) return;
+  const now = Date.now(), n = S.tk.filter(y => y.restOf === r.id).length + 1;
+  const c = { id: uid(), ent: r.ent, no: cod(r) + '-R' + n, uid: r.uid, uname: r.uname, cliente: r.cliente, clienteId: r.clienteId, dirId: r.dirId || '', tipo: r.tipo || '', cliCar: r.cliCar || [], nota: '', items: [{ pid: x.pid, name: x.name, unit: x.unit, qty: q, out: q }], state: 'confirmado', restOf: r.id, cumplido: true, ts: now, sent: now, verTs: now, verBy: dn(cur()), hist: [{ a: 'Faltante marcado como cumplido por Eva: vuelve a «Por registrar» para registrar su salida', by: dn(cur()), ts: now }] };
+  S.tk.push(c); r.restId = c.id; tkLog(r, 'Faltante cumplido (' + x.name + '): ' + cod(c) + ' vuelve a «Por registrar» para registrar su salida');
+}
+
+/* ---- Retiro en persona (entrega personal): sin chofer ni ruta; orden de pedido → Facturación → copia a Eva ---- */
+const ordPend = () => S.tk.filter(r => r.ord && !r.ord.copia && r.state === 'confirmado');
+function ordBox(r) {
+  if (r.ent !== 'personal' || r.state !== 'confirmado') return ''; const o = r.ord;
+  if (!o) return `<div class="panel stack" style="padding:10px"><div><span class="pill warn">Retiro en persona</span> <span class="small">No lleva chofer ni ruta</span></div><div class="small">El cliente retira en persona: genera la orden de pedido. Se envía a Facturación y ella te devuelve una copia.</div><button class="btn sm primary" data-act="ordgen" data-id="${r.id}">Generar orden de pedido</button></div>`;
+  return `<div class="panel stack" style="padding:10px"><div><span class="pill ${o.copia ? 'ok' : 'warn'}">${o.copia ? 'Copia recibida de Facturación' : 'Orden en Facturación'}</span> <span class="small">${esc(o.no)} · ${fp(o.ts)}</span></div>${o.copia ? `<div class="small">Copia enviada por ${esc(o.copia.by)} · ${fp(o.copia.ts)}</div><button class="btn sm primary" data-act="ordent" data-id="${r.id}">El cliente retiró: enviar a Yorgely</button>` : '<div class="small">Esperando que Facturación te envíe la copia.</div>'}</div>`;
+}
+function vOrd() {
+  const rs = S.tk.filter(r => r.ord && r.state === 'confirmado').sort((a, b) => b.ord.ts - a.ord.ts), pend = rs.filter(r => !r.ord.copia);
+  const card = r => `<div class="panel stack"><div class="between"><div><b>${esc(r.cliente)}</b><div class="small">${esc(cod(r))} · ${esc(r.ord.no)} · generada por ${esc(r.ord.by)} · ${fp(r.ord.ts)}</div></div><span class="pill ${r.ord.copia ? 'ok' : 'warn'}">${r.ord.copia ? 'Copia enviada' : 'Por atender'}</span></div><table class="tkt"><thead><tr><th>Producto</th><th>Cantidad</th></tr></thead><tbody>${r.ord.items.map(x => `<tr><td>${esc(x.name)}</td><td><b>${nq(x.kg)}</b> ${uTxt(x.unit)}</td></tr>`).join('')}</tbody></table>${r.ord.copia ? `<div class="small">Copia enviada a Eva por ${esc(r.ord.copia.by)} · ${fp(r.ord.copia.ts)}</div>` : `<button class="btn sm primary" data-act="ordcopia" data-id="${r.id}">Enviar copia a Eva</button>`}</div>`;
+  return `<div class="between"><div><h1>Órdenes de pedido</h1><p class="sub">Retiros en persona: Eva genera la orden y te la envía. La persona va físicamente a Facturación; luego tú le envías una copia a Eva.</p></div><button class="btn" data-act="refresh">Actualizar</button></div><div class="stats"><div class="stat"><b>${pend.length}</b><span>Por atender</span></div><div class="stat"><b>${rs.length - pend.length}</b><span>Copia enviada</span></div></div>${rs.length ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin-top:12px">${rs.map(card).join('')}</div>` : '<div class="tw"><div class="empty">No hay órdenes de pedido.</div></div>'}`;
+}
+Object.assign(ACT, {
+  ordgen: t => { const r = S.tk.find(x => x.id === t.dataset.id); if (!r || cur().role !== 'tk_anal' || r.ent !== 'personal' || r.state !== 'confirmado' || r.ord) return; const its = (r.items || []).filter(x => (+x.out || 0) > 0).map(x => ({ pid: x.pid, name: x.name, unit: x.unit, kg: +x.out })); if (!its.length) return toast('No hay nada marcado para sacar');
+    askConfirm('¿Generar la orden de pedido de ' + r.cliente + ' y enviarla a Facturación?', () => { r.ord = { no: 'OP-' + cod(r), ts: Date.now(), by: dn(cur()), items: its }; tkLog(r, 'Orden de pedido generada y enviada a Facturación (retiro en persona)'); save(); toast('Orden enviada a Facturación'); render(); }, 'Generar y enviar'); },
+  ordcopia: t => { const r = S.tk.find(x => x.id === t.dataset.id); if (!r || cur().role !== 'cobranza' || !r.ord || r.ord.copia) return; r.ord.copia = { by: dn(cur()), ts: Date.now() }; tkLog(r, 'Facturación envió la copia de la orden de pedido a Eva'); save(); toast('Copia enviada a Eva'); render(); },
+  ordent: t => { const r = S.tk.find(x => x.id === t.dataset.id); if (!r || cur().role !== 'tk_anal' || r.state !== 'confirmado' || !r.ord || !r.ord.copia) return;
+    askConfirm('¿El cliente ya retiró el pedido? Pasa a Yorgely (almacén).', () => { const now = Date.now(), hh = hhmm(); r.items.forEach(x => { x.pend = (+x.out || 0) < +x.qty; }); tkBuildFaltas(r);
+      r.planilla = { chofer: 'Retiro en persona', choferId: '', nombre: 'Retiro', apellido: 'en persona', tel: '', ruta: '—', hsal: hh, obs: '', items: r.ord.items, ts: now, upd: now, by: dn(cur()), regreso: hh };
+      r.state = 'planilla'; r.salidaPed = now; r.llegoTs = now; r.llegoBy = dn(cur()); r.planTs = now; r.entrega = { foto: '', desc: 'Retiro en persona: orden ' + r.ord.no, by: dn(cur()), ts: now };
+      let nr = 0; if ((r.faltas || []).some(f => fSt(f) === 'pendiente') && mkRest(r)) nr++; if (r.restOf) tkRestDone(r);
+      tkLog(r, 'Retiro en persona confirmado: ticket enviado a Yorgely (almacén)'); save(); toast('Enviado a Yorgely' + (nr ? '. Cantidad restante enviada a despacho rápido' : '')); render(); }, 'Confirmar retiro'); }
+});
+
+
+/* ============================================================================
+   AJUSTES (3): varios roles por usuario (permanentes o temporales), versiones de documentos y estadísticas de Atención al cliente
+   ============================================================================ */
+(() => { const s = document.createElement('style'); s.textContent = '.rsw{position:fixed;right:200px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:61;display:flex;align-items:center;gap:6px;background:var(--panel,#fff);border:1px solid var(--line,#d0d5dd);border-radius:999px;padding:4px 6px 4px 12px;box-shadow:0 2px 8px rgba(0,0,0,.18)}.rsw select{width:auto;min-height:0;padding:4px 8px;border-radius:999px}@media(max-width:700px){.rsw{right:12px;bottom:calc(112px + env(safe-area-inset-bottom,0px))}}'; document.head.appendChild(s); })();
+const roleOpts = u => { const p = u.role0 || u.role, ok = (u.extra || []).filter(e => !e.until || e.until >= todayYmd()); return ok.length ? [p, ...ok.map(e => e.role)] : []; };
+function roleSwitch(u) { const o = roleOpts(u); if (!o.length) return ''; return `<div class="rsw"><span class="small">Rol activo</span><select data-chg="rolsw">${o.map(r => `<option value="${r}" ${r === u.role ? 'selected' : ''}>${esc(RL[r] || r)}</option>`).join('')}</select></div>`; }
+function roleGuard() { const u = cur(); if (u && u.role0 && !roleOpts(u).includes(u.role) && !window.__rg) { window.__rg = 1; SB.from('profiles').update({ active_role: null }).eq('id', u.id).then(() => location.reload()); } }
+Object.assign(CHG, {
+  rolsw: async t => { const u = cur(), prim = u.role0 || u.role, v = t.value; try { await chain; const r = await SB.from('profiles').update({ active_role: v === prim ? null : v }).eq('id', u.id); if (r.error) throw r.error; } catch (e) { toast('No se pudo cambiar de rol: ' + ((e && e.message) || e)); return render(); } location.reload(); },
+  rolt: t => { const l = $('#rolfecha'); if (l) l.style.display = t.value === 't' ? '' : 'none'; }
+});
+const fmtYmd = d => String(d || '').split('-').reverse().join('/');
+function userRolesModal(id) {
+  const u = S.users.find(x => x.id === id); if (!u) return; const p = u.role0 || u.role, ex = u.extra || [], canSuper = (cur().role0 || cur().role) === 'admin';
+  const opts = Object.keys(RL).filter(k => !['admin', 'admin_users', 'user'].includes(k) && k !== p && !ex.some(e => e.role === k) && (k !== 'super' || canSuper));
+  openModal(`<div class="modal" style="max-width:520px"><div class="modal-h"><h2 style="margin:0">Roles de ${esc(dn(u))}</h2></div><div class="modal-b stack"><div class="small">Rol principal: <b>${esc(RL[p] || p)}</b>. Cada rol adicional le da otro panel; la persona cambia entre ellos con el selector «Rol activo».</div>${ex.length ? ex.map(e => `<div class="panel between"><div><b>${esc(RL[e.role] || e.role)}</b><div class="small">${e.until ? 'Temporal: hasta el ' + fmtYmd(e.until) + (e.until < todayYmd() ? ' · vencido' : '') : 'Permanente'}</div></div><button class="btn sm danger" data-act="rolrm" data-id="${u.id}" data-r="${e.role}">Quitar</button></div>`).join('') : '<div class="muted">No tiene roles adicionales.</div>'}<form data-form="userroles" data-id="${u.id}" class="stack"><b>Agregar rol</b><label>Rol<select name="r" required>${opts.map(k => `<option value="${k}">${esc(RL[k])}</option>`).join('')}</select></label><label>Duración<select name="t" data-chg="rolt"><option value="p">Permanente</option><option value="t">Temporal</option></select></label><label id="rolfecha" style="display:none">Hasta (inclusive)<input type="date" name="d" min="${todayYmd()}"></label><div class="err" id="rolerr" hidden></div><button class="btn primary">Agregar rol</button></form></div><div class="modal-f"><button type="button" class="btn" data-act="close">Cerrar</button></div></div>`);
+}
+Object.assign(ACT, {
+  userroles: t => { if (!['admin', 'admin_users'].includes(cur().role0 || cur().role)) return; userRolesModal(t.dataset.id); },
+  rolrm: t => { const u = S.users.find(x => x.id === t.dataset.id); if (!u) return; u.extra = (u.extra || []).filter(e => e.role !== t.dataset.r); save(); render(); userRolesModal(u.id); toast('Rol quitado'); }
+});
+FORM.userroles = f => {
+  const u = S.users.find(x => x.id === f.dataset.id), e = $('#rolerr'), bad = m => { e.textContent = m; e.hidden = false; }; if (!u) return;
+  const r = f.r.value, tmp = f.t.value === 't', d = f.d ? f.d.value : '';
+  if (!r) return bad('Elige un rol'); if (tmp && !d) return bad('Indica hasta qué fecha tendrá el rol'); if (tmp && d < todayYmd()) return bad('La fecha no puede ser anterior a hoy');
+  u.extra = [...(u.extra || []), { role: r, until: tmp ? d : null }]; save(); render(); userRolesModal(u.id); toast('Rol agregado');
+};
+
+/* ---- Versiones de documentos ---- */
+const dvSz = n => !n ? '' : n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+const docVer = d => (d.vers || []).length + 1;
+async function docSnap(d, note) { const blob = await getBlob(d), n = (d.vers || []).length + 1, key = d.id + '~v' + n; await idbPut(key, blob); return { n, key, fileName: d.fileName, mime: d.mime, size: d.size, ts: d.updated || d.created || Date.now(), arch: Date.now(), by: dn(cur()), note: note || '' }; }
+async function docReplace(d, nf, note) { const rec = await docSnap(d, note); await idbPut(d.id, nf); d.vers = [...(d.vers || []), rec]; Object.assign(d, { fileName: nf.name, mime: nf.type || 'application/octet-stream', size: nf.size, updated: Date.now(), revision: false }); delete d.data; }
+function docVersModal(id) {
+  const d = S.docs.find(x => x.id === id); if (!d) return; const vs = (d.vers || []).slice().reverse();
+  openModal(`<div class="modal" style="max-width:680px"><form data-form="docvers" data-id="${d.id}"><div class="modal-h"><h2 style="margin:0">Versiones · ${esc(d.title)}</h2></div><div class="modal-b stack"><div class="panel"><span class="pill ok">Versión ${docVer(d)} · actual</span><div style="margin-top:6px"><b>${esc(d.fileName)}</b> <span class="small">${dvSz(d.size)} · ${fmt(d.updated || d.created)}</span></div><div class="small">Es la que ven los usuarios con acceso.</div></div><div class="panel stack"><b>Subir una versión nueva</b><div class="small">La versión actual se guarda en el historial; nadie pierde la anterior.</div><label>Archivo<input type="file" name="f" required></label><label>¿Qué cambió? <span class="muted">(opcional)</span><textarea name="n" rows="2" maxlength="300"></textarea></label><button class="btn primary" id="dv_btn">Subir como versión ${docVer(d) + 1}</button></div><b>Historial</b>${vs.length ? vs.map(v => `<div class="panel between"><div><b>Versión ${v.n}</b> <span class="small">${esc(v.fileName)} · ${dvSz(v.size)}</span><div class="small">Reemplazada el ${fmt(v.arch)} por ${esc(v.by || '—')}${v.note ? ' · ' + esc(v.note) : ''}</div></div><div class="row"><button type="button" class="btn sm" data-act="dvdl" data-id="${d.id}" data-n="${v.n}">Descargar</button><button type="button" class="btn sm" data-act="dvrest" data-id="${d.id}" data-n="${v.n}">Restaurar</button></div></div>`).join('') : '<div class="muted">Todavía no hay versiones anteriores.</div>'}</div><div class="modal-f"><button type="button" class="btn" data-act="close">Cerrar</button></div></form></div>`);
+}
+Object.assign(ACT, {
+  docvers: t => { if ((cur().role0 || cur().role) !== 'admin') return; docVersModal(t.dataset.id); },
+  dvdl: async t => { const d = S.docs.find(x => x.id === t.dataset.id), v = d && (d.vers || []).find(x => x.n === +t.dataset.n); if (!v) return; const b = await idbGet(v.key); if (!b) return toast('No se pudo leer esa versión'); const url = URL.createObjectURL(b), a = document.createElement('a'); a.href = url; a.download = v.fileName; a.style.display = 'none'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); },
+  dvrest: t => { const d = S.docs.find(x => x.id === t.dataset.id), v = d && (d.vers || []).find(x => x.n === +t.dataset.n); if (!v) return;
+    askConfirm('¿Restaurar la versión ' + v.n + ' como la actual? La versión actual se guarda en el historial.', async () => { try { const b = await idbGet(v.key); if (!b) return toast('No se pudo leer esa versión'); const rec = await docSnap(d, 'Antes de restaurar la versión ' + v.n); await idbPut(d.id, b); d.vers = [...(d.vers || []), rec]; Object.assign(d, { fileName: v.fileName, mime: v.mime || b.type || 'application/octet-stream', size: v.size || b.size, updated: Date.now(), revision: false }); save(); render(); docVersModal(d.id); toast('Versión ' + v.n + ' restaurada'); } catch (e) { toast('No se pudo restaurar: ' + ((e && e.message) || e)); } }, 'Restaurar'); }
+});
+FORM.docvers = async f => { const d = S.docs.find(x => x.id === f.dataset.id), fl = f.f.files[0], b = $('#dv_btn'); if (!d || !fl) return; b.disabled = true; b.textContent = 'Subiendo…'; try { await docReplace(d, fl, f.n.value.trim()); save(); render(); docVersModal(d.id); toast('Versión ' + docVer(d) + ' subida'); } catch (e) { b.disabled = false; b.textContent = 'Subir como versión ' + (docVer(d) + 1); toast('No se pudo subir la versión: ' + ((e && e.message) || e)); } };
 
 </script>
 </body>
