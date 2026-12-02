@@ -129,6 +129,22 @@ main{padding:28px 32px;max-width:1100px;width:100%}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 .stat b{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em}
 .stat span{color:var(--muted);font-size:12px}
+.stat.go{text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%;transition:transform .12s,box-shadow .12s,border-color .12s}
+.stat.go:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.14);border-color:var(--brand-red)}
+.stat.go:focus-visible{outline:2px solid var(--brand-red);outline-offset:2px}
+.stat.go b{color:inherit}.stat.go span{display:block}
+.stat.go em{display:block;font-style:normal;font-size:12px;font-weight:600;color:var(--brand-red);margin-top:8px}
+.stat.go.alert{border-color:var(--brand-red)}
+.tl-day{font-weight:700;margin:20px 0 6px;color:var(--muted);text-transform:capitalize}
+.tl-i{display:flex;gap:12px;align-items:flex-start;padding:7px 0 7px 16px;margin-left:6px;border-left:2px solid var(--line);position:relative}
+.tl-i::before{content:'';position:absolute;left:-6px;top:13px;width:10px;height:10px;border-radius:50%;background:#2563eb}
+.tl-i.dl::before{background:#f59e0b}.tl-i.cf::before{background:#059669}
+.tl-t{width:44px;flex:none;font-size:12px;color:var(--muted);padding-top:1px}
+.lrgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px;margin-top:14px}
+.lrcard.on{border-color:var(--brand-red)!important}
+.mx td,.mx th{text-align:center;white-space:nowrap}
+.mx td:first-child,.mx th:first-child{text-align:left;position:sticky;left:0;background:var(--surface);z-index:1;white-space:normal;min-width:200px;max-width:280px}
+tr.clk{cursor:pointer}tr.clk:hover td{background:rgba(200,36,27,.07)}
 .sec-head{display:flex;justify-content:space-between;align-items:center;margin:18px 0 8px}
 .card-f{border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:10px;background:var(--bg)}
 .card-f .row{margin-bottom:8px}
@@ -341,6 +357,8 @@ html:has(#app.gw.light),body:has(#app.gw.light){background:#eaf1f8}
 .sndo .sndi{font-size:22px;width:30px;text-align:center;flex:none}
 .sndo .sndr{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);flex:none;position:relative}
 .sndo.on .sndr{border-color:var(--brand-red)}
+.dpo{display:flex;align-items:center;gap:12px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text)}
+.dpo .sndi{font-size:20px;width:30px;text-align:center;flex:none}
 .sndo.on .sndr::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--brand-red)}
 @media (max-width:720px){.sndb{bottom:calc(148px + env(safe-area-inset-bottom,0px))}}
 @media (max-width:640px){
@@ -656,6 +674,7 @@ document.documentElement.style.setProperty('--cow', 'url('+COW+')');
 const I = {
   logo: '<span class="logo"><img src="'+COW+'" alt=""></span>',
   globe: '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+  books: '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 21h19"/><rect x="4" y="4" width="4.2" height="16" rx=".9"/><path d="M4 8.5h4.2M4 16h4.2"/><rect x="9.8" y="8" width="4.2" height="12" rx=".9"/><path d="M9.8 12h4.2"/><rect x="15.6" y="5" width="4.4" height="15" rx=".9"/><path d="M15.6 9h4.4M15.6 17h4.4"/></svg>',
   lock: '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
   team: '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>'
 };
@@ -724,6 +743,7 @@ function render() {
   temaApply(u);
   app.innerHTML = (!own ? viewUser() : '<button class="btn sm" data-act="home" style="position:fixed;right:16px;bottom:' + (temaOk(u) ? 62 : 16) + 'px;z-index:60">⌂ Inicio</button>' + (u.role === 'admin' ? (ui.panel === 'sdoc' ? viewSdoc() : viewAdmin()) : u.role === 'admin_users' ? viewUAdm() : u.role === 'admin_sdoc' ? viewSdoc() : u.role === 'admin_ti' ? viewTI() : u.role === 'gerente_mant' ? viewGer() : u.role === 'compradora' ? viewCompra() : u.role === 'super' ? viewSuper() : u.role === 'aprobador' ? viewAprob() : u.role === 'rrhh' ? viewRH() : TKR[u.role] ? viewTK() : u.role === 'admin_mant' ? viewMant() : (u.role === 'sup_auto' || u.role === 'sup_infra') ? viewSup() : viewUser())) + temaBtn(u) + roleSwitch(u) + guiaBtn();
   if (own && u.role === 'admin' && ui.panel !== 'sdoc' && ui.view === 'subir') initUpload();
+  if (u.role === 'super') supDraw();
   if (STROLES.includes(u.role) && ui.view === 'stats') { tiStatsDraw(); if (u.role === 'cobranza' && ui.fsub !== 'tk') factDraw(); }
 }
 
@@ -762,22 +782,24 @@ function viewAdmin() {
 function vResumen() {
   const active = S.docs.filter(d => d.status === 'active').length;
   const trash = S.docs.filter(d => d.status === 'trash').length;
+  const arch = S.docs.filter(d => d.status === 'archive').length;
   const unread = S.msgs.filter(m => !m.read).length;
-  const recent = [...S.logs].reverse().slice(0, 8);
-  return `<h1>Resumen</h1><p class="sub">Vista general del almacén.</p>
+  const go = (v, n, l, hint, alert, tab) => `<button type="button" class="stat go${alert ? ' alert' : ''}" data-act="${tab ? 'golog' : 'nav'}" data-v="${v}" data-t="${tab || ''}" title="${esc(hint)}"><b>${n}</b><span>${l}</span><em>${hint} →</em></button>`;
+  return `<h1>Resumen</h1><p class="sub">Vista general del almacén. Toca una tarjeta para ir directo a ese panel.</p>
   <div class="stats">
-    <div class="stat"><b>${active}</b><span>Documentos activos</span></div>
-    <div class="stat"><b>${workers().length}</b><span>Usuarios</span></div>
-    <div class="stat"><b>${trash}</b><span>En papelera</span></div>
-    <div class="stat"><b>${unread}</b><span>Mensajes sin leer</span></div>
+    ${go('docs', active, 'Documentos activos', 'Ver documentos')}
+    ${go('users', workers().length, 'Usuarios', 'Ver usuarios')}
+    ${go('trash', trash, 'En papelera', 'Abrir papelera')}
+    ${go('archive', arch, 'Obsoletos', 'Ver obsoletos')}
+    ${go('msgs', unread, 'Mensajes sin leer', 'Leer mensajes', unread > 0)}
+    ${go('log', lrPend(), 'Lecturas pendientes', 'Ver confirmaciones', lrPend() > 0, 'lect')}
   </div>
   <div class="panel between">
     <div><h3>Horario laboral</h3><div class="muted" style="margin-top:2px">Al activar el bloqueo, ningún trabajador puede ver documentos. Al desactivarlo, cada uno recupera el acceso que tenía configurado.</div></div>
     <div class="row" style="flex:none"><span class="pill ${S.lockdown ? 'danger' : 'ok'}">${S.lockdown ? 'Acceso bloqueado' : 'Acceso normal'}</span>
       <label class="sw"><input type="checkbox" data-chg="lockdown" ${S.lockdown ? 'checked' : ''}><span></span></label></div>
   </div>
-  <h2>Actividad reciente</h2>
-  ${recent.length ? `<div class="tw"><table><thead><tr><th>Usuario</th><th>Acción</th><th>Documento</th><th>Fecha</th></tr></thead><tbody>${recent.map(l => `<tr><td>${esc(unm(l))}</td><td>${l.type === 'open' ? 'Apertura' : 'Descarga'}</td><td>${esc(l.title)}</td><td class="muted">${fmt(l.ts)}</td></tr>`).join('')}</tbody></table></div>` : `<div class="tw"><div class="empty">Sin actividad todavía.</div></div>`}`;
+  ${lrDocs().length ? `<div class="between"><h2 style="margin:0">Lecturas obligatorias</h2><button class="btn sm" data-act="golog" data-t="lect">Ver detalle</button></div><div class="tw" style="margin-top:10px"><table><thead><tr><th>Documento</th><th>Vence</th><th>Confirmaron</th></tr></thead><tbody>${lrDocs().slice(0, 6).map(d => { const s = lrStat(d); return `<tr class="clk" data-act="golog" data-t="lect" data-id="${d.id}"><td><b>${esc(d.title)}</b></td><td>${fmtYmd(d.req.due)}</td><td>${s.ok} de ${s.a.length}</td></tr>`; }).join('')}</tbody></table></div>` : ''}`;
 }
 
 function docVisCell(d) {
@@ -790,7 +812,7 @@ function vDocs() {
   return `<div class="between"><div><h1>Documentos</h1><p class="sub">Gestiona permisos, descarga y eliminación.</p></div><button class="btn primary" data-act="nav" data-v="subir">Subir documento</button></div>
   ${docs.length ? searchBox('tb_docs', 'Buscar documentos subidos…', MASCOT.admin) : ''}<div class="tw">${docs.length ? `<table><thead><tr><th>Documento</th><th>Compartido con</th><th>Con acceso</th><th>Descargar</th><th></th></tr></thead><tbody id="tb_docs">
   ${docs.map(d => `<tr data-q="${docQ(d)}">
-    <td><b>${esc(d.title)}</b><div class="small">${esc(d.fileName)} · ${fmt(d.created)}${(d.vers || []).length ? ` · <span class="pill">v${docVer(d)}</span>` : ''}</div>${physTag(d)}</td>
+    <td><b>${esc(d.title)}</b><div class="small">${esc(d.fileName)} · ${fmt(d.created)}${(d.vers || []).length ? ` · <span class="pill">v${docVer(d)}</span>` : ''}</div>${physTag(d)}${d.req ? `<div class="small" style="margin-top:4px"><span class="pill warn">Lectura obligatoria · ${fmtYmd(d.req.due)}</span></div>` : ''}</td>
     <td>${docVisCell(d)}</td>
     <td>${workers().filter(u => effective(d, u)).length} usuarios</td>
     <td><label class="sw"><input type="checkbox" data-chg="dl" data-id="${d.id}" ${canDl(d) ? 'checked' : ''}><span></span></label><div class="small" style="max-width:200px">${esc(dlScope(d))}</div></td>
@@ -877,7 +899,7 @@ async function submitUpload() {
   try { await idbPut(doc.id, file); }
   catch (e) { btn.disabled = false; btn.textContent = 'Subir documento'; return toast('No se pudo subir el archivo: ' + ((e && e.message) || e)); }
   S.docs.push(doc);
-  if ($('#f_info').checked) { const o = { id: doc.id, dist: $$('.i_dist:checked').map(x => x.value) }; $$('.i_f').forEach(x => o[x.dataset.t] = x.value.trim()); if (o.Modalidad === 'En físico') { o.resp = $$('.i_resp:checked').map(x => x.value); o.lugar = $('#i_lugar').value.trim(); } S.docinfo.push(o); }
+  if ($('#f_info').checked) { const o = { id: doc.id }; $$('.i_f').forEach(x => o[x.dataset.t] = x.value.trim()); if (o.Modalidad === 'En físico') { o.resp = $$('.i_resp:checked').map(x => x.value); o.lugar = $('#i_lugar').value.trim(); } S.docinfo.push(o); }
   const prevFixed = S.fixed;
   S.fixed = cards.filter(c => c.fix).map(c => ({ id: c.fid || uid(), t: c.t, d: c.d }));
   if (save()) { toast('Documento subido'); ui.view = 'docs'; render(); }
@@ -963,13 +985,14 @@ const physTag = d => {
   const rs = (i.resp || []).map(id => { const u = S.users.find(x => x.id === id); return u ? dn(u) : 'Usuario eliminado'; });
   return `<div class="small" style="margin-top:4px"><span class="pill warn">En físico</span> ${rs.length ? 'Responsable' + (rs.length > 1 ? 's' : '') + ': <b>' + esc(rs.join(', ')) + '</b>' : '<b>Sin responsable asignado</b>'}${i.lugar ? ' · Lugar: <b>' + esc(i.lugar) + '</b>' : ''}</div>`;
 };
+const physRows = (i, row) => { const rs = (i.resp || []).map(id => { const u = S.users.find(x => x.id === id); return u ? dn(u) : 'Usuario eliminado'; });
+  return row('Responsable' + (rs.length > 1 ? 's' : '') + ' de la copia física', rs.length ? esc(rs.join(', ')) : 'Sin responsable asignado') + row('Lugar de la copia física', esc(i.lugar)); };
 const INFO = ['Código', 'Nombre', 'Edición', 'Revisión', 'Fecha de edición', 'Fecha de revisión'];
 const infoBlock = () => `<div id="infoBlock" class="stack" hidden><div class="grid2">${INFO.map((t, i) => `<label>${t}<input class="i_f" data-t="${t}" ${i > 3 ? 'type="date"' : ''}></label>`).join('')}
-  <label>Modalidad de distribución<select class="i_f" data-t="Modalidad"><option value="">—</option><option>En línea</option><option>En físico</option></select></label></div>
+  <label>Modalidad de difusión<select class="i_f" data-t="Modalidad"><option value="">—</option><option>En línea</option><option>En físico</option></select></label></div>
   <div id="physBlock" class="stack" hidden><div><div class="between"><label>Responsables de la copia física (uno o más)</label><input type="search" id="r_search" placeholder="Buscar usuario…" style="width:220px" autocomplete="off"></div>
     <div style="max-height:200px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;margin-top:6px">${S.users.map(u => `<label class="r_row chk" data-q="${esc(norm(dn(u) + ' ' + u.name + ' ' + (u.dept || '')))}" style="display:flex;padding:7px 12px;border-bottom:1px solid var(--line)"><input type="checkbox" class="i_resp" value="${esc(u.id)}"> <span style="margin-left:8px">${esc(dn(u))}<span class="muted"> · ${esc(u.dept) || 'Sin departamento'}</span></span></label>`).join('')}</div></div>
-    <label>Lugar donde está la copia física<input id="i_lugar" maxlength="120" placeholder="Ej.: Oficina de Calidad, archivador 2"></label></div>
-  <div><label>Distribución (jefes de usuarios)</label><div class="row" style="flex-wrap:wrap;gap:6px 18px;margin-top:6px">${S.users.map(u => `<label class="chk"><input type="checkbox" class="i_dist" value="${esc(u.name)}"> ${esc(dn(u))}</label>`).join('')}</div></div></div>`;
+    <label>Lugar donde está la copia física<input id="i_lugar" maxlength="120" placeholder="Ej.: Oficina de Calidad, archivador 2"></label></div></div>`;
 
 /* ---- Departamentos ---- */
 function vDepts() {
@@ -1005,17 +1028,121 @@ function vArchive() {
     <td style="text-align:right;white-space:nowrap"><button class="btn sm" data-act="view" data-id="${d.id}">Ver</button> <button class="btn sm primary" data-act="docperm" data-id="${d.id}" data-arch="1">Dar acceso</button> <button class="btn sm danger" data-act="totrash" data-id="${d.id}">Eliminar</button></td></tr>`).join('')}${NORES(3)}</tbody></table>` : `<div class="empty">No hay documentos obsoletos.</div>`}</div>`;
 }
 
-/* ---- Historial ---- */
+/* ---- Historial: línea de tiempo, confirmación de lectura, usuarios inactivos y matriz por departamento ---- */
+const LT = [['line', 'Línea de tiempo'], ['lect', 'Confirmación de lectura'], ['inac', 'Usuarios inactivos'], ['mat', 'Matriz por departamento']];
+let LRC = { n: -1, r: null, m: null };
+const lrMap = () => { if (LRC.n !== S.logs.length || LRC.r !== S.logs) { const m = new Map(); S.logs.forEach(l => { if (l.type === 'confirm') m.set(l.uid + '|' + l.docId + '|' + l.v, l); }); LRC = { n: S.logs.length, r: S.logs, m }; } return LRC.m; };
+const lrConf = (d, id) => lrMap().get(id + '|' + d.id + '|' + docVer(d));
+const lrDocs = () => S.docs.filter(d => d.status === 'active' && d.req);
+const lrAud = d => workers().filter(u => effective(d, u));
+const lrState = (d, u) => { const c = lrConf(d, u.id); return c ? ['ok', c] : d.req.due < todayYmd() ? ['late', null] : ['pend', null]; };
+const lrStat = d => { const a = lrAud(d), r = a.map(u => lrState(d, u)[0]); return { a, ok: r.filter(x => x === 'ok').length, late: r.filter(x => x === 'late').length, pend: r.filter(x => x === 'pend').length }; };
+const lrPend = () => lrDocs().reduce((t, d) => { const x = lrStat(d); return t + x.pend + x.late; }, 0);
+const lrMine = u => S.docs.filter(d => d.status === 'active' && d.req && canAccess(d, u) && !lrConf(d, u.id));
+const reqPill = (d, u) => !d.req ? '' : lrConf(d, u.id) ? '<span class="pill ok">Leído</span>' : `<span class="pill ${d.req.due < todayYmd() ? 'danger' : 'warn'}">Obligatorio · ${fmtYmd(d.req.due)}</span>`;
+const lrBanner = inLib => { const u = cur(), p = lrMine(u); if (!p.length) return ''; return `<div class="panel between" style="border-left:3px solid var(--brand-red)"><div><b>Tienes ${p.length} documento${p.length === 1 ? '' : 's'} por leer y confirmar</b><div class="small">${p.slice(0, 3).map(d => esc(d.title) + ' (hasta ' + fmtYmd(d.req.due) + ')').join(' · ')}${p.length > 3 ? ' · …' : ''}</div></div>${inLib ? '' : '<button class="btn sm primary" data-act="unav" data-v="lib">Ir a la biblioteca</button>'}</div>`; };
+const lrBox = (d, u) => { if (!d.req) return ''; const c = lrConf(d, u.id), late = d.req.due < todayYmd();
+  return `<div class="card-f no-print lr-box" style="margin:0 0 14px;border-left:3px solid ${c ? '#059669' : 'var(--brand-red)'}"><b>Lectura obligatoria</b><div class="muted" style="margin-top:4px">${c ? 'Confirmaste que lo leíste el ' + fmt(c.ts) + '.' : 'Léelo y confirma antes del ' + fmtYmd(d.req.due) + (late ? ' (el plazo ya venció)' : '') + '.'}${d.req.note ? '<br>' + esc(d.req.note) : ''}</div>${c ? '' : `<div style="margin-top:8px"><button class="btn sm primary" data-act="lrconf" data-id="${d.id}">Confirmo que lo leí</button></div>`}</div>`; };
+
 function vLog() {
-  const ws = workers();
-  const sum = ws.map(u => { const l = S.logs.filter(x => x.uid === u.id); return { u, o: l.filter(x => x.type === 'open').length, d: l.filter(x => x.type === 'download').length, last: l.length ? l[l.length - 1].ts : 0 }; });
-  const logs = [...S.logs].reverse().filter(l => !ui.logUser || l.uid === ui.logUser).slice(0, 200);
-  return `<h1>Historial</h1><p class="sub">Aperturas y descargas por trabajador.</p>
-  <h2>Resumen por usuario</h2>
-  <div class="tw" style="margin-bottom:20px">${sum.length ? `<table><thead><tr><th>Usuario</th><th>Departamento</th><th>Aperturas</th><th>Descargas</th><th>Última actividad</th></tr></thead><tbody>${sum.map(s => `<tr><td><b>${esc(dn(s.u))}</b></td><td>${esc(s.u.dept) || 'Sin asignar'}</td><td>${s.o}</td><td>${s.d}</td><td class="muted">${s.last ? fmt(s.last) : '—'}</td></tr>`).join('')}</tbody></table>` : `<div class="empty">Sin usuarios.</div>`}</div>
-  <div class="between"><h2 style="margin:0">Detalle</h2><select data-chg="logfilter" style="width:220px"><option value="">Todos los usuarios</option>${ws.map(u => `<option value="${u.id}" ${ui.logUser === u.id ? 'selected' : ''}>${esc(dn(u))}</option>`).join('')}</select></div>
-  <div class="tw" style="margin-top:10px">${logs.length ? `<table><thead><tr><th>Usuario</th><th>Acción</th><th>Documento</th><th>Fecha</th></tr></thead><tbody>${logs.map(l => `<tr><td>${esc(unm(l))}</td><td><span class="pill ${l.type === 'open' ? '' : 'warn'}">${l.type === 'open' ? 'Apertura' : 'Descarga'}</span></td><td>${esc(l.title)}</td><td class="muted">${fmt(l.ts)}</td></tr>`).join('')}</tbody></table>` : `<div class="empty">Sin registros.</div>`}</div>`;
+  const t = ui.lt = LT.some(x => x[0] === ui.lt) ? ui.lt : 'line', p = lrPend();
+  const body = { line: lgLine, lect: lgLect, inac: lgInac, mat: lgMat }[t]();
+  return `<h1>Historial</h1><p class="sub">Qué pasa con los documentos: quién los abre, quién confirmó su lectura y a quién no le están llegando.</p>
+  <div class="row" style="flex-wrap:wrap;margin-bottom:14px">${LT.map(([k, l]) => `<button class="btn sm ${t === k ? 'primary' : ''}" data-act="ltab" data-v="${k}">${l}${k === 'lect' && p ? ` · ${p} pendiente${p === 1 ? '' : 's'}` : ''}</button>`).join('')}</div>${body}`;
 }
+
+/* 1. Línea de tiempo */
+function lgLine() {
+  const f = ui.lf = Object.assign({ u: '', a: '', q: '', n: 120 }, ui.lf), q = norm(f.q), ev = [], idx = new Map();
+  const dk = ts => { const d = new Date(ts); return d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate(); };
+  for (let i = S.logs.length - 1; i >= 0; i--) { const l = S.logs[i];
+    if (f.u && l.uid !== f.u) continue; if (f.a && l.type !== f.a) continue; if (q && !norm(unm(l) + ' ' + l.title).includes(q)) continue;
+    const k = dk(l.ts) + '|' + l.uid + '|' + l.docId + '|' + l.type, e = idx.get(k);
+    if (e) e.n++; else { const x = { l, n: 1 }; idx.set(k, x); ev.push(x); } }
+  const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+  const lab = ts => { const d = new Date(ts), diff = Math.round((t0 - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5); return diff === 0 ? 'Hoy' : diff === 1 ? 'Ayer' : d.toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); };
+  let g = '', h = '';
+  ev.slice(0, f.n).forEach(({ l, n }) => { const gl = lab(l.ts); if (gl !== g) { g = gl; h += `<div class="tl-day">${esc(gl)}</div>`; }
+    const u = S.users.find(x => x.id === l.uid), verb = l.type === 'open' ? 'abrió' : l.type === 'download' ? 'descargó' : 'confirmó la lectura de', cls = l.type === 'open' ? '' : l.type === 'download' ? 'dl' : 'cf';
+    h += `<div class="tl-i ${cls}"><span class="tl-t">${new Date(l.ts).toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' })}</span><div><b>${esc(unm(l))}</b> ${verb} <b>${esc(l.title)}</b>${n > 1 ? ` <span class="muted">(${n} veces)</span>` : ''}<div class="small">${esc((u && u.dept) || 'Sin departamento')}</div></div></div>`; });
+  return `<div class="panel row" style="flex-wrap:wrap;gap:12px;align-items:flex-end"><label>Usuario<select data-chg="hf" data-o="lf" data-k="u" style="min-width:190px"><option value="">Todos</option>${workers().map(u => `<option value="${esc(u.id)}" ${f.u === u.id ? 'selected' : ''}>${esc(dn(u))}</option>`).join('')}</select></label>
+    <label>Acción<select data-chg="hf" data-o="lf" data-k="a">${[['', 'Todas'], ['open', 'Aperturas'], ['download', 'Descargas'], ['confirm', 'Confirmaciones de lectura']].map(([v, l]) => `<option value="${v}" ${f.a === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+    <label>Buscar<input data-chg="hf" data-o="lf" data-k="q" value="${esc(f.q)}" placeholder="Usuario o documento" autocomplete="off"></label></div>
+  ${ev.length ? `<div style="margin-top:6px">${h}</div>${ev.length > f.n ? `<div style="margin-top:14px"><button class="btn" data-act="lmore">Ver más (${ev.length - f.n} restantes)</button></div>` : ''}` : '<div class="tw" style="margin-top:14px"><div class="empty">No hay movimientos con estos filtros.</div></div>'}`;
+}
+
+/* 4. Confirmación de lectura */
+function lgLect() {
+  const ds = lrDocs(), sel = ds.find(d => d.id === ui.lrDoc) || ds[0], ft = ui.lrf || '';
+  const head = `<div class="between" style="gap:12px;flex-wrap:wrap"><div class="small" style="max-width:640px">Marca un documento como obligatorio y pon una fecha límite: aquí ves quién ya confirmó que lo leyó y quién falta. Si subes una versión nueva, se vuelve a pedir la confirmación.</div><button class="btn primary" data-act="lrnew">Marcar documento obligatorio</button></div>`;
+  if (!ds.length) return head + '<div class="tw" style="margin-top:12px"><div class="empty">Todavía no hay documentos obligatorios.</div></div>';
+  const cards = ds.map(d => { const x = lrStat(d), pct = x.a.length ? Math.round(100 * x.ok / x.a.length) : 0;
+    return `<button type="button" class="panel stack lrcard ${sel.id === d.id ? 'on' : ''}" data-act="lrdoc" data-id="${d.id}" style="margin:0;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer"><b>${esc(d.title)}</b><div class="small">Vence el ${fmtYmd(d.req.due)}${d.req.due < todayYmd() && x.ok < x.a.length ? ' · <span style="color:var(--brand-red)">vencido</span>' : ''}</div><div style="height:8px;border-radius:99px;background:var(--line)"><div style="height:8px;border-radius:99px;background:${pct === 100 ? '#059669' : 'var(--brand-red)'};width:${pct}%"></div></div><div class="small"><b>${x.ok}</b> de ${x.a.length} confirmaron${x.late ? ` · <b>${x.late}</b> fuera de plazo` : ''}</div></button>`; }).join('');
+  const x = lrStat(sel), rows = x.a.map(u => ({ u, st: lrState(sel, u) })).filter(r => !ft || (ft === 'ok' ? r.st[0] === 'ok' : r.st[0] !== 'ok')).sort((a, b) => (a.st[0] === 'ok') - (b.st[0] === 'ok') || dn(a.u).localeCompare(dn(b.u), 'es'));
+  const pill = st => st[0] === 'ok' ? `<span class="pill ok">Confirmó · ${fmt(st[1].ts)}</span>` : st[0] === 'late' ? '<span class="pill danger">Fuera de plazo</span>' : '<span class="pill warn">Pendiente</span>';
+  const np = x.pend + x.late;
+  return head + `<div class="lrgrid">${cards}</div>
+  <div class="panel stack" style="margin-top:14px"><div class="between" style="gap:12px;flex-wrap:wrap"><div><h2 style="margin:0">${esc(sel.title)}</h2><div class="small">Fecha límite: ${fmtYmd(sel.req.due)}${sel.req.note ? ' · ' + esc(sel.req.note) : ''}</div></div>
+    <div class="row" style="flex-wrap:wrap"><button class="btn sm" data-act="lredit" data-id="${sel.id}">Cambiar fecha</button><button class="btn sm" data-act="lrremind" data-id="${sel.id}" ${np ? '' : 'disabled'}>Recordar a los pendientes (${np})</button><button class="btn sm danger" data-act="lrdel" data-id="${sel.id}">Quitar obligación</button></div></div>
+    <div class="row" style="flex-wrap:wrap">${[['', 'Todos (' + x.a.length + ')'], ['pend', 'Faltan (' + np + ')'], ['ok', 'Confirmaron (' + x.ok + ')']].map(([k, l]) => `<button class="btn sm ${ft === k ? 'primary' : ''}" data-act="lrflt" data-v="${k}">${l}</button>`).join('')}</div>
+    ${rows.length ? `<div class="tw"><table><thead><tr><th>Usuario</th><th>Departamento</th><th>Estado</th></tr></thead><tbody>${rows.map(r => `<tr><td><b>${esc(dn(r.u))}</b></td><td>${esc(r.u.dept) || '<span class="muted">Sin asignar</span>'}</td><td>${pill(r.st)}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Nadie en esta lista.</div>'}</div>`;
+}
+function lrModal(id) {
+  const d = id && S.docs.find(x => x.id === id), act = S.docs.filter(x => x.status === 'active');
+  if (id && !d) return; if (!id && !act.length) return toast('Primero sube un documento');
+  openModal(`<div class="modal" style="max-width:520px"><form data-form="lrset" ${id ? `data-id="${id}"` : ''}><div class="modal-h"><h2 style="margin:0">Lectura obligatoria</h2></div><div class="modal-b stack">
+    ${id ? `<div><b>${esc(d.title)}</b></div>` : `<label>Documento<select name="doc" required><option value="">Elige un documento…</option>${act.map(x => `<option value="${x.id}">${esc(x.title)}${x.req ? ' (ya es obligatorio)' : ''}</option>`).join('')}</select></label>`}
+    <label>Fecha límite para leerlo<input type="date" name="due" value="${d && d.req ? esc(d.req.due) : ''}" min="${todayYmd()}" required></label>
+    <label>Nota para los usuarios (opcional)<textarea name="note" rows="2" maxlength="200">${d && d.req ? esc(d.req.note || '') : ''}</textarea></label>
+    <div class="small">Lo verán, con su fecha límite, quienes tengan acceso al documento. Para confirmar, abren el documento y pulsan «Confirmo que lo leí».</div></div>
+    <div class="modal-f"><button type="button" class="btn" data-act="close">Cancelar</button><button class="btn primary">Guardar</button></div></form></div>`);
+}
+
+/* 6. Usuarios inactivos */
+function lgInac() {
+  const f = ui.li = Object.assign({ days: '30', dept: '' }, ui.li), now = Date.now(), D = +f.days, last = new Map(), cnt = new Map();
+  S.logs.forEach(l => { if (!last.has(l.uid) || l.ts > last.get(l.uid)) last.set(l.uid, l.ts); const c = cnt.get(l.uid) || { o: 0, d: 0 }; if (l.type === 'open') c.o++; else if (l.type === 'download') c.d++; cnt.set(l.uid, c); });
+  const ws = workers().filter(u => !f.dept || u.dept === f.dept).map(u => ({ u, ts: last.get(u.id) || 0, c: cnt.get(u.id) || { o: 0, d: 0 } }));
+  const dd = x => Math.floor((now - x.ts) / 864e5), inact = ws.filter(x => !x.ts || dd(x) >= D).sort((a, b) => a.ts - b.ts || dn(a.u).localeCompare(dn(b.u), 'es'));
+  const kp = (v, l) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`, never = ws.filter(x => !x.ts).length;
+  return `<div class="panel row" style="flex-wrap:wrap;gap:12px;align-items:flex-end"><label>Sin actividad desde hace<select data-chg="hf" data-o="li" data-k="days">${[7, 15, 30, 60, 90].map(n => `<option value="${n}" ${D === n ? 'selected' : ''}>${n} días o más</option>`).join('')}</select></label>
+    <label>Departamento<select data-chg="hf" data-o="li" data-k="dept"><option value="">Todos</option>${S.depts.map(n => `<option ${f.dept === n ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label></div>
+  <div class="stats" style="margin-top:12px">${kp(ws.length, 'Usuarios')}${kp(ws.filter(x => x.ts && dd(x) < 7).length, 'Con actividad en los últimos 7 días')}${kp(inact.length, 'Sin actividad hace ' + D + ' días o más')}${kp(never, 'Nunca han abierto un documento')}</div>
+  <div class="small" style="margin-bottom:10px">La actividad se cuenta cuando el usuario abre, descarga o confirma la lectura de un documento. Sirve para detectar cuentas que ya no se usan, por ejemplo las de personas que salieron de la empresa.</div>
+  ${inact.length ? `<div class="tw"><table><thead><tr><th>Usuario</th><th>Departamento</th><th>Cargo</th><th>Última actividad</th><th>Aperturas / descargas</th></tr></thead><tbody>${inact.map(x => `<tr><td><b>${esc(dn(x.u))}</b></td><td>${esc(x.u.dept) || '<span class="muted">Sin asignar</span>'}</td><td>${esc(x.u.cargo) || '<span class="muted">Sin cargo</span>'}</td><td>${x.ts ? fmt(x.ts) + ' <span class="muted">· hace ' + dd(x) + ' día' + (dd(x) === 1 ? '' : 's') + '</span>' : '<span class="pill danger">Nunca</span>'}</td><td>${x.c.o} / ${x.c.d}</td></tr>`).join('')}</tbody></table></div>` : '<div class="tw"><div class="empty">Nadie está inactivo con este criterio.</div></div>'}`;
+}
+
+/* 7. Matriz documento por departamento */
+function lgMat() {
+  const f = ui.lm = Object.assign({ p: '0', q: '' }, ui.lm), from = f.p === '0' ? 0 : Date.now() - (+f.p) * 864e5, seen = new Set(), q = norm(f.q);
+  S.logs.forEach(l => { if (l.ts >= from) seen.add(l.uid + '|' + l.docId); });
+  const ws = workers(), depts = [...S.depts.filter(n => ws.some(u => u.dept === n)), ...(ws.some(u => !u.dept) ? [''] : [])];
+  const rows = S.docs.filter(d => d.status === 'active' && (!q || norm(d.title).includes(q))).map(d => { const c = depts.map(n => { const a = ws.filter(u => (u.dept || '') === n && effective(d, u)); return { y: a.length, x: a.filter(u => seen.has(u.id + '|' + d.id)).length }; }), y = c.reduce((t, k) => t + k.y, 0), x = c.reduce((t, k) => t + k.x, 0); return { d, c, x, y }; })
+    .sort((a, b) => (a.y ? a.x / a.y : 2) - (b.y ? b.x / b.y : 2) || a.d.title.localeCompare(b.d.title, 'es'));
+  const cell = k => !k.y ? '<td class="muted">—</td>' : `<td style="background:${k.x ? `rgba(5,150,105,${(.15 + .55 * k.x / k.y).toFixed(2)})` : 'rgba(200,36,27,.18)'}" title="${k.x} de ${k.y} personas lo abrieron">${k.x}/${k.y}</td>`;
+  return `<div class="panel row" style="flex-wrap:wrap;gap:12px;align-items:flex-end"><label>Período<select data-chg="hf" data-o="lm" data-k="p">${[['0', 'Todo el historial'], ['30', 'Últimos 30 días'], ['90', 'Últimos 90 días']].map(([v, l]) => `<option value="${v}" ${f.p === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label><label>Buscar documento<input data-chg="hf" data-o="lm" data-k="q" value="${esc(f.q)}" placeholder="Nombre del documento" autocomplete="off"></label></div>
+  <div class="small" style="margin:10px 0">Cada casilla muestra <b>cuántas personas del departamento abrieron el documento</b> sobre <b>cuántas pueden verlo</b>. Rojo: nadie lo ha abierto. Verde: mientras más intenso, más gente. «—»: el departamento no tiene acceso. Arriba quedan los documentos que menos llegan.</div>
+  ${rows.length && depts.length ? `<div class="tw"><table class="mx"><thead><tr><th>Documento</th>${depts.map(n => `<th>${esc(n) || 'Sin departamento'}</th>`).join('')}<th>Total</th></tr></thead><tbody>${rows.map(r => `<tr><td><b>${esc(r.d.title)}</b></td>${r.c.map(cell).join('')}${cell({ x: r.x, y: r.y })}</tr>`).join('')}</tbody></table></div>` : '<div class="tw"><div class="empty">No hay documentos o departamentos para mostrar.</div></div>'}`;
+}
+const ACT = {}, CHG = {}, FORM = {}; /* declarados antes de su primer uso */
+Object.assign(CHG, { hf: t => { const o = (ui[t.dataset.o] = ui[t.dataset.o] || {}); o[t.dataset.k] = t.value; if (t.dataset.o === 'lf') o.n = 120; render(); } });
+Object.assign(ACT, {
+  ltab: t => { ui.lt = t.dataset.v; render(); },
+  golog: t => { ui.view = 'log'; ui.lt = t.dataset.t || 'line'; if (t.dataset.id) ui.lrDoc = t.dataset.id; render(); window.scrollTo(0, 0); },
+  lmore: () => { ui.lf = ui.lf || {}; ui.lf.n = (ui.lf.n || 120) + 120; render(); },
+  lrdoc: t => { ui.lrDoc = t.dataset.id; render(); },
+  lrflt: t => { ui.lrf = t.dataset.v; render(); },
+  lrnew: () => lrModal(''), lredit: t => lrModal(t.dataset.id),
+  lrdel: t => { const d = S.docs.find(x => x.id === t.dataset.id); if (!d || !d.req) return; askConfirm('¿Quitar la obligación de leer «' + d.title + '»? Las confirmaciones ya hechas se conservan.', () => { delete d.req; save(); closeModal(); toast('Obligación quitada'); render(); }, 'Quitar obligación'); },
+  lrremind: t => { const d = S.docs.find(x => x.id === t.dataset.id); if (!d || !d.req) return; const to = lrAud(d).filter(u => lrState(d, u)[0] !== 'ok').map(u => u.id); if (!to.length) return;
+    askConfirm('Se enviará un correo a ' + to.length + ' persona(s) que aún no confirman «' + d.title + '».', () => { S.mails.push({ id: uid(), to, subject: 'Lectura obligatoria: ' + d.title, text: 'Debes leer y confirmar el documento «' + d.title + '» antes del ' + fmtYmd(d.req.due) + '. Entra a la Biblioteca GILACA, ábrelo y pulsa «Confirmo que lo leí».', ts: Date.now() }); save(); closeModal(); toast('Recordatorio enviado'); render(); }, 'Enviar recordatorio'); },
+  lrconf: t => { const d = S.docs.find(x => x.id === t.dataset.id), u = cur(); if (!d || !d.req || !canAccess(d, u) || lrConf(d, u.id)) return;
+    S.logs.push({ id: uid(), uid: u.id, uname: dn(u), docId: d.id, title: d.title, type: 'confirm', v: docVer(d), ts: Date.now() });
+    if (save()) { toast('Lectura confirmada. ¡Gracias!'); const b = t.closest('.lr-box'); if (b) b.outerHTML = lrBox(d, u); render(); } }
+});
+Object.assign(FORM, { lrset: f => { const E = f.elements, d = S.docs.find(x => x.id === (f.dataset.id || (E.doc && E.doc.value))), due = E.due.value;
+  if (!d || !due) return toast('Elige el documento y la fecha límite');
+  d.req = { due, note: E.note.value.trim(), ts: d.req ? d.req.ts : Date.now(), by: cur().id }; save(); closeModal(); ui.lrDoc = d.id; ui.lt = 'lect'; ui.view = 'log'; toast('Lectura obligatoria guardada'); render(); } });
 
 /* ---- Mensajes ---- */
 function vMsgs() {
@@ -1090,11 +1217,11 @@ function userPermModal(id) {
 /* ============ Área del usuario ============ */
 function viewUser() {
   const u = cur();
-  const nav = [['history', 'Historial'], ['mail', 'Correos'], ['contact', 'Contactar al administrador'], ['tono', 'Tono de notificación']];
+  const nav = [['mail', 'Correos'], ['contact', 'Contactar al administrador'], ['tono', 'Tono de notificación']];
   const active = ui.uview.startsWith('folder') ? 'lib' : ui.uview;
   const inMod = ['lib', 'ti', 'mant', 'sdoc'].includes(active);
   const back = active === 'desk' ? '' : '<button class="btn sm" data-act="unav" data-v="desk">← Regresa al comienzo</button>';
-  const V = ui.uview.startsWith('folder') ? uFolder : ui.uview === 'history' ? uHistory : ui.uview === 'contact' ? uContact : ui.uview === 'tono' ? uTono : ui.uview === 'mail' ? uMail : ui.uview === 'lib' ? uLib : ui.uview === 'ti' ? uTI : ui.uview === 'mant' ? uMant : ui.uview === 'sdoc' ? uSdoc : uDesk;
+  const V = ui.uview.startsWith('folder') ? uFolder : ui.uview === 'contact' ? uContact : ui.uview === 'tono' ? uTono : ui.uview === 'mail' ? uMail : ui.uview === 'lib' ? uLib : ui.uview === 'ti' ? uTI : ui.uview === 'mant' ? uMant : ui.uview === 'sdoc' ? uSdoc : uDesk;
   return `<div class="top"><div class="brand">${I.logo} <span>GilApp</span></div>
     ${back}${inMod ? '' : `<nav>${nav.map(([k, l]) => `<button data-act="unav" data-v="${k}" class="${active === k ? 'on' : ''}">${l}</button>`).join('')}</nav>`}
     <div class="right row"><span class="muted">${esc(dn(u))} · ${esc(u.dept) || 'Sin departamento'}</span><button class="btn sm" data-act="logout">Salir</button></div></div>
@@ -1104,22 +1231,15 @@ const myDocs = (u, vis) => S.docs.filter(d => d.vis === vis && canAccess(d, u));
 const FOLDERS = u => [['public', 'Documentos públicos', 'Visibles para todos', I.globe], ['private', 'Mis documentos', 'Solo tú puedes verlos', I.lock], ['dept', 'Departamento: ' + (u.dept || 'sin asignar'), 'Compartidos con tu departamento', I.team]];
 function uLib() {
   const u = cur();
-  return `<h1>Biblioteca GILACA</h1><p class="sub">Tus documentos, organizados por carpeta.</p><div class="folders">
+  return `${lrBanner(1)}<h1>Biblioteca GILACA</h1><p class="sub">Tus documentos, organizados por carpeta.</p><div class="folders">
   ${FOLDERS(u).map(([k, t, s, ic]) => { const n = myDocs(u, k).length; return `<button class="folder" data-act="folder" data-v="${k}" ${S.lockdown ? 'disabled' : ''}>${ic}<b>${esc(t)}</b><span>${s} · ${n} documento${n === 1 ? '' : 's'}</span></button>`; }).join('')}</div>
-  ${(() => { const all = S.lockdown ? [] : S.docs.filter(d => canAccess(d, u)); return `<h2 style="margin-top:26px">Todos mis documentos</h2>${all.length ? searchBox('tb_all', 'Buscar en todos mis documentos…') : ''}<div class="tw">${all.length ? `<table><thead><tr><th>Documento</th><th>Archivo</th><th></th></tr></thead><tbody id="tb_all">${all.map(d => `<tr data-q="${docQ(d)}"><td><b>${esc(d.title)}</b></td><td class="muted">${esc(d.fileName)}</td><td style="text-align:right">${openBtn(d)}</td></tr>`).join('')}${NORES(3)}</tbody></table>` : `<div class="empty">No tienes documentos compartidos.</div>`}</div>`; })()}`;
+  ${(() => { const all = S.lockdown ? [] : S.docs.filter(d => canAccess(d, u)); return `<h2 style="margin-top:26px">Todos mis documentos</h2>${all.length ? searchBox('tb_all', 'Buscar en todos mis documentos…') : ''}<div class="tw">${all.length ? `<table><thead><tr><th>Documento</th><th>Archivo</th><th></th></tr></thead><tbody id="tb_all">${all.map(d => `<tr data-q="${docQ(d)}"><td><b>${esc(d.title)}</b> ${reqPill(d, u)}</td><td class="muted">${esc(d.fileName)}</td><td style="text-align:right">${openBtn(d)}</td></tr>`).join('')}${NORES(3)}</tbody></table>` : `<div class="empty">No tienes documentos compartidos.</div>`}</div>`; })()}`;
 }
 function uFolder() {
   const u = cur(), k = ui.uview.split(':')[1];
   const f = FOLDERS(u).find(x => x[0] === k); const docs = myDocs(u, k);
   return `<button class="link" data-act="unav" data-v="lib">← Biblioteca GILACA</button><h1 style="margin-top:8px">${esc(f[1])}</h1><p class="sub">${f[2]}</p>
-  ${docs.length ? searchBox('tb_folder', 'Buscar en esta carpeta…', MASCOT[k]) : ''}<div class="tw">${docs.length ? `<table><thead><tr><th>Documento</th><th>Archivo</th><th></th></tr></thead><tbody id="tb_folder">${docs.map(d => `<tr data-q="${docQ(d)}"><td><b>${esc(d.title)}</b></td><td class="muted">${esc(d.fileName)}</td><td style="text-align:right">${openBtn(d)}</td></tr>`).join('')}${NORES(3)}</tbody></table>` : `<div class="empty">No hay documentos en esta carpeta.</div>`}</div>`;
-}
-function uHistory() {
-  const u = cur(); const seen = new Map();
-  [...S.logs].reverse().filter(l => l.uid === u.id && l.type === 'open').forEach(l => { if (!seen.has(l.docId)) seen.set(l.docId, l); });
-  const rows = [...seen.values()];
-  return `<h1>Historial</h1><p class="sub">Documentos que has abierto y la fecha de apertura.</p>
-  <div class="tw">${rows.length ? `<table><thead><tr><th>Documento</th><th>Fecha</th></tr></thead><tbody>${rows.map(l => `<tr><td><b>${esc(l.title)}</b></td><td class="muted">${fmt(l.ts)}</td></tr>`).join('')}</tbody></table>` : `<div class="empty">Aún no has abierto documentos.</div>`}</div>`;
+  ${docs.length ? searchBox('tb_folder', 'Buscar en esta carpeta…', MASCOT[k]) : ''}<div class="tw">${docs.length ? `<table><thead><tr><th>Documento</th><th>Archivo</th><th></th></tr></thead><tbody id="tb_folder">${docs.map(d => `<tr data-q="${docQ(d)}"><td><b>${esc(d.title)}</b> ${reqPill(d, u)}</td><td class="muted">${esc(d.fileName)}</td><td style="text-align:right">${openBtn(d)}</td></tr>`).join('')}${NORES(3)}</tbody></table>` : `<div class="empty">No hay documentos en esta carpeta.</div>`}</div>`;
 }
 function uContact() {
   return `<h1>Contactar al administrador</h1><p class="sub">Solicita un documento o envía un comentario. Solo el administrador lo recibe.</p>
@@ -1223,7 +1343,7 @@ async function openDoc(id, asAdmin) {
   openModal(`<div class="modal wide" data-doc="${d.id}">
     <div class="modal-h"><div><h2 style="margin:0">${esc(d.title)}</h2><div class="muted" style="font-size:12px">${esc(d.fileName)}</div></div><button class="btn sm no-print" data-act="close">Cerrar</button></div>
     <div class="modal-b">
-      ${asAdmin && S.docinfo.find(x => x.id === d.id) ? (i => `<div class="card-f no-print" style="margin:0 0 14px"><b>Información del documento (solo administrador)</b><div class="muted" style="margin-top:6px;line-height:1.7">${INFO.map(t => `${t}: <b>${esc(i[t]) || '—'}</b>`).join(' · ')} · Modalidad de distribución: <b>${esc(modLabel(i.Modalidad)) || '—'}</b><br>Distribución: <b>${esc((i.dist || []).join(', ')) || '—'}</b>${physTag(d)}</div></div>`)(S.docinfo.find(x => x.id === d.id)) : ''}
+      ${!asAdmin ? lrBox(d, u) : ''}
       ${d.fields.length ? `<div class="no-print" style="display:grid;gap:8px;margin-bottom:14px">${d.fields.map(f => `<div class="card-f" style="margin:0">${f.t ? `<b>${esc(f.t)}</b>` : ''}${f.d ? `<div class="muted" style="white-space:pre-wrap">${esc(f.d)}</div>` : ''}</div>`).join('')}</div>` : ''}
       <div class="row no-print">${canDownload ? `<button class="btn" data-act="download" data-id="${d.id}" data-admin="${asAdmin ? 1 : ''}">Descargar</button>` : '<span class="muted" style="font-size:12px">La descarga no está habilitada para este documento.</span>'}</div>
       <div class="preview">${prev}</div>
@@ -1232,7 +1352,7 @@ async function openDoc(id, asAdmin) {
 }
 
 /* ============ Acciones ============ */
-const ACT = {
+Object.assign(ACT, {
   tema: () => {
     const u = cur(); if (!temaOk(u)) return;
     const n = temaGet(u) === 'dark' ? 'light' : 'dark';
@@ -1240,6 +1360,7 @@ const ACT = {
     temaApply(u); const app = $('#app'); app.classList.toggle('light', n === 'light');
     const b = $('.tm', app); if (b) { b.setAttribute('aria-checked', n === 'dark'); b.firstElementChild.textContent = n === 'dark' ? '☾ Modo oscuro' : '☀ Modo claro'; }
     if (STROLES.includes(u.role) && ui.view === 'stats') { tiStatsDraw(); if (u.role === 'cobranza' && ui.fsub !== 'tk') factDraw(); }
+    if (u.role === 'super') supDraw();
     temaSave(u.id, n);
   },
   tab: t => { ui.tab = t.dataset.v; ui.err = ''; render(); },
@@ -1311,8 +1432,8 @@ const ACT = {
       if (!t.dataset.admin) log(d, 'download');
     } catch (e) { if (e && e.code === 'rejected_extension') toast('Este tipo de archivo no puede descargarse desde aquí'); else if (e && e.code !== 'declined') toast('No se pudo descargar'); }
   }
-};
-const CHG = {
+});
+Object.assign(CHG, {
   sdeleg: t => {
     if (cur().role !== 'gerente_mant') return toast('Solo G1 puede cambiar esto');
     const r = t.dataset.r, o = r === 'sup_auto' ? 'S2' : 'S1', n = r === 'sup_auto' ? 'S1' : 'S2';
@@ -1320,10 +1441,9 @@ const CHG = {
     d.on = t.checked; save(); toast(d.on ? n + ' ahora también hace las funciones de ' + o : n + ' vuelve a sus funciones'); render();
   },
   lockdown: t => { S.lockdown = t.checked; save(); toast(S.lockdown ? 'Acceso bloqueado fuera de horario laboral' : 'Accesos restablecidos'); render(); },
-  dl: t => { S.docs.find(d => d.id === t.dataset.id).download = t.checked; save(); toast(t.checked ? 'Descarga habilitada' : 'Descarga denegada'); render(); },
-  logfilter: t => { ui.logUser = t.value; render(); }
-};
-const FORM = {
+  dl: t => { S.docs.find(d => d.id === t.dataset.id).download = t.checked; save(); toast(t.checked ? 'Descarga habilitada' : 'Descarga denegada'); render(); }
+});
+Object.assign(FORM, {
   login: async f => {
     const n = f.name.value.trim(), p = f.pass.value;
     const r = await SB.rpc('login_email', { n });
@@ -1388,7 +1508,7 @@ const FORM = {
   },
   mail: f => { const to = $$('.m_to:checked').map(c => c.value); if (!to.length) return toast('Elige al menos un destinatario'); S.mails.push({ id: uid(), to, subject: f.subject.value.trim(), text: f.text.value.trim(), ts: Date.now() }); save(); toast('Correo enviado'); render(); },
   msg: f => { const u = cur(); S.msgs.push({ id: uid(), uid: u.id, uname: dn(u), subject: f.subject.value.trim(), text: f.text.value.trim(), ts: Date.now(), read: false }); save(); toast('Mensaje enviado al administrador'); ui.uview = 'desk'; render(); }
-};
+});
 
 /* ============ Módulos 2 (TI) y 3 (Mantenimiento) ============ */
 const RL = { admin: 'Admin Biblioteca', admin_sdoc: 'Admin Solicitudes de documentos', admin_users: 'Admin Usuarios', admin_ti: 'Admin TI', admin_mant: 'Admin Mantenimiento', sup_auto: 'Supervisor de Automotriz', sup_infra: 'Supervisor de Infraestructura', gerente_mant: 'Gerente de Mantenimiento', tk_crea: 'Atención al cliente (tickets)', tk_desp: 'Despacho', tk_ver: 'Verificación de tickets', tk_alm: 'Almacén', tk_anal: 'Analista de despacho', cobranza: 'Facturación', rrhh: 'Talento Humano', super: 'Súper usuario', user: 'Usuario' };
@@ -1472,11 +1592,11 @@ function uDesk() {
   const mant = ['mant', 'Administrar mantenimiento', 'Gestiona los reportes de fallas y las órdenes de trabajo'];
   const OWN = { admin: ['lib', 'Administrar Biblioteca', 'Documentos, usuarios, departamentos, cargos y mensajes'], admin_sdoc: ['sdoc', 'Administrar solicitudes de documentos', 'Revisa, aprueba o rechaza las solicitudes de documentos'], admin_ti: ['ti', 'Administrar TI', 'Gestiona las solicitudes y el almacén de TI'], admin_mant: mant, sup_auto: mant, sup_infra: mant, gerente_mant: mant };
   const EXTRA = { super: ['Súper usuario', 'Descarga todas las estadísticas del sistema'], compradora: ['Compras de mantenimiento', 'Evalúa y aprueba las solicitudes de pedido y de compra'], aprobador: ['Aprobación de compras', 'Aprueba las compras que superan 400 $'], admin_users: ['Administrar usuarios', 'Crea usuarios, departamentos, cargos y gestiona contraseñas'], tk_crea: ['Fase 1 del proceso', 'Crea tus clientes y tickets de despacho'], tk_desp: ['Vamos a almacenar y a despachar', 'Almacén, salida para el cliente y producción'], tk_ver: ['Vamos a verificar', 'Verifica lo que despacho marcó'], tk_anal: ['Vamos a despachar', 'Choferes, salidas, direcciones y planillas'], tk_alm: ['Vamos a confirmar', 'Confirma la salida del almacén'], cobranza: ['Vamos a facturar', 'Tickets recibidos y pedidos de mantenimiento'], rrhh: ['Talento Humano', 'Asistencia y personal'] };
-  const base = [['lib', 'Biblioteca GILACA', 'Documentos públicos, tuyos y de tu departamento', I.globe], ['ti', 'Soporte técnico (TI)', 'Impresora, internet, tinta, papel y más', I.pc], ['mant', 'Reportes de fallas', 'Reporta una falla: escribe el lugar y qué ocurre', I.wrench], ['sdoc', 'Proyectos y documentos', 'Crea proyectos e invita a tu equipo; los documentos se piden desde cada proyecto', I.globe]];
+  const base = [['lib', 'Biblioteca GILACA', 'Documentos públicos, tuyos y de tu departamento', I.books], ['ti', 'Soporte técnico (TI)', 'Impresora, internet, tinta, papel y más', I.pc], ['mant', 'Reportes de fallas', 'Reporta una falla: escribe el lugar y qué ocurre', I.wrench], ['sdoc', 'Proyectos y documentos', 'Crea proyectos e invita a tu equipo; los documentos se piden desde cada proyecto', I.globe]];
   const o = OWN[r], mods = base.map(m => o && o[0] === m[0] ? [m[0], o[1], o[2], m[3], 1] : m);
   if (EXTRA[r]) mods.push(['own', EXTRA[r][0], EXTRA[r][1], I.team, 1]);
   if (r === 'admin') { const i = mods.findIndex(m => m[0] === 'sdoc'); if (i >= 0) mods[i] = ['sdoc', 'Administrar solicitudes de documentos', 'Revisa, aprueba o rechaza las solicitudes y mira los proyectos', I.globe, 1]; }
-  return nBanner() + `<h1>Inicio</h1><p class="sub">Elige un módulo.</p><div class="folders">${mods.map(([k, t, s, ic, own]) => `<button class="folder" data-act="${own ? 'own' : 'unav'}" data-v="${k}">${ic}<b>${t}</b><span>${s}</span></button>`).join('')}</div>`;
+  return nBanner() + lrBanner() + `<h1>Inicio</h1><p class="sub">Elige un módulo.</p><div class="folders">${mods.map(([k, t, s, ic, own]) => `<button class="folder" data-act="${own ? 'own' : 'unav'}" data-v="${k}">${ic}<b>${t}</b><span>${s}</span></button>`).join('')}</div>`;
 }
 function viewAdminMod(k) {
   const c = CFG[k], u = cur(), v = ui.view, cnt = s => S[k].filter(r => r.state === s).length;
@@ -1533,8 +1653,8 @@ const rgrid = (rs, empty) => rs.length ? `<div style="display:grid;grid-template
 const pgrid = (rs, mode, empty) => rs.length ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px">${rs.map(r => pcard(r, mode)).join('')}</div>` : `<div class="tw"><div class="empty">${empty}</div></div>`;
 const isU = v => String(v).startsWith('u:');
 const ukey = () => (ui.uview || 'lib').startsWith('folder') ? 'lib' : (ui.uview || 'lib');
-const uBody = () => { const uv = ui.uview || 'lib'; return (uv.startsWith('folder') ? uFolder : uv === 'history' ? uHistory : uv === 'contact' ? uContact : uv === 'mail' ? uMail : uv === 'ti' ? uTI : uv === 'mant' ? uMant : uv === 'sdoc' ? uSdoc : uLib)(); };
-const UG = u => { const bib = ['Biblioteca', [['lib', 'Biblioteca GILACA'], ['history', 'Historial'], ['mail', 'Correos'], ['sdoc', 'Proyectos y documentos'], ['contact', 'Contactar al administrador']]]; const maG = ['Reportes de fallas', [['mant', 'Mis reportes de fallas']]], tiG = ['Soporte técnico (TI)', [['ti', 'Mis solicitudes a TI']]]; return ['rrhh', 'tk_anal'].includes(u.role) ? [bib, tiG, maG] : [bib, u.role === 'admin_ti' ? maG : tiG]; };
+const uBody = () => { const uv = ui.uview || 'lib'; return (uv.startsWith('folder') ? uFolder : uv === 'contact' ? uContact : uv === 'mail' ? uMail : uv === 'ti' ? uTI : uv === 'mant' ? uMant : uv === 'sdoc' ? uSdoc : uLib)(); };
+const UG = u => { const bib = ['Biblioteca', [['lib', 'Biblioteca GILACA'], ['mail', 'Correos'], ['sdoc', 'Proyectos y documentos'], ['contact', 'Contactar al administrador']]]; const maG = ['Reportes de fallas', [['mant', 'Mis reportes de fallas']]], tiG = ['Soporte técnico (TI)', [['ti', 'Mis solicitudes a TI']]]; return ['rrhh', 'tk_anal'].includes(u.role) ? [bib, tiG, maG] : [bib, u.role === 'admin_ti' ? maG : tiG]; };
 const rolOf = r => RL[(S.users.find(x => x.id === r.uid) || {}).role] || '';
 function mShell(brand, nav, v, body, u) {
   const g = ui.grp || {}, inU = isU(v);
@@ -3233,7 +3353,7 @@ function notifyScan() {
   if (NSEEN === null) { NSEEN = new Set(items.map(i => i[0])); return; }
   const fresh = items.filter(i => !NSEEN.has(i[0])); fresh.forEach(i => NSEEN.add(i[0]));
   if (!fresh.length) return;
-  moo(); try { nDecor(); } catch (e) { }
+  moo(fresh.map(i => ({ k: i[0], t: i[1] }))); try { nDecor(); } catch (e) { }
   const send = (t, b) => { try { if ('Notification' in window && Notification.permission === 'granted') { const o = { body: b, icon: ICON, tag: 'gw' + Math.random() }; if (SWREG) SWREG.showNotification(t, o); else { const n = new Notification(t, o); n.onclick = () => { window.focus(); n.close(); }; } } } catch (e) {} toast(t); };
   if (fresh.length > 3) send('GilApp', 'Tienes ' + fresh.length + ' notificaciones nuevas'); else fresh.forEach(i => send(i[1], i[2]));
   if (document.hidden) { unreadN += fresh.length; document.title = '(' + unreadN + ') GilApp'; }
@@ -3839,7 +3959,7 @@ Object.assign(ACT, {
     const row = (k, v) => `<div class="card-f" style="margin:0"><b>${esc(k)}</b><div class="muted" style="white-space:pre-wrap">${v || '—'}</div></div>`;
     openModal(`<div class="modal" style="max-width:640px"><div class="modal-h"><div><h2 style="margin:0">Ficha del documento</h2><div class="muted" style="font-size:12px">${esc(d.title)}</div></div></div><div class="modal-b stack">
       <div style="display:grid;gap:8px"><div class="card-f" style="margin:0"><b>Archivo</b><div class="muted">${esc(d.fileName)} · ${d.size ? (d.size / 1048576).toFixed(d.size < 1048576 ? 2 : 1) + ' MB' : '—'} · subido el ${fmt(d.created)}</div></div>
-      ${i ? INFO.map(k => row(k, esc(i[k]))).join('') + row('Modalidad de distribución', esc(modLabel(i.Modalidad)) + physTag(d)) + row('Distribución', esc((i.dist || []).join(', '))) : '<div class="muted">No se registró «Información del documento» al subirlo.</div>'}
+      ${i ? INFO.map(k => row(k, esc(i[k]))).join('') + row('Modalidad de difusión', esc(modLabel(i.Modalidad))) + (modLabel(i.Modalidad) === 'En físico' ? physRows(i, row) : '') : '<div class="muted">No se registró «Información del documento» al subirlo.</div>'}
       ${fl.map(f => row(f.t || 'Recuadro', esc(f.d))).join('')}</div></div><div class="modal-f"><button class="btn primary" data-act="close">Cerrar</button></div></div>`); },
   sdup: t => { const r = S.sdoc.find(x => x.id === t.dataset.id); if (!r || r.state !== 'aprobada' || !isSD(cur())) return; const pr = r.pid && S.proj.find(x => x.id === r.pid);
     openModal(`<div class="modal" style="max-width:560px"><div class="modal-h"><h2 style="margin:0">Subir el documento solicitado</h2><div class="small">${cod(r)} · ${esc(unm(r))}${pr ? ' · Proyecto: ' + esc(pr.name) : ''}</div></div><div class="modal-b stack"><label>Archivo<input type="file" id="sd_file"></label><label>Título<input id="sd_title" value="${esc((r.doc || {}).nombre || '')}"></label><label>Quién lo verá<select id="sd_vis"><option value="team">Solo el solicitante${pr ? ' y el equipo del proyecto' : ''}</option><option value="public">Todos los usuarios (público)</option></select></label><label class="chk"><input type="checkbox" id="sd_dl" checked> Permitir descargar</label><div class="small">Queda guardado en la biblioteca y al solicitante le llega el aviso.</div></div><div class="modal-f"><button type="button" class="btn" data-act="close">Cancelar</button><button type="button" class="btn primary" id="sd_go" data-act="sdupgo" data-id="${r.id}">Subir documento</button></div></div>`); },
@@ -3857,18 +3977,21 @@ Object.assign(ACT, {
 /* ---- Súper usuario: descarga de todas las estadísticas registradas en el sistema ---- */
 const SUPK = { num: 'N.º', no: 'N.º', uname: 'Solicitante', dept: 'Departamento', state: 'Estado', ts: 'Fecha', upd: 'Actualizado', created: 'Creado', cat: 'Categoría', tipo: 'Tipo', cliente: 'Cliente', name: 'Nombre', title: 'Título', total: 'Total', desc: 'Descripción', lugar: 'Lugar', unit: 'Unidad', qty: 'Cantidad', out: 'Despachado', fileName: 'Archivo', size: 'Tamaño (bytes)', vis: 'Visibilidad' };
 const supIn = r => { const t = r.ts || r.created, x = ui.sx || {}; if (typeof t !== 'number') return true; return t >= (x.from ? Date.parse(x.from + 'T00:00:00') : 0) && t <= (x.to ? Date.parse(x.to + 'T23:59:59') : Infinity); };
-const supL = k => (S[k] || []).filter(supIn);
+const supHasD = () => !!(ui.sx || {}).dept;
+const deptOf = r => r.dept || ((S.users.find(u => u.id === (r.uid || r.by)) || {}).dept) || '';
+const supDpOk = (k, r) => !supHasD() || (k === 'docs' ? r.vis === 'dept' && (r.depts || []).includes(ui.sx.dept) : deptOf(r) === ui.sx.dept);
+const supL = k => (S[k] || []).filter(r => supIn(r) && supDpOk(k, r));
 const supFlat = (rows, extra) => rows.map(r => { const o = extra ? extra(r) : (r.num ? { 'Código': cod(r) } : {});
   for (const k of Object.keys(r)) { const v = r[k]; if (v == null || typeof v === 'object' || /^(id|uid|pid|_.*)$|Id$/.test(k)) continue; if (typeof v === 'string' && (v.length > 400 || v.startsWith('data:'))) continue; o[SUPK[k] || k] = typeof v === 'number' && /(ts|upd|created|at|date)$/i.test(k) && v > 1e11 ? fp(v) : v; }
   return o; });
 const SUPM = [
   ['bib', 'Biblioteca', 'Documentos y registro de aperturas y descargas', () => ({ 'Documentos': supFlat(supL('docs')), 'Actividad': supFlat(supL('logs')) })],
-  ['ti', 'Soporte técnico (TI)', 'Solicitudes y almacén de TI', () => ({ 'Solicitudes TI': supFlat(supL('ti')), 'Almacén TI': supFlat(S.tstock || []) })],
-  ['mant', 'Mantenimiento', 'Reportes de fallas, órdenes, plan de trabajo y almacén', () => ({ 'Reportes y órdenes': supFlat(supL('mant')), 'Plan de trabajo': supFlat(supL('plan')), 'Almacén mantenimiento': supFlat(S.mstock || []) })],
+  ['ti', 'Soporte técnico (TI)', 'Solicitudes y almacén de TI', () => ({ 'Solicitudes TI': supFlat(supL('ti')), ...(supHasD() ? {} : { 'Almacén TI': supFlat(S.tstock || []) }) })],
+  ['mant', 'Mantenimiento', 'Reportes de fallas, órdenes, plan de trabajo y almacén', () => ({ 'Reportes y órdenes': supFlat(supL('mant')), 'Plan de trabajo': supFlat(supL('plan')), ...(supHasD() ? {} : { 'Almacén mantenimiento': supFlat(S.mstock || []) }) })],
   ['ped', 'Compras', 'Pedidos de compra y servicios', () => ({ 'Pedidos y servicios': supFlat(supL('ped')) })],
-  ['tk', 'Tickets de despacho', 'Tickets, productos, faltantes, salidas y almacén', () => { const T = supL('tk'); return { 'Tickets': supFlat(T), 'Productos de tickets': T.flatMap(r => (r.items || []).map(x => ({ 'Ticket': cod(r), 'Cliente': r.cliente, 'Estado': r.state, 'Producto': x.name, 'Unidad': x.unit, 'Pedido': x.qty, 'Despachado': x.out == null ? '' : x.out }))), 'Faltantes': T.flatMap(r => supFlat(r.faltas || [], () => ({ 'Ticket': cod(r), 'Cliente': r.cliente }))), 'Salidas': supFlat(supL('viajes')), 'Almacén de despacho': supFlat(S.stock || []) }; }],
+  ['tk', 'Tickets de despacho', 'Tickets, productos, faltantes, salidas y almacén', () => { const T = supL('tk'); return { 'Tickets': supFlat(T), 'Productos de tickets': T.flatMap(r => (r.items || []).map(x => ({ 'Ticket': cod(r), 'Cliente': r.cliente, 'Estado': r.state, 'Producto': x.name, 'Unidad': x.unit, 'Pedido': x.qty, 'Despachado': x.out == null ? '' : x.out }))), 'Faltantes': T.flatMap(r => supFlat(r.faltas || [], () => ({ 'Ticket': cod(r), 'Cliente': r.cliente }))), 'Salidas': supFlat(supL('viajes')), ...(supHasD() ? {} : { 'Almacén de despacho': supFlat(S.stock || []) }) }; }],
   ['proy', 'Proyectos y documentos', 'Proyectos, tareas y documentos solicitados', () => ({ 'Proyectos': supFlat(supL('proj')), 'Tareas': supFlat(supL('ptask')), 'Documentos solicitados': supFlat(supL('sdoc')) })],
-  ['usr', 'Usuarios', 'Personal registrado, departamento y rol', () => ({ 'Usuarios': S.users.map(u => ({ 'Usuario': u.name, 'Nombre': dn(u), 'Departamento': u.dept || '', 'Cargo': u.cargo || '', 'Rol': RL[u.role] || 'Usuario' })) })]
+  ['usr', 'Usuarios', 'Personal registrado, departamento y rol', () => ({ 'Usuarios': S.users.filter(u => !supHasD() || u.dept === ui.sx.dept).map(u => ({ 'Usuario': u.name, 'Nombre': dn(u), 'Departamento': u.dept || '', 'Cargo': u.cargo || '', 'Rol': RL[u.role] || 'Usuario' })) })]
 ];
 function viewSuper() {
   const u = cur(); let v = ui.view; if (!isU(v) && !['sup', 'cuenta'].includes(v)) v = 'sup';
@@ -3876,21 +3999,118 @@ function viewSuper() {
 }
 function vSup() {
   const x = ui.sx || {}, cnt = m => Object.values(m[3]()).reduce((a, r) => a + r.length, 0);
-  return `<div class="between"><div><h1>Estadísticas del sistema</h1><p class="sub">Descarga en Excel todo lo registrado, con una hoja por tema. Si eliges fechas, solo se descargan los registros de ese período.</p></div><button class="btn" data-act="refresh">Actualizar</button></div>
-  <div class="panel row" style="flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:14px"><label>Desde<input type="date" data-chg="supf" data-k="from" value="${esc(x.from || '')}"></label><label>Hasta<input type="date" data-chg="supf" data-k="to" value="${esc(x.to || '')}"></label>${x.from || x.to ? '<button class="btn sm" data-act="supclr">Quitar fechas</button>' : ''}<button class="btn primary" data-act="supdl" data-k="all">Descargar todo (Excel)</button></div>
+  return `<div class="between"><div><h1>Estadísticas del sistema</h1><p class="sub">Elige un departamento para ver sus resultados en gráficos y números, o descarga todo en Excel. Si eliges fechas, solo se toman los registros de ese período.</p></div><button class="btn" data-act="refresh">Actualizar</button></div>
+  <div class="panel row" style="flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:14px"><label>Departamento<select data-chg="supf" data-k="dept" style="min-width:210px"><option value="">Todos los departamentos</option>${S.depts.map(d => `<option ${x.dept === d ? 'selected' : ''}>${esc(d)}</option>`).join('')}</select></label><label>Desde<input type="date" data-chg="supf" data-k="from" value="${esc(x.from || '')}"></label><label>Hasta<input type="date" data-chg="supf" data-k="to" value="${esc(x.to || '')}"></label>${x.from || x.to || x.dept ? '<button class="btn sm" data-act="supclr">Quitar filtros</button>' : ''}<button class="btn primary" data-act="supdl" data-k="all">${x.dept ? 'Descargar Excel de ' + esc(x.dept) : 'Descargar todo (Excel)'}</button></div>
+  ${x.dept ? supDash() : ''}
+  <h2>${x.dept ? 'Descargar por tema' : 'Temas'}</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px">${SUPM.map(m => `<div class="panel stack" style="margin:0"><b>${m[1]}</b><div class="small">${m[2]}</div><div style="font-size:22px"><b>${cnt(m)}</b> <span class="small">registros</span></div><button class="btn sm" data-act="supdl" data-k="${m[0]}">Descargar Excel</button></div>`).join('')}</div>
-  <p class="small" style="margin-top:14px">No incluye firmas, correos internos ni los precios y la tasa de Facturación. Los estados aparecen con su código interno.</p>`;
+  <p class="small" style="margin-top:14px">No incluye firmas, correos internos ni los precios y la tasa de Facturación. Los estados aparecen con su código interno.${x.dept ? ' Con un departamento elegido no se incluyen los almacenes, que no pertenecen a ningún departamento.' : ''}</p>`;
 }
-Object.assign(ACT, {
-  supclr: () => { ui.sx = {}; render(); },
-  supdl: async t => { const k = t.dataset.k, mods = k === 'all' ? SUPM : SUPM.filter(m => m[0] === k); toast('Preparando Excel…');
-    try { await loadXlsx(); } catch (e) { return toast('No se pudo cargar el generador de Excel. Revisa tu conexión a internet.'); }
-    const X = window.XLSX, wb = X.utils.book_new(), res = []; const add = (name, rows) => { if (!rows.length) return; const ws = X.utils.json_to_sheet(rows); ws['!cols'] = Object.keys(rows[0]).map(c => ({ wch: Math.min(38, Math.max(11, String(c).length + 3)) })); X.utils.book_append_sheet(wb, ws, name.replace(/[\[\]:*?\/\\]/g, '').slice(0, 31)); };
-    mods.forEach(m => Object.entries(m[3]()).forEach(([h, rows]) => { res.push({ 'Tema': m[1], 'Hoja': h, 'Registros': rows.length }); add(h, rows); }));
-    if (!wb.SheetNames.length) return toast('No hay datos para descargar con ese período');
-    if (k === 'all') { const ws = X.utils.json_to_sheet(res); ws['!cols'] = [{ wch: 28 }, { wch: 28 }, { wch: 12 }]; X.utils.book_append_sheet(wb, ws, 'Resumen'); wb.SheetNames.unshift(wb.SheetNames.pop()); }
-    X.writeFile(wb, 'estadisticas-' + (k === 'all' ? 'sistema' : k) + '-' + todayISO() + '.xlsx'); toast('Descarga lista'); }
-});
+
+/* ---- Estadísticas por departamento: números, gráficos y Excel con formato ---- */
+function supStats() {
+  const d = (ui.sx || {}).dept, ti = supL('ti'), mt = supL('mant'), pd = supL('ped'), pj = supL('proj'), sd = supL('sdoc'), tk = supL('tk'), lg = supL('logs');
+  const att = [...ti.map(r => ['ti', r]), ...mt.map(r => ['mant', r])];
+  const done = att.filter(([k, r]) => ['cerrada', 'aprobada', 'terminada'].includes(r.state) && !(k === 'ti' && r.state === 'terminada')).length;
+  const sat = [...ti, ...mt].filter(r => r.sat), st = new Map();
+  att.forEach(([k, r]) => { const l = stLabel(k, r.state); st.set(l, (st.get(l) || 0) + 1); });
+  const now = new Date(), months = [];
+  for (let i = 5; i >= 0; i--) { const a = new Date(now.getFullYear(), now.getMonth() - i, 1); months.push({ a: +a, b: +new Date(a.getFullYear(), a.getMonth() + 1, 1), l: a.toLocaleDateString('es', { month: 'short', year: '2-digit' }) }); }
+  const byM = rs => months.map(m => rs.filter(r => r.ts >= m.a && r.ts < m.b).length);
+  const top = m => [...m.entries()].sort((a, b) => b[1] - a[1]);
+  const docs = new Map(), who = new Map();
+  lg.forEach(l => docs.set(l.title, (docs.get(l.title) || 0) + 1));
+  [...ti, ...mt, ...pd, ...sd].forEach(r => { const n = r.uname || '—'; who.set(n, (who.get(n) || 0) + 1); });
+  const tu = top(who)[0];
+  return { d, us: S.users.filter(u => u.dept === d).length, req: ti.length + mt.length + pd.length + sd.length, pct: att.length ? Math.round(100 * done / att.length) : null,
+    sat: sat.length ? (sat.reduce((t, r) => t + r.sat.n, 0) / sat.length).toFixed(1) : '—', satN: sat.length,
+    opens: lg.filter(l => l.type === 'open').length, downs: lg.filter(l => l.type === 'download').length, pj: pj.length,
+    topUser: tu ? tu[0] + ' (' + tu[1] + ')' : '—',
+    mods: [['TI', ti.length], ['Mantenimiento', mt.length], ['Compras', pd.length], ['Proyectos', pj.length], ['Doc. solicitados', sd.length], ['Tickets', tk.length]],
+    st: top(st), months, mSeries: [['TI', byM(ti)], ['Mantenimiento', byM(mt)], ['Compras', byM(pd)], ['Doc. solicitados', byM(sd)]], topDocs: top(docs).slice(0, 5) };
+}
+const SUP_BGW = { id: 'bgw', beforeDraw(ch) { const x = ch.ctx; x.save(); x.globalCompositeOperation = 'destination-over'; x.fillStyle = '#fff'; x.fillRect(0, 0, ch.width, ch.height); x.restore(); } };
+const supVal = th => ({ id: 'supval', afterDatasetsDraw(ch) { const c = ch.ctx, h = ch.options.indexAxis === 'y'; c.save(); c.font = '600 ' + ((ch.options.font || {}).size || 12) + 'px sans-serif'; c.fillStyle = th.text;
+  ch.data.datasets.forEach((ds, i) => ch.getDatasetMeta(i).data.forEach((el, j) => { const v = ds.data[j]; if (!v) return; c.textAlign = h ? 'left' : 'center'; c.textBaseline = h ? 'middle' : 'bottom'; c.fillText(String(v), h ? el.x + 6 : el.x, h ? el.y : el.y - 4); })); c.restore(); } });
+function supCfgs(D, th, white) {
+  const fs = white ? 15 : 12;
+  const mk = (type, labels, datasets, o) => { o = o || {}; const circ = type === 'doughnut';
+    return { type, data: { labels, datasets }, plugins: [...(white ? [SUP_BGW] : []), ...(o.val ? [supVal(th)] : [])],
+      options: { responsive: !white, maintainAspectRatio: false, animation: white ? false : { duration: 450 }, indexAxis: o.h ? 'y' : 'x', font: { size: fs },
+        plugins: { legend: { display: !!o.leg, position: 'bottom', labels: { color: th.text, boxWidth: 12 } }, title: white ? { display: true, text: o.t, color: '#111', font: { size: 18 } } : { display: false } },
+        scales: circ ? {} : { x: { stacked: !!o.st, ticks: { color: th.text, precision: 0 }, grid: { color: th.grid }, ...(o.h ? { beginAtZero: true, grace: '12%' } : {}) }, y: { stacked: !!o.st, ticks: { color: th.text, precision: 0 }, grid: { color: th.grid }, ...(o.h ? {} : { beginAtZero: true, grace: '12%' }) } } } }; };
+  const o = {};
+  if (D.mods.some(m => m[1])) o.supC1 = mk('bar', D.mods.map(m => m[0]), [{ data: D.mods.map(m => m[1]), backgroundColor: ST_COL[0], borderRadius: 4 }], { val: 1, t: 'Solicitudes por módulo' });
+  if (D.st.length) o.supC2 = mk('doughnut', D.st.map(([l, n]) => l + ' (' + n + ')'), [{ data: D.st.map(x => x[1]), backgroundColor: D.st.map((_, i) => ST_COL[i % ST_COL.length]), borderWidth: 2, borderColor: white ? '#fff' : 'rgba(0,0,0,0)' }], { leg: 1, t: 'Estado de las solicitudes de TI y mantenimiento' });
+  if (D.mSeries.some(s => s[1].some(v => v))) o.supC3 = mk('bar', D.months.map(m => m.l), D.mSeries.map(([n, a], i) => ({ label: n, data: a, backgroundColor: ST_COL[i], borderRadius: 2 })), { st: 1, leg: 1, t: 'Solicitudes de los últimos 6 meses' });
+  if (D.topDocs.length) o.supC4 = mk('bar', D.topDocs.map(x => x[0].length > 34 ? x[0].slice(0, 33) + '…' : x[0]), [{ data: D.topDocs.map(x => x[1]), backgroundColor: ST_COL[1], borderRadius: 4 }], { h: 1, val: 1, t: 'Documentos más consultados' });
+  return o;
+}
+function supDash() {
+  const D = supStats(), C = supCfgs(D, { text: '#667085', grid: '#e3e6eb' }), kp = (v, l, txt) => `<div class="stat"><b${txt ? ' style="font-size:16px;line-height:1.35"' : ''}>${esc(String(v))}</b><span>${l}</span></div>`;
+  const box = (id, t) => `<div class="panel stack" style="margin:0"><b>${t}</b>${C[id] ? `<div class="supcv" style="position:relative;height:270px"><canvas id="${id}"></canvas></div>` : '<div class="empty">Sin datos en este período.</div>'}</div>`;
+  return `<div class="between" style="margin-top:6px"><div><h2 style="margin:0">Resultados de ${esc(D.d)}</h2><div class="small">Se ajustan a las fechas que elijas arriba.</div></div></div>
+  <div class="stats" style="margin-top:12px">${kp(D.us, 'Usuarios')}${kp(D.req, 'Solicitudes en total')}${kp(D.pct == null ? '—' : D.pct + '%', 'Atendidas (TI y mantenimiento)')}${kp(D.sat === '—' ? '—' : D.sat + ' / 5', 'Satisfacción (' + D.satN + ' calificaciones)')}${kp(D.opens, 'Aperturas de documentos')}${kp(D.downs, 'Descargas de documentos')}${kp(D.pj, 'Proyectos')}${kp(D.topUser, 'Quien más solicita', 1)}</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:12px;margin-bottom:18px">${box('supC1', 'Solicitudes por módulo')}${box('supC2', 'Estado de las solicitudes de TI y mantenimiento')}${box('supC3', 'Solicitudes de los últimos 6 meses')}${box('supC4', 'Documentos más consultados')}</div>`;
+}
+let SUPCH = [];
+function supDraw() {
+  SUPCH.forEach(c => { try { c.destroy(); } catch (e) { } }); SUPCH = [];
+  if (!supHasD() || !document.getElementById('supC1') && !document.getElementById('supC2') && !document.getElementById('supC3') && !document.getElementById('supC4')) return;
+  loadLib(CHART_URL, 'Chart').then(() => {
+    if (!supHasD()) return; SUPCH.forEach(c => { try { c.destroy(); } catch (e) { } }); SUPCH = [];
+    const ga = getComputedStyle(document.getElementById('app')), h = k => ga.getPropertyValue(k).trim(), th = { text: h('--muted') || '#667085', grid: h('--line') || '#e3e6eb' };
+    Object.entries(supCfgs(supStats(), th)).forEach(([id, cfg]) => { const cv = document.getElementById(id); if (cv) SUPCH.push(new Chart(cv, cfg)); });
+  }).catch(() => { document.querySelectorAll('.supcv').forEach(b => { b.innerHTML = '<div class="empty">No se pudo cargar la librería de gráficos. Revisa tu conexión a internet.</div>'; }); });
+}
+async function supXls(k) {
+  const mods = k === 'all' ? SUPM : SUPM.filter(m => m[0] === k), x = ui.sx || {}, d = x.dept;
+  toast('Preparando Excel…');
+  try { await loadLib(XLS_URL, 'ExcelJS'); } catch (e) { return toast('No se pudo cargar el generador de Excel. Revisa tu conexión a internet.'); }
+  const RED = 'FFC8241B', DARK = 'FF1F2937', WH = 'FFFFFFFF', fill = c => ({ type: 'pattern', pattern: 'solid', fgColor: { argb: c } }), thin = { style: 'thin', color: { argb: 'FFE3E6EB' } };
+  const res = [], sheets = [];
+  mods.forEach(m => Object.entries(m[3]()).forEach(([h, rows]) => { res.push([m[1], h, rows.length]); if (rows.length) sheets.push([h, rows]); }));
+  if (!sheets.length) return toast('No hay datos para descargar con ese período');
+  const wb = new ExcelJS.Workbook(); wb.creator = 'GilApp'; wb.created = new Date();
+  const ws = wb.addWorksheet('Resumen', { views: [{ showGridLines: false }], properties: { tabColor: { argb: RED } } });
+  ws.columns = [{ width: 3 }, ...Array(6).fill({ width: 22 })];
+  ws.mergeCells('B1:G2'); ws.getRow(1).height = 24; ws.getRow(2).height = 24;
+  for (let r = 1; r <= 2; r++) for (let c = 2; c <= 7; c++) ws.getCell(r, c).fill = fill(RED);
+  const tt = ws.getCell('B1'); tt.value = d ? 'Estadísticas · ' + d : 'Estadísticas del sistema'; tt.font = { bold: true, size: 20, color: { argb: WH } }; tt.alignment = { vertical: 'middle', horizontal: 'left', indent: 1 };
+  ws.getCell('B3').value = 'Ganadería Industrial Los Andes, C.A.'; ws.getCell('B3').font = { bold: true, size: 12 };
+  ws.getCell('B4').value = 'Período: ' + (x.from || x.to ? (x.from ? 'desde ' + fDMY(x.from) : '') + (x.to ? ' hasta ' + fDMY(x.to) : '') : 'todo el historial') + '  ·  Generado: ' + new Date().toLocaleString('es'); ws.getCell('B4').font = { size: 10, color: { argb: 'FF667085' } };
+  let row = 6;
+  if (d) {
+    const D = supStats();
+    const kp = [['Usuarios', D.us], ['Solicitudes', D.req], ['Atendidas', D.pct == null ? '—' : D.pct + '%'], ['Satisfacción', D.sat === '—' ? '—' : D.sat + ' / 5'], ['Aperturas / descargas', D.opens + ' / ' + D.downs], ['Proyectos', D.pj]];
+    kp.forEach(([l, v], i) => { const a = ws.getCell(6, 2 + i), b = ws.getCell(7, 2 + i); a.value = l; a.font = { size: 10, color: { argb: 'FF667085' } }; b.value = v; b.font = { bold: true, size: 22, color: { argb: RED } };
+      [a, b].forEach(c => { c.fill = fill('FFF9FAFB'); c.alignment = { horizontal: 'center', vertical: 'middle' }; c.border = { left: thin, right: thin, top: c === a ? { style: 'medium', color: { argb: RED } } : thin, bottom: thin }; }); });
+    ws.getRow(7).height = 36;
+    ws.getCell('B9').value = 'Quien más solicita: ' + D.topUser; ws.getCell('B9').font = { size: 11 };
+    let imgs = [];
+    try { await loadLib(CHART_URL, 'Chart'); for (const [, cfg] of Object.entries(supCfgs(D, { text: '#374151', grid: '#e5e7eb' }, true))) { const cv = document.createElement('canvas'); cv.width = 720; cv.height = 405; cfg.options.devicePixelRatio = 1; const ch = new Chart(cv, cfg); imgs.push(cv.toDataURL('image/png')); ch.destroy(); } } catch (e) { console.error(e); }
+    ws.getCell('B11').value = 'Gráficos'; ws.getCell('B11').font = { bold: true, size: 14 };
+    imgs.forEach((png, i) => { const id = wb.addImage({ base64: png, extension: 'png' }); ws.addImage(id, { tl: { col: i % 2 ? 4 : 1, row: 11 + Math.floor(i / 2) * 15 }, ext: { width: 470, height: 265 } }); });
+    row = 12 + Math.ceil(imgs.length / 2) * 15 + 1;
+  }
+  ws.getCell(row, 2).value = 'Contenido del archivo'; ws.getCell(row, 2).font = { bold: true, size: 14 }; row++;
+  ['Tema', 'Hoja', 'Registros'].forEach((h, i) => { const c = ws.getCell(row, 2 + i); c.value = h; c.font = { bold: true, color: { argb: WH } }; c.fill = fill(RED); c.alignment = { horizontal: 'center' }; });
+  res.forEach((r, j) => { row++; r.forEach((v, i) => { const c = ws.getCell(row, 2 + i); c.value = v; c.border = { bottom: thin }; if (j % 2) c.fill = fill('FFF9FAFB'); if (i === 2) c.alignment = { horizontal: 'center' }; }); });
+  sheets.forEach(([h, rows]) => {
+    const cols = [...new Set(rows.flatMap(r => Object.keys(r)))];
+    const w = wb.addWorksheet(h.replace(/[\[\]:*?\/\\]/g, '').slice(0, 31), { views: [{ state: 'frozen', ySplit: 1 }], properties: { tabColor: { argb: DARK } } });
+    w.columns = cols.map(c => ({ header: c, key: 'c' + cols.indexOf(c), width: Math.min(45, Math.max(12, ...[c, ...rows.slice(0, 200).map(r => r[c])].map(v => String(v == null ? '' : v).length + 3))) }));
+    rows.forEach((r, i) => { const rw = w.addRow(cols.map(c => r[c] == null ? '' : r[c])); rw.eachCell({ includeEmpty: true }, cl => { cl.border = { bottom: thin }; cl.alignment = { vertical: 'top', wrapText: true }; if (i % 2) cl.fill = fill('FFF9FAFB'); }); });
+    const hr = w.getRow(1); hr.height = 24; hr.eachCell(cl => { cl.font = { bold: true, color: { argb: WH } }; cl.fill = fill(RED); cl.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true }; });
+    w.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: cols.length } };
+  });
+  try {
+    const buf = await wb.xlsx.writeBuffer(), a = document.createElement('a'), slug = d ? '-' + d.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9]+/g, '-').toLowerCase() : '';
+    a.href = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })); a.download = 'estadisticas-' + (k === 'all' ? 'sistema' : k) + slug + '-' + todayISO() + '.xlsx';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('Descarga lista');
+  } catch (e) { console.error(e); toast('No se pudo generar el Excel'); }
+}
+Object.assign(ACT, { supclr: () => { ui.sx = {}; render(); }, supdl: t => supXls(t.dataset.k) });
 Object.assign(CHG, { supf: t => { ui.sx = ui.sx || {}; ui.sx[t.dataset.k] = t.value; render(); } });
 /* ============ Reuniones dentro de los proyectos ============ */
 function pReun(p, u, mg) {
@@ -3959,14 +4179,14 @@ Object.assign(ACT, {
 
 /* ============ Guía rápida dentro de cada módulo ============ */
 const GUIA = {
-  desk: ['Inicio', ['Cada tarjeta es un módulo. Toca la que necesites.', 'Biblioteca GILACA: consulta los documentos que te corresponden.', 'Soporte técnico (TI) y Solicitudes de mantenimiento: pide ayuda y mira cómo va tu solicitud.', 'Proyectos y documentos: crea proyectos con tu equipo y pide documentos a la biblioteca.', 'Arriba tienes el Historial, los Correos y el contacto con el administrador.']],
+  desk: ['Inicio', ['Cada tarjeta es un módulo. Toca la que necesites.', 'Biblioteca GILACA: consulta los documentos que te corresponden.', 'Soporte técnico (TI) y Solicitudes de mantenimiento: pide ayuda y mira cómo va tu solicitud.', 'Proyectos y documentos: crea proyectos con tu equipo y pide documentos a la biblioteca.', 'Arriba tienes los Correos y el contacto con el administrador.']],
   lib: ['Biblioteca', ['Busca un documento por nombre o filtra por categoría.', 'Toca un documento para verlo o descargarlo, si tu usuario tiene permiso.', 'Los documentos nuevos o actualizados te llegan como aviso.']],
   ti: ['Soporte técnico (TI)', ['Elige «Nueva solicitud», selecciona la razón y describe el problema.', 'Con «Mis solicitudes» ves un tablero por estado: En espera, En proceso, En pausa y Terminada.', 'Cuando TI termine, confirma con «Dar por terminada». Si hay datos pendientes, aparece en Incompletas.', 'Al cerrar, califica la atención del 1 al 5.']],
   mant: ['Reportes de fallas', ['Elige «Nuevo reporte», escribe el lugar y cuenta qué ocurre.', 'En «Mis reportes» sigue el estado de cada falla en el tablero.', 'Cuando esté resuelta, califica la atención.']],
   sdoc: ['Proyectos y documentos', ['Proyectos: crea uno, invita a tu equipo y reparte tareas en el tablero.', 'El líder define quién puede editar qué, fija reuniones y marca el proyecto como Completado para descargar el informe final.', 'Documentos: al crear un proyecto indicas si pedirás un documento a la biblioteca (obligatorio en los de Documentación). Se pide desde el proyecto, en su pestaña Documentos.', 'En «Mis solicitudes de documentos» ves si fueron aprobadas o rechazadas.']],
   admin: ['Administrar Biblioteca', ['Sube y organiza los documentos, y define quién puede verlos.', 'Administra usuarios, departamentos, cargos y mensajes desde sus pestañas.', 'Para las solicitudes de documentos y los proyectos usa la tarjeta «Administrar solicitudes de documentos» en Inicio.']],
   admin_sdoc: ['Solicitudes de documentos', ['«Estado de las solicitudes»: abre Pendientes, Aprobadas, Rechazadas o Todas.', 'En una pendiente, revisa la planilla y apruébala o recházala con su motivo.', '«Proyectos»: mira todos los proyectos, su avance y los documentos pedidos para cada uno.']],
-  super: ['Súper usuario', ['«Estadísticas»: descarga todo lo registrado en Excel, con una hoja por tema.', 'Elige un período con «Desde» y «Hasta» o déjalo vacío para bajar todo.', 'Desde el Inicio también puedes hacer solicitudes como cualquier usuario.']],
+  super: ['Súper usuario', ['«Estadísticas»: elige un departamento para ver sus gráficos y números, y descarga su Excel con formato.', 'Sin elegir departamento descargas todo lo registrado, con una hoja por tema.', 'Elige un período con «Desde» y «Hasta» o déjalo vacío para bajar todo.', 'Desde el Inicio también puedes hacer solicitudes como cualquier usuario.']],
   admin_users: ['Administrar usuarios', ['«Usuarios»: tienes Lista, Crear usuario, Departamentos y Cargos.', 'Al crear un usuario escribe nombre, apellido y, si quieres, el cargo.', 'Para una contraseña perdida, edita al usuario, escribe o genera una nueva y entrégasela: las actuales no se pueden ver.']],
   admin_ti: ['Administrar TI', ['«Estado de las solicitudes» reúne Lista de espera, En proceso, En pausa, Incompletas y Terminadas.', 'Atiende cada solicitud y cambia su estado; el usuario confirma el resultado.', 'En «Reportes» descargas el resumen del mes por departamento en Excel o PDF.']],
   admin_mant: ['Administrar mantenimiento', ['«Estado de las solicitudes»: elige un estado para ver y atender sus solicitudes.', '«Estadísticas» muestra totales por lugar, departamento, mes y solicitante.', '«Reportes» descarga el resumen del mes en Excel o PDF.']],
@@ -4013,7 +4233,7 @@ function mooLoad() {
 }
 const audioInit = () => { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); mooLoad(); } catch (e) { } };
 ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, audioInit, { passive: true }));
-function sndPlay(k) {
+function sndPlay(k, deps) {
   if (!k || k === 'none' || !AC || AC.state !== 'running') return;
   try {
     const t = AC.currentTime, out = AC.destination;
@@ -4043,10 +4263,47 @@ function sndPlay(k) {
       });
       tone(t, 659, .9); tone(t + .4, 523, 1.4);
     }
+    /* después del tono elegido suena el sonido propio de cada departamento (máx. 3 seguidos) */
+    if (deps && deps.length) { let at = k === 'vaca' ? sndDur(k) + .15 : Math.min(sndDur(k), .9); deps.forEach(d => { at += depPlay(d, t + at) + .2; }); }
   } catch (e) { }
 }
 /* Suena el sonido que eligió el usuario actual (si eligió "Sin sonido", no suena) */
-function moo() { sndPlay(sndGet(cur())); }
+/* ---- Sonido propio de cada departamento: [nombre, icono, descripción, onda, volumen, notas [frecuencia, inicio, duración], filtro grave] ---- */
+const DEPS = {
+  lib: ['Biblioteca', '📚', 'Tres notas suaves que suben', 'sine', .3, [[523, 0, .16], [659, .12, .16], [784, .24, .32]]],
+  ti: ['Soporte técnico (TI)', '💻', 'Pitidos digitales rápidos', 'square', .08, [[1319, 0, .07], [1319, .1, .07], [1760, .2, .07], [1319, .3, .12]]],
+  mant: ['Mantenimiento', '🔧', 'Tres golpes graves que bajan', 'triangle', .5, [[392, 0, .14], [330, .15, .14], [262, .3, .3]]],
+  comp: ['Compras', '🛒', 'Dos campanitas tipo caja registradora', 'sine', .26, [[1568, 0, .4], [2093, .14, .55]]],
+  desp: ['Despacho', '🚚', 'Bocina grave de camión', 'sawtooth', .12, [[185, 0, .28], [247, .3, .42]], 900],
+  fact: ['Facturación', '🧾', 'Arpegio rápido que sube', 'triangle', .35, [[659, 0, .1], [784, .07, .1], [988, .14, .1], [1319, .21, .32]]],
+  proy: ['Proyectos y documentos', '📋', 'Dos toques y una nota alta', 'sine', .35, [[523, 0, .1], [523, .14, .1], [784, .3, .34]]],
+  th: ['Talento Humano', '🤝', 'Acorde cálido y largo', 'sine', .2, [[523, 0, .7], [659, 0, .7], [784, 0, .7]]]
+};
+const NDEP = { doc: 'lib', msg: 'lib', ma: 'mant', mg: 'mant', mc: 'mant', mt: 'mant', cd: 'mant', gp: 'mant', sp: 'mant', ti: 'ti', tp: 'ti', tt: 'ti', tl: 'ti', td: 'desp', tdv: 'desp', sl: 'desp', sa: 'desp', ic: 'desp', oc: 'desp', tn: 'desp', tf: 'desp', ta: 'desp', tr: 'desp', tc: 'fact', mq: 'fact', oq: 'fact', pc: 'comp', pa: 'comp', pg: 'comp', pe: 'comp', sd: 'proy', sr: 'proy', sdu: 'proy', pxa: 'proy', pt: 'proy', as: 'th' };
+/* departamento de donde viene un aviso (los correos no tienen: solo suena el tono) */
+function nDep(k, t) {
+  const p = String(k).split('|')[0];
+  if (p === 'pi' || p === 'pm') return /proyecto/i.test(t || '') ? 'proy' : 'comp';
+  if (p === 'tv') return cur() && cur().role === 'tk_ver' ? 'desp' : 'ti';
+  return NDEP[p] || '';
+}
+function depPlay(d, t0) {
+  const D = DEPS[d]; if (!D || !AC) return 0;
+  const [, , , w, v, notes, lp] = D; let end = 0;
+  notes.forEach(([f, s, l]) => {
+    const o = AC.createOscillator(), g = AC.createGain(), a = t0 + s; o.type = w; o.frequency.value = f;
+    g.gain.setValueAtTime(.0001, a); g.gain.exponentialRampToValueAtTime(v, a + .01); g.gain.exponentialRampToValueAtTime(.0001, a + l);
+    if (lp) { const fl = AC.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = lp; o.connect(fl); fl.connect(g); } else o.connect(g);
+    g.connect(AC.destination); o.start(a); o.stop(a + l + .05); end = Math.max(end, s + l);
+  });
+  return end;
+}
+const sndDur = k => k === 'vaca' ? (MOO_BUF ? MOO_BUF.duration + (MOO2_BUF ? .2 + MOO2_BUF.duration : 0) : 0) : ({ cencerro: .75, campana: 1.7, timbre: 1.8 }[k] || 0);
+/* list = avisos nuevos [{k, t}]: suena el tono elegido y luego el sonido de cada departamento distinto */
+function moo(list) {
+  const ds = []; (Array.isArray(list) ? list : []).forEach(i => { const d = nDep(i.k, i.t); if (d && !ds.includes(d)) ds.push(d); });
+  sndPlay(sndGet(cur()), ds.slice(0, 3));
+}
 async function sndSave(id, s) {
   try {
     const r = await SB.from('items').update({ data: { s } }).eq('coll', 'tema').eq('id', 'snd_' + id).select('id'); if (r.error) throw r.error;
@@ -4055,10 +4312,11 @@ async function sndSave(id, s) {
 }
 function sndPanel() {
   const c = sndGet(cur());
-  return `<div class="panel stack" style="max-width:480px"><h3 style="margin:0">Tono de notificación</h3><div class="small">Elige el sonido que sonará cuando te llegue algo nuevo. Se guarda en tu cuenta.</div><div class="stack" role="radiogroup">${Object.entries(SNDS).map(([k, [n, e, d]]) => `<div class="sndo${k === c ? ' on' : ''}" data-act="sndset" data-k="${k}" role="radio" aria-checked="${k === c}" tabindex="0"><span class="sndi">${e}</span><span style="flex:1;min-width:0"><b>${n}</b><div class="small">${d}</div></span>${k !== 'none' ? `<button type="button" class="btn sm" data-act="sndplay" data-k="${k}">▶ Probar</button>` : ''}<span class="sndr"></span></div>`).join('')}</div></div>`;
+  return `<div class="panel stack" style="max-width:480px"><h3 style="margin:0">Tono de notificación</h3><div class="small">Elige el sonido que sonará cuando te llegue algo nuevo. Se guarda en tu cuenta. Después del tono suena un sonido corto propio del departamento de donde viene el aviso.</div><div class="stack" role="radiogroup">${Object.entries(SNDS).map(([k, [n, e, d]]) => `<div class="sndo${k === c ? ' on' : ''}" data-act="sndset" data-k="${k}" role="radio" aria-checked="${k === c}" tabindex="0"><span class="sndi">${e}</span><span style="flex:1;min-width:0"><b>${n}</b><div class="small">${d}</div></span>${k !== 'none' ? `<button type="button" class="btn sm" data-act="sndplay" data-k="${k}">▶ Probar</button>` : ''}<span class="sndr"></span></div>`).join('')}</div><h3 style="margin:6px 0 0">Sonido de cada departamento</h3><div class="small">Así reconoces de dónde viene un aviso sin mirar la pantalla. Con «Sin sonido» tampoco suenan.</div><div class="stack">${Object.entries(DEPS).map(([k, D]) => `<div class="dpo"><span class="sndi">${D[1]}</span><span style="flex:1;min-width:0"><b>${D[0]}</b><div class="small">${D[2]}</div></span><button type="button" class="btn sm" data-act="depplay" data-k="${k}">▶ Probar</button></div>`).join('')}</div></div>`;
 }
 const uTono = () => '<h1>Tono de notificación</h1><p class="sub">Elige cómo te avisamos cuando llegue algo nuevo.</p>' + sndPanel();
 Object.assign(ACT, {
+  depplay: t => { audioInit(); const k = t.dataset.k; setTimeout(() => { if (AC && AC.state === 'running') depPlay(k, AC.currentTime + .02); }, 60); },
   sndplay: t => { audioInit(); const k = t.dataset.k; setTimeout(() => sndPlay(k), 60); },
   sndset: t => {
     const u = cur(), k = t.dataset.k; if (!u || !SNDS[k]) return;
@@ -4116,7 +4374,7 @@ function nDecor() {
     const el = m === 'mail' ? document.querySelector('.top nav [data-v="mail"]') : document.querySelector('.folder[data-act="own"][data-v="' + m + '"],.folder[data-act="unav"][data-v="' + m + '"]');
     if (el) { el.classList.add('nhas'); el.insertAdjacentHTML('beforeend', '<span class="nbadge nb2">' + by[m] + '</span>'); }
   });
-  if (!nGreet && n > 0) { nGreet = true; setTimeout(moo, 500); } /* al entrar con avisos pendientes, suena el sonido elegido */
+  if (!nGreet && n > 0) { nGreet = true; setTimeout(() => moo(un), 500); } /* al entrar con avisos pendientes, suena el sonido elegido */
 }
 const _render3 = render; render = () => { _render3(); nDecor(); };
 Object.assign(ACT, {
