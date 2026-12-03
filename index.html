@@ -453,6 +453,133 @@ html:has(#app.gw.light),body:has(#app.gw.light){background:#eaf1f8}
 .sd-types{display:flex;flex-wrap:wrap;gap:6px 18px}
 .sd-ck.on{font-weight:700}
 .sd-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+/* ===== Solicitar documentos: proceso con equipo, reuniones y comentarios ===== */
+.sdx-wrap{min-height:100vh;background:var(--bg)}
+.sdx-top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:18px;padding:10px 24px;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--shadow);flex-wrap:wrap}
+.sdx-brand{display:flex;align-items:center;gap:10px}
+.sdx-brand .logo img{height:34px;width:auto;display:block}
+.sdx-brand b{display:block;font-size:15px;line-height:1.1}
+.sdx-brand span{font-size:12px;color:var(--muted)}
+.sdx-nav{display:flex;gap:4px;margin-left:12px;flex:1;flex-wrap:wrap}
+.sdx-nav button{border:0;background:transparent;padding:8px 14px;border-radius:999px;font-weight:600;color:var(--muted);display:flex;gap:8px;align-items:center}
+.sdx-nav button:hover{background:var(--accent-weak);color:var(--text)}
+.sdx-nav button.on{background:var(--accent);color:var(--accent-text)}
+.sdx-nav .badge{background:var(--brand-red);color:#fff;border-radius:999px;font-size:11px;padding:1px 7px;line-height:1.5}
+.sdx-who{display:flex;align-items:center;gap:12px;font-size:13px}
+.sdx-who span{display:flex;flex-direction:column;text-align:right;line-height:1.2}
+.sdx-who em{font-style:normal;color:var(--muted);font-size:12px}
+.sdx-main{max-width:1320px;margin:0 auto;padding:26px 24px 90px}
+@media(max-width:700px){.sdx-top{padding:10px 14px;gap:10px}.sdx-main{padding:18px 14px 100px}.sdx-who span{display:none}.sdx-nav{margin-left:0}}
+
+.sdx-hero{border-radius:18px;padding:22px 26px 22px;color:#fff;background:radial-gradient(120% 150% at 100% 0%,color-mix(in srgb,var(--brand-red) 70%,#000) 0%,transparent 62%),linear-gradient(135deg,#17171b,#2a1311);box-shadow:var(--shadow);margin-bottom:16px;position:relative;overflow:hidden}
+.sdx-hero:after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;border:36px solid rgba(255,255,255,.05);pointer-events:none}
+.sdx-hero h1{font-size:26px;margin:10px 0 4px;color:#fff;position:relative;z-index:1}
+.sdx-hero-t{display:flex;gap:8px;flex-wrap:wrap;align-items:center;position:relative;z-index:1}
+.sdx-hero code{background:rgba(255,255,255,.14);padding:3px 10px;border-radius:99px;color:#fff;font-size:12px}
+.sdx-hero-s{color:rgba(255,255,255,.78);font-size:13px;position:relative;z-index:1}
+.sdx-steps{display:flex;margin-top:24px;position:relative;z-index:1}
+.sdx-step{flex:1;text-align:center;position:relative;min-width:0;padding:0 4px}
+.sdx-step:before{content:"";position:absolute;top:16px;left:-50%;width:100%;height:2px;background:rgba(255,255,255,.22)}
+.sdx-step:first-child:before{display:none}
+.sdx-step.done:before,.sdx-step.now:before,.sdx-step.bad:before{background:#fff}
+.sdx-step i{position:relative;z-index:1;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#2c2c33;border:2px solid rgba(255,255,255,.3);font-style:normal;font-weight:700;font-size:13px;color:#fff}
+.sdx-step.done i{background:#2fb67a;border-color:#2fb67a}
+.sdx-step.now i{background:#fff;color:#111;border-color:#fff;animation:sdxp 2.2s infinite}
+.sdx-step.bad i{background:#ff5a4f;border-color:#ff5a4f}
+.sdx-step b{display:block;font-size:12px;margin-top:7px;font-weight:600}
+.sdx-step span{display:block;font-size:11px;color:rgba(255,255,255,.66)}
+@keyframes sdxp{0%{box-shadow:0 0 0 0 rgba(255,255,255,.45)}70%{box-shadow:0 0 0 11px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+@media(max-width:640px){.sdx-step b{font-size:10.5px}.sdx-step span{display:none}.sdx-hero{padding:18px}.sdx-hero h1{font-size:21px}}
+
+.sdx-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 18px}
+.sdx-tabs button{border:1px solid var(--line);background:var(--surface);padding:8px 16px;border-radius:999px;font-weight:600;color:var(--muted)}
+.sdx-tabs button:hover{border-color:var(--accent);color:var(--text)}
+.sdx-tabs button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+
+.sdx-grid{display:grid;grid-template-columns:minmax(260px,1fr) minmax(300px,1.4fr);gap:14px;align-items:start}
+@media(max-width:820px){.sdx-grid{grid-template-columns:1fr}}
+.sdx-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.sdx-card h3{margin:0 0 8px;font-size:15px}
+.sdx-next{border-left:4px solid var(--accent)}
+.sdx-next p{margin:4px 0 12px;color:var(--muted);white-space:pre-wrap}
+.sdx-kvs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sdx-kv span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.sdx-kv b{font-weight:600;overflow-wrap:anywhere}
+
+.sdx-ms{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.sdx-m{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;margin:0}
+.sdx-m.me{border-color:var(--accent)}
+.sdx-m label{display:block;font-size:12px;color:var(--muted)}
+.sdx-mh{display:flex;gap:12px;align-items:center}
+.sdx-av{display:inline-grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:hsl(var(--h),52%,40%);color:#fff;font-weight:700;font-size:13px;font-style:normal}
+.sdx-blk span{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.sdx-blk p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.sdx-pick{max-height:250px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;margin-top:8px}
+.sdx-pk{display:flex;gap:8px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.sdx-pk[hidden]{display:none}
+.sdx-pk em{display:block;font-style:normal;font-size:12px;color:var(--muted)}
+.sdx-pk:has(input:checked){border-color:var(--accent);background:var(--accent-weak)}
+
+.sdx-calw{overflow-x:auto;padding-bottom:8px}
+.sdx-cal{display:grid;grid-template-columns:84px repeat(var(--n),minmax(46px,1fr));gap:6px;min-width:calc(84px + var(--n) * 52px);align-items:center}
+.sdx-dh{text-align:center;line-height:1.15;font-size:11px;color:var(--muted);text-transform:capitalize}
+.sdx-dh b{display:block;font-size:17px;color:var(--text)}
+.sdx-dh.we{opacity:.55}
+.sdx-rl{font-weight:600;font-size:13px}
+.sdx-rl small{display:block;color:var(--muted);font-weight:400;font-size:11px}
+.sdx-c{height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:700;color:var(--accent-text);transition:transform .08s}
+.sdx-c:hover{border-color:var(--accent);transform:translateY(-1px)}
+.sdx-c.on{background:var(--accent);border-color:var(--accent)}
+.sdx-c.heat{color:var(--text);background:color-mix(in srgb,var(--ok) calc(var(--k) * 85%),var(--surface))}
+.sdx-c.heat.z{color:var(--muted)}
+.sdx-c.best{outline:3px solid var(--warn);outline-offset:1px}
+.sdx-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}
+
+.sdx-meet{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:14px;box-shadow:var(--shadow)}
+.sdx-meet.dim{opacity:.62}
+.sdx-date{flex:none;width:96px;background:linear-gradient(160deg,var(--accent),color-mix(in srgb,var(--accent) 50%,#000));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-transform:uppercase;font-size:12px;letter-spacing:.08em;position:relative;padding:14px 0}
+.sdx-date b{font-size:36px;line-height:1;letter-spacing:0;font-weight:700}
+.sdx-date:after{content:"";position:absolute;right:-2px;top:8px;bottom:8px;border-right:4px dotted var(--surface)}
+.sdx-mb{padding:16px 18px;flex:1;min-width:0}
+.sdx-mb h3{margin:0}
+.sdx-mt{margin:4px 0;font-weight:600}
+.sdx-poll{display:block;padding:18px}
+@media(max-width:560px){.sdx-date{width:74px}.sdx-date b{font-size:28px}}
+.sdx-att{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sdx-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border-radius:99px;border:1px solid var(--line);font-size:12px}
+.sdx-chip i{font-style:normal;font-weight:700}
+.sdx-chip.ok{border-color:var(--ok);background:var(--ok-weak)}
+.sdx-chip.no{border-color:var(--danger);background:var(--danger-weak)}
+.sdx-chip.p{opacity:.85}
+
+.sdx-send{display:flex;gap:10px;align-items:flex-end;margin-bottom:18px}
+.sdx-send textarea{flex:1}
+.sdx-b{display:flex;gap:10px;margin-bottom:12px}
+.sdx-b>div{background:var(--surface);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:8px 14px;max-width:min(680px,100%)}
+.sdx-b.me>div{background:var(--accent-weak);border-color:transparent}
+.sdx-bh{display:flex;gap:10px;align-items:baseline}
+.sdx-bh span{font-size:11px;color:var(--muted)}
+.sdx-b p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+
+.sdx-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.sdx-stat{text-align:left;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;cursor:pointer}
+.sdx-stat b{font-size:26px;line-height:1.1}
+.sdx-stat span{font-size:12px;color:var(--muted)}
+.sdx-stat.on{outline:2px solid var(--c)}
+.sdx-dec{display:grid;gap:8px}
+.sdx-opt{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;cursor:pointer}
+.sdx-opt input{grid-row:span 2;margin-top:4px;width:auto}
+.sdx-opt span{font-size:12.5px;color:var(--muted)}
+.sdx-opt.ok:has(input:checked){border-color:var(--ok);background:var(--ok-weak)}
+.sdx-opt.warn:has(input:checked){border-color:var(--warn);background:var(--warn-weak)}
+.sdx-opt.danger:has(input:checked){border-color:var(--danger);background:var(--danger-weak)}
+.sdx-todo{background:var(--warn-weak);border:1px solid var(--warn);border-radius:14px;padding:12px 16px;margin:0 0 18px}
+.sdx-todo>div{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:4px 0}
+.tic-i svg{width:34px;height:34px}
+
+.sdx-hero h1{border:0!important;padding:0!important;font-family:inherit!important;letter-spacing:-.01em}
+.sdx-kv b .small{text-transform:none;letter-spacing:0;display:block;font-size:11px;font-weight:400;color:var(--muted)}
+
 </style>
 </head>
 <body>
@@ -498,7 +625,7 @@ const idleReset = () => { clearTimeout(idleT); idleT = setTimeout(() => { if (!u
 window.addEventListener('beforeunload', e => { if (FAILED.size) { e.preventDefault(); e.returnValue = ''; } });
 const EMAIL = n => 'almacen.' + String(n).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '.').replace(/^\.+|\.+$/g, '') + '@gmail.com';
 const TICAT_FIX = ['Soporte técnico', 'Falla de equipo', 'Sistema', 'Conexiones', 'Implementos'].map(n => ({ id: 'cat-' + n, n, reg: n }));
-let S = { users: [], choferes: [], dirs: [], clientes: [], depts: [], cargos: [], ticat: TICAT_FIX.slice(), docs: [], fixed: [], logs: [], msgs: [], mails: [], docinfo: [], ti: [], mant: [], ped: [], plan: [], tk: [], viajes: [], stock: [], mstock: [], tstock: [], sdoc: [], proj: [], ptask: [], tkdir: [], tkpay: [], tkprice: [], tkrate: [], asis: [], asisrh: [], fin: [], firmas: [], sdeleg: [], lockdown: false };
+let S = { users: [], choferes: [], dirs: [], clientes: [], depts: [], cargos: [], ticat: TICAT_FIX.slice(), docs: [], fixed: [], logs: [], msgs: [], mails: [], docinfo: [], ti: [], mant: [], ped: [], plan: [], tk: [], viajes: [], stock: [], mstock: [], tstock: [], sdoc: [], sdcom: [], sdresp: [], proj: [], ptask: [], tkdir: [], tkpay: [], tkprice: [], tkrate: [], asis: [], asisrh: [], fin: [], firmas: [], sdeleg: [], lockdown: false };
 let SNAP = {};
 let TEMA = {}, TEMA_L = {}, SND = {}, SND_L = {};
 let FAILED = new Map(), FAILMSG = '';
@@ -517,7 +644,7 @@ const mkCargo = f => { const c = f.cargo.value.trim().replace(/\s+/g, ' '); if (
 const cod = r => r.num ? String(r.num).padStart(3, '0') : (r.no || r.code || '…');
 const NUMK = ['ti', 'mant', 'sdoc', 'tk', 'proj', 'ped'];
 const isSD = u => !!u && (u.role === 'admin_sdoc' || u.role === 'admin');
-const COLL = { choferes: () => S.choferes, dirs: () => S.dirs, clientes: () => S.clientes, docs: () => S.docs, fixed: () => S.fixed, logs: () => S.logs, msgs: () => S.msgs, mails: () => S.mails, docinfo: () => S.docinfo, ti: () => S.ti, mant: () => S.mant, ped: () => S.ped, plan: () => S.plan, depts: () => S.depts.map(n => ({ id: n, n })), cargos: () => S.cargos.map(n => ({ id: n, n })), ticat: () => [], tk: () => S.tk, viajes: () => S.viajes, stock: () => S.stock, mstock: () => S.mstock, tstock: () => S.tstock, sdoc: () => S.sdoc, proj: () => S.proj, ptask: () => S.ptask, tkdir: () => S.tkdir, tkpay: () => S.tkpay, tkprice: () => S.tkprice, tkrate: () => S.tkrate, asis: () => S.asis, asisrh: () => S.asisrh, fin: () => S.fin, firmas: () => S.firmas, sdeleg: () => S.sdeleg, ucargo: () => S.users.filter(u => u.cargo).map(u => ({ id: u.id, cargo: u.cargo })) };
+const COLL = { choferes: () => S.choferes, dirs: () => S.dirs, clientes: () => S.clientes, docs: () => S.docs, fixed: () => S.fixed, logs: () => S.logs, msgs: () => S.msgs, mails: () => S.mails, docinfo: () => S.docinfo, ti: () => S.ti, mant: () => S.mant, ped: () => S.ped, plan: () => S.plan, depts: () => S.depts.map(n => ({ id: n, n })), cargos: () => S.cargos.map(n => ({ id: n, n })), ticat: () => [], tk: () => S.tk, viajes: () => S.viajes, stock: () => S.stock, mstock: () => S.mstock, tstock: () => S.tstock, sdoc: () => S.sdoc, sdcom: () => S.sdcom, sdresp: () => S.sdresp, proj: () => S.proj, ptask: () => S.ptask, tkdir: () => S.tkdir, tkpay: () => S.tkpay, tkprice: () => S.tkprice, tkrate: () => S.tkrate, asis: () => S.asis, asisrh: () => S.asisrh, fin: () => S.fin, firmas: () => S.firmas, sdeleg: () => S.sdeleg, ucargo: () => S.users.filter(u => u.cargo).map(u => ({ id: u.id, cargo: u.cargo })) };
 function snapNow() {
   const m = {};
   for (const c in COLL) for (const x of COLL[c]()) m[c + '|' + x.id] = JSON.stringify(x);
@@ -588,7 +715,7 @@ async function loadAll() {
   const MYID = ui.user || (((await SB.auth.getSession()).data.session || { user: {} }).user || {}).id;
   const [p, it] = await Promise.all([SB.from('profiles').select('*'), itemsAll()]);
   if (p.error || it.error) throw (p.error || it.error);
-  S = { users: p.data.map(r => { const ex = Array.isArray(r.extra_roles) ? r.extra_roles : [], ar = (r.id === MYID && r.active_role && r.active_role !== r.role && ex.some(e => e.role === r.active_role && (!e.until || e.until >= todayYmd()))) ? r.active_role : r.role; return { id: r.id, name: r.name, dept: r.dept, role: ar, ...(ar !== r.role ? { role0: r.role } : {}), extra: ex, download: r.download, full: r.full_name || '', cargo: '' }; }), choferes: [], dirs: [], clientes: [], depts: [], cargos: [], ticat: TICAT_FIX.slice(), docs: [], fixed: [], logs: [], msgs: [], mails: [], docinfo: [], ti: [], mant: [], ped: [], plan: [], tk: [], viajes: [], stock: [], mstock: [], tstock: [], sdoc: [], proj: [], ptask: [], tkdir: [], tkpay: [], tkprice: [], tkrate: [], asis: [], asisrh: [], fin: [], firmas: [], sdeleg: [], lockdown: false };
+  S = { users: p.data.map(r => { const ex = Array.isArray(r.extra_roles) ? r.extra_roles : [], ar = (r.id === MYID && r.active_role && r.active_role !== r.role && ex.some(e => e.role === r.active_role && (!e.until || e.until >= todayYmd()))) ? r.active_role : r.role; return { id: r.id, name: r.name, dept: r.dept, role: ar, ...(ar !== r.role ? { role0: r.role } : {}), extra: ex, download: r.download, full: r.full_name || '', cargo: '' }; }), choferes: [], dirs: [], clientes: [], depts: [], cargos: [], ticat: TICAT_FIX.slice(), docs: [], fixed: [], logs: [], msgs: [], mails: [], docinfo: [], ti: [], mant: [], ped: [], plan: [], tk: [], viajes: [], stock: [], mstock: [], tstock: [], sdoc: [], sdcom: [], sdresp: [], proj: [], ptask: [], tkdir: [], tkpay: [], tkprice: [], tkrate: [], asis: [], asisrh: [], fin: [], firmas: [], sdeleg: [], lockdown: false };
   const UC = {}; for (const r of it.data) { if (r.coll === 'depts') S.depts.push(r.data.n); else if (r.coll === 'cargos') S.cargos.push(r.data.n); else if (r.coll === 'ucargo') UC[r.id] = r.data.cargo; else if (r.coll === 'settings') S.lockdown = !!r.data.v; else if (r.coll === 'tema') { if (String(r.id).indexOf('snd_') === 0) { const k = String(r.id).slice(4); if (!SND_L[k] && r.data && ['vaca', 'cencerro', 'campana', 'timbre', 'none'].includes(r.data.s)) SND[k] = r.data.s; } else if (!TEMA_L[r.id]) TEMA[r.id] = r.data && r.data.m === 'light' ? 'light' : 'dark'; } else if (r.coll === 'ticat') { /* categorías ahora fijas: se ignoran las guardadas antes */ } else if (S[r.coll]) S[r.coll].push(r.data); }
   S.users.forEach(u => { u.cargo = UC[u.id] || ''; });
   SNAP = snapNow();
@@ -1219,9 +1346,9 @@ function viewUser() {
   const u = cur();
   const nav = [['mail', 'Correos'], ['contact', 'Contactar al administrador'], ['tono', 'Tono de notificación']];
   const active = ui.uview.startsWith('folder') ? 'lib' : ui.uview;
-  const inMod = ['lib', 'ti', 'mant', 'sdoc'].includes(active);
+  const inMod = ['lib', 'ti', 'mant', 'sdoc', 'proj'].includes(active);
   const back = active === 'desk' ? '' : '<button class="btn sm" data-act="unav" data-v="desk">← Regresa al comienzo</button>';
-  const V = ui.uview.startsWith('folder') ? uFolder : ui.uview === 'contact' ? uContact : ui.uview === 'tono' ? uTono : ui.uview === 'mail' ? uMail : ui.uview === 'lib' ? uLib : ui.uview === 'ti' ? uTI : ui.uview === 'mant' ? uMant : ui.uview === 'sdoc' ? uSdoc : uDesk;
+  const V = ui.uview.startsWith('folder') ? uFolder : ui.uview === 'contact' ? uContact : ui.uview === 'tono' ? uTono : ui.uview === 'mail' ? uMail : ui.uview === 'lib' ? uLib : ui.uview === 'ti' ? uTI : ui.uview === 'mant' ? uMant : ui.uview === 'sdoc' ? uSdoc : ui.uview === 'proj' ? uProjMod : uDesk;
   return `<div class="top"><div class="brand">${I.logo} <span>GilApp</span></div>
     ${back}${inMod ? '' : `<nav>${nav.map(([k, l]) => `<button data-act="unav" data-v="${k}" class="${active === k ? 'on' : ''}">${l}</button>`).join('')}</nav>`}
     <div class="right row"><span class="muted">${esc(dn(u))} · ${esc(u.dept) || 'Sin departamento'}</span><button class="btn sm" data-act="logout">Salir</button></div></div>
@@ -1590,12 +1717,12 @@ const uTI = () => uTIHome(), uMant = () => uMantHome();
 function uDesk() {
   const u = cur(), r = u.role, open = k => k === 'sdoc' ? S.sdoc.filter(x => x.uid === u.id && x.state === 'pendiente').length : S[k].filter(x => x.uid === u.id && !['aprobada', 'aceptada', 'cerrada'].includes(x.state) && !(k === 'mant' && x.state === 'terminada')).length;
   const mant = ['mant', 'Administrar mantenimiento', 'Gestiona los reportes de fallas y las órdenes de trabajo'];
-  const OWN = { admin: ['lib', 'Administrar Biblioteca', 'Documentos, usuarios, departamentos, cargos y mensajes'], admin_sdoc: ['sdoc', 'Administrar solicitudes de documentos', 'Revisa, aprueba o rechaza las solicitudes de documentos'], admin_ti: ['ti', 'Administrar TI', 'Gestiona las solicitudes y el almacén de TI'], admin_mant: mant, sup_auto: mant, sup_infra: mant, gerente_mant: mant };
+  const OWN = { admin: ['lib', 'Administrar Biblioteca', 'Documentos, usuarios, departamentos, cargos y mensajes'], admin_sdoc: ['sdoc', 'Administrar solicitudes de documentos', 'Aprueba o rechaza solicitudes y acompaña cada proceso con su equipo'], admin_ti: ['ti', 'Administrar TI', 'Gestiona las solicitudes y el almacén de TI'], admin_mant: mant, sup_auto: mant, sup_infra: mant, gerente_mant: mant };
   const EXTRA = { super: ['Súper usuario', 'Descarga todas las estadísticas del sistema'], compradora: ['Compras de mantenimiento', 'Evalúa y aprueba las solicitudes de pedido y de compra'], aprobador: ['Aprobación de compras', 'Aprueba las compras que superan 400 $'], admin_users: ['Administrar usuarios', 'Crea usuarios, departamentos, cargos y gestiona contraseñas'], tk_crea: ['Fase 1 del proceso', 'Crea tus clientes y tickets de despacho'], tk_desp: ['Vamos a almacenar y a despachar', 'Almacén, salida para el cliente y producción'], tk_ver: ['Vamos a verificar', 'Verifica lo que despacho marcó'], tk_anal: ['Vamos a despachar', 'Choferes, salidas, direcciones y planillas'], tk_alm: ['Vamos a confirmar', 'Confirma la salida del almacén'], cobranza: ['Vamos a facturar', 'Tickets recibidos y pedidos de mantenimiento'], rrhh: ['Talento Humano', 'Asistencia y personal'] };
-  const base = [['lib', 'Biblioteca GILACA', 'Documentos públicos, tuyos y de tu departamento', I.books], ['ti', 'Soporte técnico (TI)', 'Impresora, internet, tinta, papel y más', I.pc], ['mant', 'Reportes de fallas', 'Reporta una falla: escribe el lugar y qué ocurre', I.wrench], ['sdoc', 'Proyectos y documentos', 'Crea proyectos e invita a tu equipo; los documentos se piden desde cada proyecto', I.globe]];
+  const base = [['lib', 'Biblioteca GILACA', 'Documentos públicos, tuyos y de tu departamento', I.books], ['ti', 'Soporte técnico (TI)', 'Impresora, internet, tinta, papel y más', I.pc], ['mant', 'Reportes de fallas', 'Reporta una falla: escribe el lugar y qué ocurre', I.wrench], ['proj', 'Proyectos', 'Crea proyectos privados, invita a tu equipo, reparte tareas y fija reuniones', I.team], ['sdoc', 'Solicitar documentos', 'Pide a la biblioteca elaborar, actualizar o retirar un documento y sigue el proceso con tu equipo', I.globe]];
   const o = OWN[r], mods = base.map(m => o && o[0] === m[0] ? [m[0], o[1], o[2], m[3], 1] : m);
   if (EXTRA[r]) mods.push(['own', EXTRA[r][0], EXTRA[r][1], I.team, 1]);
-  if (r === 'admin') { const i = mods.findIndex(m => m[0] === 'sdoc'); if (i >= 0) mods[i] = ['sdoc', 'Administrar solicitudes de documentos', 'Revisa, aprueba o rechaza las solicitudes y mira los proyectos', I.globe, 1]; }
+  if (r === 'admin') { const i = mods.findIndex(m => m[0] === 'sdoc'); if (i >= 0) mods[i] = ['sdoc', 'Administrar solicitudes de documentos', 'Aprueba o rechaza solicitudes y acompaña cada proceso con su equipo', I.globe, 1]; }
   return nBanner() + lrBanner() + `<h1>Inicio</h1><p class="sub">Elige un módulo.</p><div class="folders">${mods.map(([k, t, s, ic, own]) => `<button class="folder" data-act="${own ? 'own' : 'unav'}" data-v="${k}">${ic}<b>${t}</b><span>${s}</span></button>`).join('')}</div>`;
 }
 function viewAdminMod(k) {
@@ -1653,8 +1780,8 @@ const rgrid = (rs, empty) => rs.length ? `<div style="display:grid;grid-template
 const pgrid = (rs, mode, empty) => rs.length ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px">${rs.map(r => pcard(r, mode)).join('')}</div>` : `<div class="tw"><div class="empty">${empty}</div></div>`;
 const isU = v => String(v).startsWith('u:');
 const ukey = () => (ui.uview || 'lib').startsWith('folder') ? 'lib' : (ui.uview || 'lib');
-const uBody = () => { const uv = ui.uview || 'lib'; return (uv.startsWith('folder') ? uFolder : uv === 'contact' ? uContact : uv === 'mail' ? uMail : uv === 'ti' ? uTI : uv === 'mant' ? uMant : uv === 'sdoc' ? uSdoc : uLib)(); };
-const UG = u => { const bib = ['Biblioteca', [['lib', 'Biblioteca GILACA'], ['mail', 'Correos'], ['sdoc', 'Proyectos y documentos'], ['contact', 'Contactar al administrador']]]; const maG = ['Reportes de fallas', [['mant', 'Mis reportes de fallas']]], tiG = ['Soporte técnico (TI)', [['ti', 'Mis solicitudes a TI']]]; return ['rrhh', 'tk_anal'].includes(u.role) ? [bib, tiG, maG] : [bib, u.role === 'admin_ti' ? maG : tiG]; };
+const uBody = () => { const uv = ui.uview || 'lib'; return (uv.startsWith('folder') ? uFolder : uv === 'contact' ? uContact : uv === 'mail' ? uMail : uv === 'ti' ? uTI : uv === 'mant' ? uMant : uv === 'sdoc' ? uSdoc : uv === 'proj' ? uProjMod : uLib)(); };
+const UG = u => { const bib = ['Biblioteca', [['lib', 'Biblioteca GILACA'], ['mail', 'Correos'], ['proj', 'Proyectos'], ['sdoc', 'Solicitar documentos'], ['contact', 'Contactar al administrador']]]; const maG = ['Reportes de fallas', [['mant', 'Mis reportes de fallas']]], tiG = ['Soporte técnico (TI)', [['ti', 'Mis solicitudes a TI']]]; return ['rrhh', 'tk_anal'].includes(u.role) ? [bib, tiG, maG] : [bib, u.role === 'admin_ti' ? maG : tiG]; };
 const rolOf = r => RL[(S.users.find(x => x.id === r.uid) || {}).role] || '';
 function mShell(brand, nav, v, body, u) {
   const g = ui.grp || {}, inU = isU(v);
@@ -3338,12 +3465,19 @@ function nItemsBase() {
   if (SUP[u.role] && supAreas(u).includes('infra')) S.mant.filter(r => r.state === 'enviada' && !r.rrole && (r.area || 'infra') === 'infra').forEach(r => o.push(['mt|' + r.id, 'Nuevo reporte de falla de ' + r.uname, r.place + (r.dept ? ' · ' + r.dept : '')]));
   if (u.role === 'admin_mant') S.mant.filter(r => r.state === 'enviada').forEach(r => o.push(['mt|' + r.id, 'Nuevo reporte de falla de ' + r.uname, r.place + (r.dept ? ' · ' + r.dept : '')]));
   if (isSD(u)) S.sdoc.filter(r => r.state === 'pendiente').forEach(r => o.push(['sd|' + r.id, 'Nueva solicitud de documento de ' + unm(r), SDT[r.tipo] + ' · ' + ((r.doc || {}).nombre || '')]));
-  if (isSD(u)) S.proj.forEach(p => { const h = pxHealth(p); if (!h.closed && h.sev >= 2) o.push(['pxa|' + p.id + '|' + h.sev, (h.sev >= 3 ? 'Proyecto atrasado: ' : 'Proyecto en riesgo: ') + p.name, h.reasons[0] + ' · Líder ' + uName(p.uid)]); });
   S.proj.forEach(p => { const m = p.members.find(x => x.uid === u.id); if (m && m.st === 'inv') o.push(['pi|' + p.id + '|' + m.ts, 'Te invitaron al proyecto ' + p.name, 'Invita ' + uName(p.uid) + ' · Acepta o rechaza en Proyectos']); });
   S.proj.forEach(p => (p.meets || []).forEach(m => { const r = m.resp && m.resp[u.id]; if (r && r.r === '?' && !m.cancel) o.push(['pm|' + m.id + '|' + (m.hist || []).length, 'Reunión del proyecto ' + p.name + ': ' + m.t, fdt(m.d) + ' ' + m.h + ' · acepta o rechaza en Reuniones']); }));
   S.ptask.filter(t => t.who === u.id && t.st !== 'done').forEach(t => { const p = S.proj.find(x => x.id === t.pid); if (p) o.push(['pt|' + t.id, 'Tarea asignada: ' + t.t, p.name + (t.due ? ' · vence ' + fdt(t.due) : '')]); });
   S.sdoc.filter(r => r.uid === u.id && r.docId && S.docs.some(x => x.id === r.docId)).forEach(r => o.push(['sdu|' + r.id + '|' + (r.docTs || 0), 'Ya está disponible el documento que solicitaste', (r.doc || {}).nombre || ''])); 
-  S.sdoc.filter(r => r.uid === u.id && r.rec).forEach(r => o.push(['sr|' + r.id + '|' + r.rec.ts, 'Tu solicitud de documento fue ' + (r.state === 'aprobada' ? 'aprobada' : 'rechazada'), ((r.doc || {}).nombre || '') + (r.rec.concl ? ' · ' + r.rec.concl : '')]));
+  S.sdoc.filter(r => r.uid === u.id && r.rec).forEach(r => o.push(['sr|' + r.id + '|' + r.rec.ts, 'Tu solicitud de documento fue ' + (r.state === 'aprobada' ? 'aprobada: ya empezó el proceso' : (r.rec.kind === 'final' ? 'rechazada de forma definitiva' : 'rechazada: puedes volver a solicitar')), ((r.doc || {}).nombre || '') + (r.rec.concl ? ' · ' + r.rec.concl : '')]));
+  S.sdoc.filter(r => r.state === 'aprobada' && sdIsMem(r, u)).forEach(r => { const nm = sdName(r);
+    sdMems(r).filter(m => m.uid === u.id && !m.owner && Date.now() - (m.upd || m.ts) < 14 * 864e5).forEach(m => o.push(['sdg|' + r.id + '|' + (m.upd || m.ts), m.upd ? 'Te asignaron alcance y responsabilidades en «' + nm + '»' : 'Te agregaron al equipo de «' + nm + '»', m.scope ? 'Alcance: ' + m.scope : 'Entra al proceso para ver los detalles']));
+    sdMeets(r).filter(m => m.st !== 'cancel').forEach(m => {
+      if (m.st === 'poll' && !sdMyAv(m, u.id)) o.push(['sdv|' + m.id, 'Elige cuándo puedes reunirte: «' + nm + '»', m.t + ' · del ' + fdt(m.from) + ' al ' + fdt(m.to)]);
+      if (m.st === 'set' && m.by !== u.id && !sdRsvp(m, u.id) && dqFuture(m)) o.push(['sdm|' + m.id + '|' + (m.ver || 1), 'Invitación a reunión: ' + m.t, nm + ' · ' + fdt(m.d) + ' ' + m.h]);
+    }); });
+  S.sdoc.filter(r => r.state === 'aprobada' && (isSD(u) || sdIsMem(r, u))).forEach(r => S.sdcom.filter(c => c.rid === r.id && c.uid !== u.id && Date.now() - c.ts < 7 * 864e5).forEach(c => o.push(['sdc|' + c.id, uName(c.uid) + ' comentó en «' + sdName(r) + '»', String(c.t).slice(0, 90)])));
+  if (isSD(u)) S.sdoc.filter(r => r.state === 'aprobada' && !r.docId).forEach(r => sdMeets(r).filter(m => m.st === 'poll').forEach(m => { const tm = sdMems(r); if (tm.length && tm.every(x => sdAvail(m).some(a => a.uid === x.uid))) o.push(['sdd|' + m.id, 'Todos respondieron: fija la reunión de «' + sdName(r) + '»', m.t]); }));
   if (['sup_auto', 'sup_infra', 'gerente_mant'].includes(u.role)) S.mant.filter(r => r.pedido && r.cobDec && COBD[r.cobDec.k]).forEach(r => o.push(['cd|' + r.id + '|' + r.cobDec.ts, 'Facturación: ' + COBD[r.cobDec.k][0], r.place + (r.cobDec.nota ? ' · ' + r.cobDec.nota : '')]));
   if (u.role === 'rrhh') S.asisrh.forEach(r => o.push(['as|' + r.id + '|' + r.upd, 'Asistencia del fin de semana recibida', r.dept + ' · ' + wLabel(r.w)]));
   return o;
@@ -3382,7 +3516,7 @@ async function liveRefresh() {
   if (!u || (u.role === 'admin' && ui.view === 'subir')) return;
   const typing = /INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '');
   try { await chain; await loadAll(); if (FAILED.size) { save(); await chain; } notifyScan(); } catch (e) { return; }
-  const live = u.role === 'admin' ? ['resumen', 'msgs', 'docs', 'sdoc'].includes(ui.view) : u.role === 'user' ? (ui.uview.startsWith('folder') || ['desk', 'lib', 'ti', 'mant', 'mail', 'sdoc'].includes(ui.uview)) : !['cuenta', 'nuevo', 'razones'].includes(ui.view);
+  const live = u.role === 'admin' ? ['resumen', 'msgs', 'docs', 'sdoc'].includes(ui.view) : u.role === 'user' ? (ui.uview.startsWith('folder') || ['desk', 'lib', 'ti', 'mant', 'mail', 'sdoc', 'proj'].includes(ui.uview)) : !['cuenta', 'nuevo', 'razones'].includes(ui.view);
   if (!typing && live && !$('#modal').innerHTML) render();
 }
 function rtStart() {
@@ -3577,12 +3711,6 @@ function viewUAdm() {
   const body = isU(v) ? uBody() : v === 'gestion' ? hubU : SUB.includes(v) ? '<button class="btn sm" data-act="nav" data-v="gestion" style="margin-bottom:10px">← Usuarios</button>' + V[v]() : V[v]();
   return mShell('Administrar usuarios', [['gestion', 'Usuarios', 0], ['cuenta', 'Mi cuenta', 0]], SUB.includes(v) ? 'gestion' : v, body, u);
 }
-function viewSdoc() {
-  const u = cur(), v = (['estado', 'sdlist', 'sdoc', 'proy', 'cuenta'].includes(ui.view) || isU(ui.view)) ? ui.view : 'estado', list = v === 'sdlist' || v === 'sdoc';
-  const back = '<button class="btn sm" data-act="nav" data-v="estado" style="margin-bottom:10px">← Estado de las solicitudes</button>';
-  const body = isU(v) ? uBody() : v === 'cuenta' ? vCuenta() : v === 'proy' ? (ui.pid && S.proj.find(x => x.id === ui.pid) ? pDetail(S.proj.find(x => x.id === ui.pid)) : vSdProy()) : list ? back + vASdoc() : vSdEstado();
-  return mShell('Solicitudes de documentos', [['estado', 'Estado de las solicitudes', sdPend()], ['proy', 'Proyectos', pxAttn()], ['cuenta', 'Mi cuenta', 0]], list ? 'estado' : v, body, u);
-}
 function viewRH() {
   const u = cur(), v = ui.view;
   return mShell('Talento Humano', [['rasis', 'Asistencia', 0], ['cuenta', 'Mi cuenta', 0]], v, isU(v) ? uBody() : v === 'cuenta' ? vCuenta() : vRAsis(), u);
@@ -3640,36 +3768,31 @@ function sdSheet(r) {
   <div class="sd-h">Solicitud</div><div class="sd-types">${Object.entries(SDT).map(([k, l]) => `<span class="sd-ck ${r.tipo === k ? 'on' : ''}">${r.tipo === k ? '☑' : '☐'} ${l}</span>`).join('')}</div>
   <div class="sd-g">${sdBox('Código', d.codigo)}${sdBox('Revisión', d.rev)}${sdBox('Documento afectado · Nombre', d.nombre)}</div>
   <div class="sd-h">Justificación</div>${sdBox('Aspectos a modificar', r.aspectos)}${sdBox('Detalles de la propuesta', r.detalles)}
-  ${c ? `<div class="sd-h">Recepción · Organización y Procesos</div>${sdBox('Evaluación (sobre la solicitud)', c.evalu)}${sdBox('Conclusión', c.concl)}<div class="sd-types"><span class="sd-ck">${c.res === 'aprobada' ? '☑' : '☐'} Aprobada</span><span class="sd-ck">${c.res === 'rechazada' ? '☑' : '☐'} Rechazada</span></div><div class="sd-g">${sdBox('Nombre', c.nombre)}${sdBox('Apellido', c.apellido)}${sdBox('Cargo', c.cargo)}${sdBox('Fecha', c.fecha)}</div>` : ''}</div>`;
+  ${c ? `<div class="sd-h">Recepción · Organización y Procesos</div>${sdBox('Evaluación (sobre la solicitud)', c.evalu)}${sdBox('Conclusión', c.concl)}<div class="sd-types"><span class="sd-ck">${c.res === 'aprobada' ? '☑' : '☐'} Aprobada</span><span class="sd-ck">${c.res === 'rechazada' ? '☑' : '☐'} Rechazada</span>${c.kind ? `<span class="sd-ck">${c.kind === 'final' ? 'Rechazo definitivo' : 'Puede volver a solicitar'}</span>` : ''}</div><div class="sd-g">${sdBox('Nombre', c.nombre)}${sdBox('Apellido', c.apellido)}${sdBox('Cargo', c.cargo)}${sdBox('Fecha', c.fecha)}</div>` : ''}</div>`;
 }
 
 /* ============ Proyectos ============ */
 const PST = { planificacion: ['Planificación', 'gray'], curso: ['En curso', ''], pausa: ['En pausa', 'warn'], completado: ['Completado', 'ok'], cancelado: ['Cancelado', 'danger'] };
 const PROL = { coord: 'Líder', miembro: 'Miembro', obs: 'Observador' }, PTK = [['todo', 'Por hacer'], ['doing', 'En curso'], ['rev', 'En revisión'], ['done', 'Hecha']], PPR = ['Baja', 'Media', 'Alta', 'Crítica'];
-const PTPL = { doc: ['Definir alcance y responsables', 'Redactar borrador', 'Revisión interna', 'Solicitar el documento a la biblioteca', 'Aprobación y publicación'], mej: ['Diagnóstico de la situación actual', 'Plan de mejora', 'Implementación', 'Medición de resultados', 'Cierre y lecciones aprendidas'] };
+const PTPL = { doc: ['Definir alcance y responsables', 'Redactar borrador', 'Revisión interna', 'Entregar el documento final', 'Aprobación y publicación'], mej: ['Diagnóstico de la situación actual', 'Plan de mejora', 'Implementación', 'Medición de resultados', 'Cierre y lecciones aprendidas'] };
 const uName = id => { const x = S.users.find(u => u.id === id); return x ? (x.full || x.name) : '—'; };
 const fdt = d => d ? d.split('-').reverse().join('/') : '—';
 const pMe = (p, u) => p.uid === u.id ? { role: 'lider', st: 'ok' } : (p.members.find(m => m.uid === u.id) || null);
-const PPERM = { tareas: 'Tareas', datos: 'Datos del proyecto', docs: 'Documentos', muro: 'Mensajes' };
-const pPerm = (p, u, k) => { const m = pMe(p, u); if (!m || m.st !== 'ok') return false; if (m.role === 'lider' || m.role === 'coord') return true; return (m.perm || (m.role === 'miembro' ? ['tareas', 'docs', 'muro'] : [])).includes(k); };
-const pCan = (p, u, l) => { const m = pMe(p, u); if (!m || m.st !== 'ok') return isSD(u) && l === 'view'; return l === 'view' || (l === 'edit' ? m.role !== 'obs' : ['lider', 'coord'].includes(m.role)); };
-const pVis = (p, u) => isSD(u) || p.uid === u.id || p.members.some(m => m.uid === u.id);
+const PPERM = { tareas: 'Tareas', datos: 'Datos del proyecto', muro: 'Mensajes' };
+const pPerm = (p, u, k) => { const m = pMe(p, u); if (!m || m.st !== 'ok') return false; if (m.role === 'lider' || m.role === 'coord') return true; return (m.perm || (m.role === 'miembro' ? ['tareas', 'muro'] : [])).includes(k); };
+const pCan = (p, u, l) => { const m = pMe(p, u); if (!m || m.st !== 'ok') return false; return l === 'view' || (l === 'edit' ? m.role !== 'obs' : ['lider', 'coord'].includes(m.role)); };
+const pVis = (p, u) => p.uid === u.id || p.members.some(m => m.uid === u.id);
 const pTasks = p => S.ptask.filter(t => t.pid === p.id), pOver = t => t.due && t.st !== 'done' && t.due < todayISO();
 const pProg = p => { const t = pTasks(p); return t.length ? Math.round(100 * t.filter(x => x.st === 'done').length / t.length) : 0; };
 const pLog = (p, t, m) => { p.act = [{ ts: Date.now(), uid: cur().id, t, m: m ? 1 : 0 }, ...(p.act || [])].slice(0, 100); };
 const pPill = s => `<span class="pill ${PST[s][1]}">${PST[s][0]}</span>`;
-const pTag = r => { const p = r.pid && S.proj.find(x => x.id === r.pid); return p ? `<div class="small">Proyecto: ${esc(p.name)}</div>` : ''; };
+const pTag = () => '';
 const pTeam = p => [p.uid, ...p.members.filter(m => m.st === 'ok').map(m => m.uid)];
 const pCur = () => S.proj.find(x => x.id === ui.pid);
 const pOpts = (a, v) => a.map(x => `<option ${x === v ? 'selected' : ''}>${x}</option>`).join('');
 const pLeadOwner = () => { const p = ui.pid && S.proj.find(x => x.id === ui.pid); return p ? p.uid : cur().id; };
 const uChecks = ex => `<div class="panel" style="max-height:200px;overflow:auto;padding:10px">${S.users.filter(x => !ex.includes(x.id)).sort((a, b) => uName(a.id).localeCompare(uName(b.id), 'es')).map(x => `<label class="row" style="gap:8px"><input type="checkbox" name="inv" value="${x.id}"> ${esc(uName(x.id))} <span class="small">${esc(x.dept || '')}</span>${cur().id === pLeadOwner() ? `<span style="margin-left:auto" class="small"><input type="checkbox" name="lid" value="${x.id}" aria-label="Líder"> Líder</span>` : ''}</label>`).join('') || '<div class="empty">No hay más personas para invitar.</div>'}</div>`;
 const iRole = `<label>Rol de los invitados<select name="irole"><option value="miembro">Miembro (trabaja en tareas)</option><option value="coord">Coordinador (gestiona el proyecto)</option><option value="obs">Observador (solo ve)</option></select></label>`;
-function uSdoc() {
-  const v = ui.sdt || 'proj';
-  if (v === 'doc' && hub().doc === 'new' && ui.sdp && S.proj.find(x => x.id === ui.sdp)) return '<button class="btn sm" data-act="pdback" style="margin-bottom:14px">← Volver al proyecto</button>' + uSdocForm();
-  return `<h1>Proyectos y documentos</h1><p class="sub">Crea proyectos con tu equipo. Si el proyecto necesita un documento, lo pides a la biblioteca desde el mismo proyecto.</p><div class="tabs" style="max-width:420px">${[['proj', 'Proyectos'], ['doc', 'Mis solicitudes de documentos']].map(([k, l]) => `<button data-act="sdt" data-v="${k}" class="${v === k ? 'on' : ''}">${l}</button>`).join('')}</div>` + (v === 'doc' ? docBoard() : uProj());
-}
 function uProj() {
   const u = cur(), all = S.proj.filter(p => pVis(p, u)).sort((a, b) => b.ts - a.ts), mm = p => p.members.find(m => m.uid === u.id) || {};
   if (ui.pid) { const p = S.proj.find(x => x.id === ui.pid); if (p && pVis(p, u) && mm(p).st !== 'inv') return pDetail(p); ui.pid = ''; }
@@ -3681,17 +3804,17 @@ function uProj() {
 }
 function pNewForm() {
   const hoy = todayISO();
-  return `<button class="btn sm" data-act="pnewv" data-v="" style="margin:14px 0">← Volver</button><form data-form="pnew" class="panel stack" style="max-width:820px"><h2 style="margin:0">Nuevo proyecto</h2><label>Nombre del proyecto<input name="name" required></label><label>Objetivo y alcance<textarea name="desc" rows="3" required></textarea></label><div class="sd-form"><label>Categoría<select name="cat" data-chg="pcat">${pOpts(['Documentación', 'Proceso', 'Mejora continua', 'Auditoría', 'Capacitación', 'Otro'])}</select></label><label>Prioridad<select name="prio">${pOpts(PPR, 'Media')}</select></label><label>Inicio<input name="start" type="date" value="${hoy}" required></label><label>Fecha límite<input name="end" type="date" min="${hoy}" required></label></div><div class="panel stack" style="padding:12px 14px"><label class="row" style="gap:8px"><input type="checkbox" name="reqdoc" checked disabled> <b>¿Solicitarás un documento a la biblioteca para este proyecto?</b></label><div class="small" id="pdocnote">En los proyectos de Documentación es obligatorio: al crearlo llenarás la solicitud.</div></div><label>Plantilla de tareas<select name="tpl"><option value="">Proyecto en blanco</option><option value="doc">Elaboración de un documento</option><option value="mej">Mejora de un proceso</option></select></label><h3 style="margin:8px 0 0">Invitar al equipo</h3>${iRole}${uChecks([cur().id])}<div class="row"><button type="button" class="btn" data-act="pnewv" data-v="">Cancelar</button><button class="btn primary">Crear proyecto</button></div></form>`;
+  return `<button class="btn sm" data-act="pnewv" data-v="" style="margin:14px 0">← Volver</button><form data-form="pnew" class="panel stack" style="max-width:820px"><h2 style="margin:0">Nuevo proyecto</h2><label>Nombre del proyecto<input name="name" required></label><label>Objetivo y alcance<textarea name="desc" rows="3" required></textarea></label><div class="sd-form"><label>Categoría<select name="cat">${pOpts(['Documentación', 'Proceso', 'Mejora continua', 'Auditoría', 'Capacitación', 'Otro'])}</select></label><label>Prioridad<select name="prio">${pOpts(PPR, 'Media')}</select></label><label>Inicio<input name="start" type="date" value="${hoy}" required></label><label>Fecha límite<input name="end" type="date" min="${hoy}" required></label></div><label>Plantilla de tareas<select name="tpl"><option value="">Proyecto en blanco</option><option value="doc">Elaboración de un documento</option><option value="mej">Mejora de un proceso</option></select></label><h3 style="margin:8px 0 0">Invitar al equipo</h3>${iRole}${uChecks([cur().id])}<div class="row"><button type="button" class="btn" data-act="pnewv" data-v="">Cancelar</button><button class="btn primary">Crear proyecto</button></div></form>`;
 }
 function pDetail(p) {
   const u = cur(), me = pMe(p, u), mg = pCan(p, u, 'manage'), ed = pCan(p, u, 'edit'), tab = ui.ptab || 'res';
-  const tabs = [['res', 'Resumen'], ['tareas', 'Tareas (' + pTasks(p).length + ')'], ['equipo', 'Equipo'], ['docs', 'Documentos'], ['reun', 'Reuniones (' + (p.meets || []).filter(m => !m.cancel && new Date(m.d + 'T' + m.h) >= new Date()).length + ')'], ['act', 'Actividad']];
-  return `<button class="btn sm" data-act="popen" data-v="" style="margin:14px 0">← Proyectos</button><div class="between"><div><h2 style="margin:0">${esc(p.name)}</h2><p class="sub"><code>${cod(p)}</code> · ${esc(p.cat)} · Líder: ${esc(uName(p.uid))}${me ? ' · Tu rol: ' + (me.role === 'lider' ? 'Líder' : PROL[me.role]) : ''}</p></div><div class="row">${pPill(p.state)}${mg ? `<select data-chg="pst" style="width:auto" aria-label="Estado del proyecto">${Object.entries(PST).map(([k, v]) => `<option value="${k}" ${p.state === k ? 'selected' : ''}>${v[0]}</option>`).join('')}</select>` : ''}</div></div><div class="tabs" style="max-width:820px">${tabs.map(([k, l]) => `<button data-act="ptab" data-v="${k}" class="${tab === k ? 'on' : ''}">${l}</button>`).join('')}</div>` + ({ res: pRes, tareas: pTareas, equipo: pEquipo, docs: pDocs, reun: pReun, act: pAct }[tab] || pRes)(p, u, mg, ed);
+  const tabs = [['res', 'Resumen'], ['tareas', 'Tareas (' + pTasks(p).length + ')'], ['equipo', 'Equipo'], ['reun', 'Reuniones (' + (p.meets || []).filter(m => !m.cancel && new Date(m.d + 'T' + m.h) >= new Date()).length + ')'], ['act', 'Actividad']];
+  return `<button class="btn sm" data-act="popen" data-v="" style="margin:14px 0">← Proyectos</button><div class="between"><div><h2 style="margin:0">${esc(p.name)}</h2><p class="sub"><code>${cod(p)}</code> · ${esc(p.cat)} · Líder: ${esc(uName(p.uid))}${me ? ' · Tu rol: ' + (me.role === 'lider' ? 'Líder' : PROL[me.role]) : ''}</p></div><div class="row">${pPill(p.state)}${mg ? `<select data-chg="pst" style="width:auto" aria-label="Estado del proyecto">${Object.entries(PST).map(([k, v]) => `<option value="${k}" ${p.state === k ? 'selected' : ''}>${v[0]}</option>`).join('')}</select>` : ''}</div></div><div class="tabs" style="max-width:820px">${tabs.map(([k, l]) => `<button data-act="ptab" data-v="${k}" class="${tab === k ? 'on' : ''}">${l}</button>`).join('')}</div>` + ({ res: pRes, tareas: pTareas, equipo: pEquipo, reun: pReun, act: pAct }[tab] || pRes)(p, u, mg, ed);
 }
 function pRes(p, u, mg) {
   const okUrl = /^https?:\/\//.test(p.prodUrl || ''), prodBlock = p.state === 'completado' ? `<button class="btn primary" data-act="pinf">Descargar producto e informe final</button>${okUrl ? ` <a class="btn" href="${esc(p.prodUrl)}" target="_blank" rel="noopener">Abrir producto${p.prod ? ': ' + esc(p.prod) : ''}</a>` : ''}` : '<span class="small">El producto y el informe final se podrán descargar cuando el proyecto esté completado.</span>';
   const ts = pTasks(p), pr = pProg(p), n = k => ts.filter(t => t.st === k).length, nx = ts.filter(t => t.st !== 'done' && t.due).sort((a, b) => a.due.localeCompare(b.due)).slice(0, 5);
-  return pDocWarn(p, u) + `<div class="stats"><div class="stat"><b>${pr}%</b><span>Avance</span></div>${PTK.map(([k, l]) => `<div class="stat"><b>${n(k)}</b><span>${l}</span></div>`).join('')}<div class="stat"><b>${ts.filter(pOver).length}</b><span>Vencidas</span></div></div><div class="panel stack"><div style="height:10px;border-radius:99px;background:var(--line)"><div style="height:10px;border-radius:99px;width:${pr}%;background:var(--accent)"></div></div><div style="white-space:pre-wrap">${esc(p.desc)}</div><div class="small">Prioridad ${esc(p.prio)} · ${fdt(p.start)} → ${fdt(p.end)}${p.end < todayISO() && !['completado', 'cancelado'].includes(p.state) ? ' · <b style="color:var(--danger)">Plazo vencido</b>' : ''}</div></div><h3>Próximas fechas límite</h3>${nx.length ? `<div class="tw"><table><tbody>${nx.map(t => `<tr><td><b>${esc(t.t)}</b></td><td>${esc(uName(t.who))}</td><td ${pOver(t) ? 'style="color:var(--danger);font-weight:600"' : 'class="muted"'}>${fdt(t.due)}</td></tr>`).join('')}</tbody></table></div>` : '<div class="tw"><div class="empty">Ninguna tarea tiene fecha límite.</div></div>'}<div class="row" style="margin-top:18px;flex-wrap:wrap">${pPerm(p, u, 'datos') ? '<button class="btn" data-act="pedit">Editar datos</button>' : ''}${prodBlock}${u.id === p.uid ? '<button class="btn danger" data-act="pdel">Eliminar proyecto</button>' : pMe(p, u) ? '<button class="btn" data-act="pleave">Salir del proyecto</button>' : ''}</div>`;
+  return `<div class="stats"><div class="stat"><b>${pr}%</b><span>Avance</span></div>${PTK.map(([k, l]) => `<div class="stat"><b>${n(k)}</b><span>${l}</span></div>`).join('')}<div class="stat"><b>${ts.filter(pOver).length}</b><span>Vencidas</span></div></div><div class="panel stack"><div style="height:10px;border-radius:99px;background:var(--line)"><div style="height:10px;border-radius:99px;width:${pr}%;background:var(--accent)"></div></div><div style="white-space:pre-wrap">${esc(p.desc)}</div><div class="small">Prioridad ${esc(p.prio)} · ${fdt(p.start)} → ${fdt(p.end)}${p.end < todayISO() && !['completado', 'cancelado'].includes(p.state) ? ' · <b style="color:var(--danger)">Plazo vencido</b>' : ''}</div></div><h3>Próximas fechas límite</h3>${nx.length ? `<div class="tw"><table><tbody>${nx.map(t => `<tr><td><b>${esc(t.t)}</b></td><td>${esc(uName(t.who))}</td><td ${pOver(t) ? 'style="color:var(--danger);font-weight:600"' : 'class="muted"'}>${fdt(t.due)}</td></tr>`).join('')}</tbody></table></div>` : '<div class="tw"><div class="empty">Ninguna tarea tiene fecha límite.</div></div>'}<div class="row" style="margin-top:18px;flex-wrap:wrap">${pPerm(p, u, 'datos') ? '<button class="btn" data-act="pedit">Editar datos</button>' : ''}${prodBlock}${u.id === p.uid ? '<button class="btn danger" data-act="pdel">Eliminar proyecto</button>' : pMe(p, u) ? '<button class="btn" data-act="pleave">Salir del proyecto</button>' : ''}</div>`;
 }
 function pTareas(p, u, mg) {
   const ed = pPerm(p, u, 'tareas');
@@ -3702,28 +3825,16 @@ function pTareas(p, u, mg) {
 }
 function pEquipo(p, u, mg) {
   const rows = [{ uid: p.uid, role: 'lider', st: 'ok' }, ...p.members], ST = { ok: ['Activo', 'ok'], inv: ['Invitación pendiente', 'warn'], no: ['Rechazó', 'danger'] };
-  const tb = rows.map(m => `<tr><td><b>${esc(uName(m.uid))}</b><div class="small">${esc((S.users.find(x => x.id === m.uid) || {}).dept || '')}</div></td><td>${m.role === 'lider' ? 'Líder' : mg ? `<select data-chg="pmrole" data-uid="${m.uid}" style="width:auto" aria-label="Rol">${Object.entries(PROL).filter(([k]) => k !== 'coord' || u.id === p.uid || m.role === 'coord').map(([k, v]) => `<option value="${k}" ${m.role === k ? 'selected' : ''}>${v}</option>`).join('')}</select>` : PROL[m.role]}${mg && (m.role === 'miembro' || m.role === 'obs') ? `<div class="small" style="margin-top:6px">Puede editar:${Object.entries(PPERM).map(([k, v]) => `<label style="display:block"><input type="checkbox" data-chg="pmperm" data-uid="${m.uid}" data-k="${k}" ${(m.perm || (m.role === 'miembro' ? ['tareas', 'docs', 'muro'] : [])).includes(k) ? 'checked' : ''}> ${v}</label>`).join('')}</div>` : ''}</td><td><span class="pill ${ST[m.st][1]}">${ST[m.st][0]}</span></td><td style="text-align:right;white-space:nowrap">${mg && m.role !== 'lider' ? `${m.st !== 'ok' ? `<button class="btn sm" data-act="pmre" data-uid="${m.uid}">Reenviar</button> ` : ''}<button class="btn sm danger" data-act="pmrm" data-uid="${m.uid}">Quitar</button>` : ''}</td></tr>`).join('');
+  const tb = rows.map(m => `<tr><td><b>${esc(uName(m.uid))}</b><div class="small">${esc((S.users.find(x => x.id === m.uid) || {}).dept || '')}</div></td><td>${m.role === 'lider' ? 'Líder' : mg ? `<select data-chg="pmrole" data-uid="${m.uid}" style="width:auto" aria-label="Rol">${Object.entries(PROL).filter(([k]) => k !== 'coord' || u.id === p.uid || m.role === 'coord').map(([k, v]) => `<option value="${k}" ${m.role === k ? 'selected' : ''}>${v}</option>`).join('')}</select>` : PROL[m.role]}${mg && (m.role === 'miembro' || m.role === 'obs') ? `<div class="small" style="margin-top:6px">Puede editar:${Object.entries(PPERM).map(([k, v]) => `<label style="display:block"><input type="checkbox" data-chg="pmperm" data-uid="${m.uid}" data-k="${k}" ${(m.perm || (m.role === 'miembro' ? ['tareas', 'muro'] : [])).includes(k) ? 'checked' : ''}> ${v}</label>`).join('')}</div>` : ''}</td><td><span class="pill ${ST[m.st][1]}">${ST[m.st][0]}</span></td><td style="text-align:right;white-space:nowrap">${mg && m.role !== 'lider' ? `${m.st !== 'ok' ? `<button class="btn sm" data-act="pmre" data-uid="${m.uid}">Reenviar</button> ` : ''}<button class="btn sm danger" data-act="pmrm" data-uid="${m.uid}">Quitar</button>` : ''}</td></tr>`).join('');
   return `<div class="tw"><table><thead><tr><th>Persona</th><th>Rol</th><th>Estado</th><th></th></tr></thead><tbody>${tb}</tbody></table></div>${mg ? `<form data-form="pinvite" class="panel stack" style="margin-top:16px"><h3 style="margin:0">Invitar personas</h3>${iRole}${uChecks(rows.filter(m => m.st !== 'no').map(m => m.uid))}<div><button class="btn primary">Enviar invitaciones</button></div></form>` : ''}`;
-}
-function pDocs(p, u, mg) {
-  const ed = pPerm(p, u, 'docs');
-  const rs = S.sdoc.filter(r => r.pid === p.id).sort((a, b) => b.ts - a.ts);
-  return `${ed ? (p.docReq === false ? '<div class="notice" style="margin-bottom:14px">Este proyecto no incluye solicitud de documento. <button class="btn sm" data-act="pdocon" style="margin-left:8px">Necesito solicitar uno</button></div>' : '<button class="btn primary" data-act="pdoc" style="margin-bottom:14px">Solicitar documento para este proyecto</button>') : ''}${rs.length ? `<div class="tw"><table><thead><tr><th>N.º</th><th>Solicitud</th><th>Documento</th><th>Solicitante</th><th>Estado</th><th></th></tr></thead><tbody>${rs.map(r => `<tr><td class="mono">${cod(r)}</td><td>${SDT[r.tipo]}</td><td>${esc((r.doc || {}).nombre || '')}</td><td>${esc(unm(r))}</td><td><span class="pill ${SDS[r.state][1]}">${SDS[r.state][0]}</span></td><td style="text-align:right"><button class="btn sm" data-act="sdview" data-id="${r.id}">Ver planilla</button>${sdDocBtn(r)}</td></tr>`).join('')}</tbody></table></div>` : '<div class="tw"><div class="empty">Aún no hay documentos solicitados para este proyecto.</div></div>'}`;
 }
 function pAct(p, u, mg) {
   const ed = pPerm(p, u, 'muro');
   return `${ed ? '<form data-form="ppost" class="panel row" style="margin-bottom:14px"><input name="t" placeholder="Escribe un mensaje al equipo…" required style="flex:1" aria-label="Mensaje"><button class="btn primary">Publicar</button></form>' : ''}<div class="stack">${(p.act || []).map(a => `<div class="panel"><b>${esc(uName(a.uid))}</b> ${a.m ? '' : esc(a.t)}${a.m ? `<div style="white-space:pre-wrap;margin-top:4px">${esc(a.t)}</div>` : ''}<div class="small">${fmt(a.ts)}</div></div>`).join('') || '<div class="tw"><div class="empty">Sin actividad todavía.</div></div>'}</div>`;
 }
-const pNeedDoc = p => p.docReq === true && !S.sdoc.some(r => r.pid === p.id);
-const pDocWarn = (p, u) => pNeedDoc(p) && pPerm(p, u, 'docs') ? `<div class="notice" style="margin-bottom:14px;border-color:var(--brand-red)"><b>Falta la solicitud de documento.</b> Este proyecto requiere pedir un documento a la biblioteca. <button class="btn sm primary" data-act="pdoc" style="margin-left:8px">Solicitar documento para este proyecto</button></div>` : '';
-Object.assign(CHG, { pcat: t => { const f = t.form, c = f.reqdoc, n = document.getElementById('pdocnote'), d = t.value === 'Documentación'; if (d) c.checked = true; else if (c.disabled) c.checked = false; c.disabled = d; if (n) n.textContent = d ? 'En los proyectos de Documentación es obligatorio: al crearlo llenarás la solicitud.' : 'Opcional: márcalo si necesitarás pedir un documento. Si lo marcas, al crear el proyecto llenarás la solicitud.'; } });
 const pGo = (m, ok) => { save(); if (m) toast(m); render(); };
 Object.assign(ACT, {
-  sdt: t => { hub().doc = ''; ui.sdt = t.dataset.v; ui.pid = ''; ui.pnew = false; render(); },
   popen: t => { ui.pid = t.dataset.v; ui.ptab = 'res'; render(); }, ptab: t => { ui.ptab = t.dataset.v; render(); }, pnewv: t => { ui.pnew = !!t.dataset.v; render(); },
-  pdocon: () => { const p = pCur(); if (!p || !pPerm(p, cur(), 'docs')) return; p.docReq = true; pLog(p, 'activó la solicitud de documento'); pGo(); },
-  pdback: () => { ui.pid = ui.sdp; ui.ptab = 'docs'; ui.sdp = ''; ui.sdt = 'proj'; hub().doc = ''; render(); },
-  pdoc: () => { hub().doc = 'new'; ui.sdp = ui.pid; ui.sdt = 'doc'; ui.pid = ''; render(); },
   pinv: t => { const p = S.proj.find(x => x.id === t.dataset.id), m = p && p.members.find(x => x.uid === cur().id); if (!m) return; m.st = t.dataset.k; pLog(p, m.st === 'ok' ? 'aceptó la invitación' : 'rechazó la invitación'); pGo(m.st === 'ok' ? 'Ya eres parte del proyecto' : 'Invitación rechazada'); },
   ptview: t => { const k = S.ptask.find(x => x.id === t.dataset.id); if (!k) return; const p = S.proj.find(x => x.id === k.pid), ed = pPerm(p, cur(), 'tareas'), d = ed ? '' : 'disabled';
     openModal(`<div class="modal" style="max-width:620px"><form data-form="ptsave" data-id="${k.id}"><div class="modal-h"><h2 style="margin:0">Tarea</h2></div><div class="modal-b stack"><label>Título<input name="t" value="${esc(k.t)}" ${d} required></label><label>Descripción<textarea name="d" rows="3" ${d}>${esc(k.d)}</textarea></label><div class="sd-form"><label>Responsable<select name="who" ${d}><option value="">Sin responsable</option>${pTeam(p).map(id => `<option value="${id}" ${k.who === id ? 'selected' : ''}>${esc(uName(id))}</option>`).join('')}</select></label><label>Prioridad<select name="prio" ${d}>${pOpts(PPR, k.prio)}</select></label><label>Estado<select name="st" ${d}>${PTK.map(([a, l]) => `<option value="${a}" ${k.st === a ? 'selected' : ''}>${l}</option>`).join('')}</select></label><label>Fecha límite<input name="due" type="date" value="${k.due || ''}" ${d}></label></div><h3 style="margin:6px 0 0">Comentarios</h3>${k.com.map(c => `<div class="panel"><b>${esc(uName(c.uid))}</b> <span class="small">${fmt(c.ts)}</span><div style="white-space:pre-wrap">${esc(c.t)}</div></div>`).join('') || '<div class="muted">Sin comentarios.</div>'}${ed ? '<input name="com" placeholder="Agregar un comentario…" aria-label="Comentario">' : ''}</div><div class="modal-f">${ed ? `<button type="button" class="btn danger" data-act="ptdel" data-id="${k.id}">Eliminar</button>` : ''}<button type="button" class="btn" data-act="close">Cerrar</button>${ed ? '<button class="btn primary">Guardar</button>' : ''}</div></form></div>`); },
@@ -3736,18 +3847,18 @@ Object.assign(ACT, {
 });
 Object.assign(CHG, {
   pfl: t => { ui.pfl = t.value; render(); },
-  pst: t => { const p = pCur(); if (!p || !pCan(p, cur(), 'manage')) return; if (t.value === 'completado' && pNeedDoc(p)) { toast('Antes de completar el proyecto debes solicitar su documento a la biblioteca'); return render(); } p.state = t.value; if (t.value === 'completado') p.doneTs = Date.now(); pLog(p, 'cambió el estado a ' + PST[t.value][0]); pGo(); },
-  pmperm: t => { const p = pCur(), m = p && p.members.find(x => x.uid === t.dataset.uid); if (!m || !pCan(p, cur(), 'manage')) return; const cur0 = m.perm || (m.role === 'miembro' ? ['tareas', 'docs', 'muro'] : []); m.perm = t.checked ? [...new Set([...cur0, t.dataset.k])] : cur0.filter(x => x !== t.dataset.k); pLog(p, 'cambió los permisos de ' + uName(m.uid)); pGo(); },
+  pst: t => { const p = pCur(); if (!p || !pCan(p, cur(), 'manage')) return; p.state = t.value; if (t.value === 'completado') p.doneTs = Date.now(); pLog(p, 'cambió el estado a ' + PST[t.value][0]); pGo(); },
+  pmperm: t => { const p = pCur(), m = p && p.members.find(x => x.uid === t.dataset.uid); if (!m || !pCan(p, cur(), 'manage')) return; const cur0 = m.perm || (m.role === 'miembro' ? ['tareas', 'muro'] : []); m.perm = t.checked ? [...new Set([...cur0, t.dataset.k])] : cur0.filter(x => x !== t.dataset.k); pLog(p, 'cambió los permisos de ' + uName(m.uid)); pGo(); },
   pmrole: t => { const p = pCur(), m = p && p.members.find(x => x.uid === t.dataset.uid); if (!m || !pCan(p, cur(), 'manage')) return; if (t.value === 'coord' && cur().id !== p.uid) { toast('Solo quien creó el proyecto define los líderes'); return render(); } m.role = t.value; pLog(p, 'cambió el rol de ' + uName(m.uid) + ' a ' + PROL[m.role]); pGo(); }
 });
 Object.assign(FORM, {
   pnew: f => {
     const u = cur(), g = n => f[n].value.trim(), now = Date.now(), lids = [...f.querySelectorAll('[name=lid]:checked')].map(i => i.value), ids = [...new Set([...f.querySelectorAll('[name=inv]:checked')].map(i => i.value).concat(lids))];
     if (g('end') < g('start')) return toast('La fecha límite no puede ser anterior al inicio');
-    const p = { id: uid(), no: 'PR-' + now.toString(36).slice(-5).toUpperCase(), name: g('name'), desc: g('desc'), cat: g('cat'), prio: g('prio'), start: g('start'), end: g('end'), state: 'planificacion', uid: u.id, ts: now, members: ids.map(id => ({ uid: id, role: lids.includes(id) || g('irole') === 'coord' ? 'coord' : g('irole'), st: 'inv', ts: now })), act: [], docReq: g('cat') === 'Documentación' || f.reqdoc.checked };
+    const p = { id: uid(), no: 'PR-' + now.toString(36).slice(-5).toUpperCase(), name: g('name'), desc: g('desc'), cat: g('cat'), prio: g('prio'), start: g('start'), end: g('end'), state: 'planificacion', uid: u.id, ts: now, members: ids.map(id => ({ uid: id, role: lids.includes(id) || g('irole') === 'coord' ? 'coord' : g('irole'), st: 'inv', ts: now })), act: [] };
     pLog(p, 'creó el proyecto' + (ids.length ? ' e invitó a ' + ids.length + ' persona(s)' : ''));
     (PTPL[g('tpl')] || []).forEach((t, i) => S.ptask.push({ id: uid(), pid: p.id, t, d: '', who: '', prio: 'Media', due: '', st: 'todo', ts: now + i, com: [] }));
-    S.proj.push(p); ui.pnew = false; if (p.docReq) { hub().doc = 'new'; ui.sdp = p.id; ui.sdt = 'doc'; ui.pid = ''; pGo('Proyecto creado. Ahora llena la solicitud de documento'); } else { ui.pid = p.id; ui.ptab = 'res'; pGo('Proyecto creado'); }
+    S.proj.push(p); ui.pnew = false; ui.pid = p.id; ui.ptab = 'res'; pGo('Proyecto creado');
   },
   ptnew: f => { const p = pCur(); if (!p || !pPerm(p, cur(), 'tareas')) return; const t = f.t.value.trim(); if (!t) return; S.ptask.push({ id: uid(), pid: p.id, t, d: '', who: f.who.value, prio: f.prio.value, due: f.due.value, st: 'todo', ts: Date.now(), com: [] }); pLog(p, 'creó la tarea «' + t + '»'); pGo(); },
   ptsave: f => { const k = S.ptask.find(x => x.id === f.dataset.id), p = k && pCur(); if (!p || !pPerm(p, cur(), 'tareas')) return; const g = n => f[n].value.trim(), old = k.st; if (!g('t')) return toast('Escribe el título');
@@ -3761,15 +3872,15 @@ Object.assign(FORM, {
 
 
 function pReport(p) {
-  const ts = pTasks(p), docs = S.sdoc.filter(r => r.pid === p.id), end = p.doneTs || Date.now(), dias = Math.max(0, Math.round((end - Date.parse(p.start)) / 864e5)), pr = pProg(p), n = k => ts.filter(t => t.st === k).length;
+  const ts = pTasks(p), end = p.doneTs || Date.now(), dias = Math.max(0, Math.round((end - Date.parse(p.start)) / 864e5)), pr = pProg(p), n = k => ts.filter(t => t.st === k).length;
   const sn = k => (PTK.find(x => x[0] === k) || [0, k])[1], T = (h, rows) => `<table><thead><tr>${h.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${h.length}">Sin registros</td></tr>`}</tbody></table>`;
   const team = [{ uid: p.uid, role: 'lider', st: 'ok' }, ...p.members.filter(m => m.st === 'ok')];
   return `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Informe ${esc(cod(p))}</title><style>body{font:14px/1.5 system-ui,sans-serif;max-width:900px;margin:30px auto;padding:0 20px;color:#1b1f27}h1{font:700 26px Georgia,serif;color:#5e0f0f;border-left:5px solid #c8241b;padding-left:12px;margin:0}h2{font:700 17px Georgia,serif;margin:26px 0 8px;color:#5e0f0f}table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;background:#f1e8e8;padding:7px;border-bottom:2px solid #c8241b}td{padding:7px;border-bottom:1px solid #ddd;vertical-align:top}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.k{border:1px solid #ddd;border-radius:8px;padding:10px;text-align:center}.k b{display:block;font-size:22px}.m{color:#666;font-size:12px}img{height:46px;float:right}@media print{body{margin:0}}</style></head><body><img src="${COW}" alt=""><h1>Informe final del proyecto</h1><p class="m">${esc(cod(p))} · ${esc(p.name)} · generado el ${fmt(Date.now())} por ${esc(dn(cur()))}</p>
 <h2>Datos generales</h2>${T(['Campo', 'Detalle'], [['Proyecto', esc(p.name)], ['Categoría / prioridad', esc(p.cat) + ' / ' + esc(p.prio)], ['Estado', PST[p.state][0]], ['Inicio / fecha límite', fdt(p.start) + ' / ' + fdt(p.end)], ['Cierre', p.doneTs ? fmt(p.doneTs) : 'Aún no cerrado'], ['Duración', dias + ' día(s)'], ['Líder (creador)', esc(uName(p.uid))], ['Objetivo y alcance', esc(p.desc).replace(/\n/g, '<br>')], ['Producto final', (p.prod ? esc(p.prod) : '—') + (/^https?:\/\//.test(p.prodUrl || '') ? ' · <a href="' + esc(p.prodUrl) + '">' + esc(p.prodUrl) + '</a>' : '')]])}
 <h2>Resultados</h2><div class="g"><div class="k"><b>${pr}%</b>Avance</div><div class="k"><b>${ts.length}</b>Tareas</div><div class="k"><b>${n('done')}</b>Hechas</div><div class="k"><b>${ts.filter(pOver).length}</b>Vencidas</div></div>
-<h2>Equipo</h2>${T(['Persona', 'Rol', 'Puede editar'], team.map(m => [esc(uName(m.uid)), m.role === 'lider' ? 'Líder (creador)' : PROL[m.role], m.role === 'lider' || m.role === 'coord' ? 'Todo' : (m.perm || (m.role === 'miembro' ? ['tareas', 'docs', 'muro'] : [])).map(k => PPERM[k]).join(', ') || 'Solo ver']))}
+<h2>Equipo</h2>${T(['Persona', 'Rol', 'Puede editar'], team.map(m => [esc(uName(m.uid)), m.role === 'lider' ? 'Líder (creador)' : PROL[m.role], m.role === 'lider' || m.role === 'coord' ? 'Todo' : (m.perm || (m.role === 'miembro' ? ['tareas', 'muro'] : [])).filter(k => PPERM[k]).map(k => PPERM[k]).join(', ') || 'Solo ver']))}
 <h2>Tareas</h2>${T(['Tarea', 'Responsable', 'Prioridad', 'Estado', 'Fecha límite', 'Comentarios'], ts.map(t => [esc(t.t) + (t.d ? '<div class="m">' + esc(t.d) + '</div>' : ''), esc(uName(t.who)), t.prio, sn(t.st), fdt(t.due), t.com.map(c => esc(uName(c.uid)) + ': ' + esc(c.t)).join('<br>') || '—']))}
-<h2>Documentos solicitados</h2>${T(['N.º', 'Solicitud', 'Documento', 'Estado'], docs.map(r => [cod(r), SDT[r.tipo], esc((r.doc || {}).nombre || ''), SDS[r.state][0]]))}
+
 <h2>Actividad</h2>${T(['Fecha', 'Persona', 'Detalle'], [...(p.act || [])].reverse().map(a => [fmt(a.ts), esc(uName(a.uid)), esc(a.t)]))}</body></html>`;
 }
 Object.assign(ACT, {
@@ -3849,15 +3960,6 @@ function mantBoard(mine) {
 }
 const uMantHome = () => { const mine = S.mant.filter(r => r.uid === cur().id);
   return hubHome('mant', { h: CFG.mant.t, nw: ['Nuevo reporte', 'Escribe el lugar y cuéntanos qué ocurre para que mantenimiento resuelva la falla.', 'Reportar falla'], mi: ['Mis reportes', 'Mira en qué va cada falla que ya reportaste.', 'Ver mis reportes'], ex: hubN(mine.length), nv: mantNewForm, bv: () => mantBoard(mine) }); };
-const uSdocForm = () => { const h = uSdocFull(), i = h.indexOf('<h2 style="margin-top:26px">Mis solicitudes</h2>'); return i < 0 ? h : h.slice(0, i); };
-function docBoard() {
-  const mine = S.sdoc.filter(r => r.uid === cur().id).sort((a, b) => b.ts - a.ts);
-  return hubBoard('doc', { tag: 'h2', t: 'Mis solicitudes de documentos', all: mine, items: mine, empty: 'Aún no has enviado solicitudes de documentos.',
-    cols: Object.entries(SDS).map(([st, v]) => [v[0] + 's', HUBCOL[v[1]] || HUBCOL[''], r => r.state === st, true]),
-    card: (r, col) => `<div class="kcard" style="--kc:${col}" data-q="${esc(norm([cod(r), (r.doc || {}).nombre, SDT[r.tipo]].join(' ')))}"><code>N.º ${cod(r)}</code><div class="kr">${esc((r.doc || {}).nombre || '')}</div><div class="kf">${SDT[r.tipo]} · enviada ${fmt(r.ts)}</div>${pTag(r)}${r.rec ? `<div class="small" style="margin:6px 0"><b>Respuesta:</b> ${esc(r.rec.nombre)} ${esc(r.rec.apellido)}</div>` : ''}<button class="btn sm" data-act="sdview" data-id="${r.id}">Ver planilla</button>${sdDocBtn(r)}</div>` });
-}
-const uDocHub = () => { const mine = S.sdoc.filter(r => r.uid === cur().id), pen = mine.filter(r => r.state === 'pendiente').length;
-  return hubHome('doc', { tag: 'h2', h: 'Documentos', nw: ['Solicitar documento', 'Pide la elaboración, actualización, modificación o desincorporación de un documento a la biblioteca.', 'Crear solicitud'], mi: ['Mis solicitudes de documentos', 'Mira si la biblioteca ya aprobó o rechazó lo que pediste.', 'Ver mis solicitudes'], ex: hubN(mine.length) + (pen ? ` · <b>${pen}</b> pendiente${pen === 1 ? '' : 's'}` : ''), nv: uSdocForm, bv: docBoard }); };
 Object.assign(ACT, { genpass: t => { const c = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789', a = crypto.getRandomValues(new Uint32Array(10)), i = t.closest('form').querySelector('[name=pass]'); i.value = [...a].map(x => c[x % c.length]).join(''); i.focus(); toast('Contraseña generada: anótala y entrégasela al usuario'); }, hubv: t => { hub()[t.dataset.k] = t.dataset.v; ui.rcat = ''; ui.rs = ''; render(); } });
 
 /* ============ Admin Mantenimiento: misma lógica que Admin TI (una pestaña "Estado" con varias funciones) ============ */
@@ -3897,59 +3999,6 @@ const bandejaHub = (t, sub, cards) => `<h1>${t}</h1><p class="sub">${sub}</p><di
 const bandejaBack = '<button class="btn sm" data-act="nav" data-v="bandeja" style="margin-bottom:10px">← Bandeja</button>';
 
 /* ---- Admin Solicitudes de documentos: Estado + Proyectos ---- */
-function vSdEstado() {
-  const n = k => S.sdoc.filter(r => r.state === k).length;
-  return `<h1>Estado de las solicitudes</h1><p class="sub">Elige un estado para ver las planillas.</p><div class="folders">${[['pendiente', 'Pendientes', 'Esperan tu aprobación o rechazo'], ['aprobada', 'Aprobadas', 'Ya aprobadas'], ['rechazada', 'Rechazadas', 'Rechazadas con su motivo'], ['todas', 'Todas', 'Todas las solicitudes']].map(([k, t, d]) => `<button class="folder" data-act="sdgo" data-v="${k}">${I.wrench}<b>${t}</b><span><b>${k === 'todas' ? S.sdoc.length : n(k)}</b> · ${d}</span></button>`).join('')}</div>`;
-}
-/* ---- Panel de Proyectos del admin: salud automática, alertas, filtros y exportación ---- */
-const pxHealth = p => {
-  const t = todayISO(), ts = pTasks(p), over = ts.filter(pOver).length, pr = pProg(p);
-  if (['completado', 'cancelado'].includes(p.state)) return { sev: 0, closed: true, tag: PST[p.state][0], cls: PST[p.state][1], reasons: [], over, pr, exp: null };
-  const last = (p.act && p.act[0] && p.act[0].ts) || p.ts || Date.now(), idle = Math.floor((Date.now() - last) / 864e5);
-  const a = Date.parse(p.start), b = Date.parse(p.end), exp = a && b && b > a ? Math.max(0, Math.min(100, Math.round(100 * (Date.parse(t) - a) / (b - a)))) : null;
-  let sev = 0; const R = [], add = (n, x) => { sev = Math.max(sev, n); R.push(x); };
-  if (p.end && p.end < t) add(3, 'Plazo vencido el ' + fdt(p.end));
-  if (over) add(2, over + (over === 1 ? ' tarea vencida' : ' tareas vencidas'));
-  if (p.state === 'curso' && idle >= 14) add(2, 'Sin actividad hace ' + idle + ' días');
-  if (p.state === 'curso' && exp != null && exp >= 20 && exp - pr >= 25) add(2, 'Avance ' + pr + '% frente a ' + exp + '% esperado');
-  if (pNeedDoc(p)) add(1, 'Falta solicitar el documento');
-  if (!pTasks(p).length && p.state !== 'planificacion') add(1, 'No tiene tareas');
-  return { sev, closed: false, tag: sev >= 3 ? 'Atrasado' : sev === 2 ? 'En riesgo' : sev === 1 ? 'Revisar' : 'Al día', cls: sev >= 3 ? 'danger' : sev === 2 ? 'warn' : sev === 1 ? 'gray' : 'ok', reasons: R, over, pr, exp };
-};
-const pxDocs = p => { const d = S.sdoc.filter(r => r.pid === p.id), n = k => d.filter(r => r.state === k).length; return { n: d.length, pend: n('pendiente'), ok: n('aprobada'), no: n('rechazada') }; };
-const pxAttn = () => S.proj.filter(p => { const h = pxHealth(p); return !h.closed && (h.sev >= 2 || pxDocs(p).pend); }).length;
-const pxList = () => { const f = ui.px || {}; return S.proj.map(p => ({ p, h: pxHealth(p) })).filter(({ p, h }) => (!f.s || (f.s === 'atras' ? h.sev >= 3 : f.s === 'riesgo' ? h.sev === 2 : f.s === 'rev' ? !h.closed && h.sev >= 1 : f.s === 'ok' ? !h.closed && h.sev < 1 : f.s === 'cerr' ? h.closed : true)) && (!f.e || p.state === f.e) && (!f.c || p.cat === f.c) && (!f.l || p.uid === f.l)).sort((a, b) => (a.h.closed ? 1 : 0) - (b.h.closed ? 1 : 0) || b.h.sev - a.h.sev || (a.p.end || '9').localeCompare(b.p.end || '9')); };
-function vSdProy() {
-  const all = S.proj.map(p => ({ p, h: pxHealth(p) })), f = ui.px || {}, rows = pxList(), open = all.filter(x => !x.h.closed), dpend = S.sdoc.filter(r => r.pid && r.state === 'pendiente').length;
-  const k = (key, n, l) => `<div class="stat" data-act="pxk" data-k="${key}" style="cursor:pointer;${f.s === key ? 'outline:2px solid var(--accent)' : ''}"><b>${n}</b><span>${l}</span></div>`;
-  const att = open.filter(x => x.h.sev >= 2 || pxDocs(x.p).pend).sort((a, b) => b.h.sev - a.h.sev).slice(0, 6);
-  const cats = [...new Set(S.proj.map(p => p.cat).filter(Boolean))], leads = [...new Set(S.proj.map(p => p.uid))];
-  const sel = (key, ph, opts) => `<select data-chg="pxf" data-k="${key}" style="width:auto" aria-label="${ph}"><option value="">${ph}</option>${opts.map(([v, l]) => `<option value="${esc(v)}" ${f[key] === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
-  const bar = h => `<div style="height:8px;background:var(--line);border-radius:9px;position:relative;min-width:90px"><div style="width:${h.pr}%;height:8px;border-radius:9px;background:var(--accent)"></div>${h.exp != null ? `<i style="position:absolute;top:-3px;left:${h.exp}%;width:2px;height:14px;background:var(--text)" title="Avance esperado"></i>` : ''}</div><div class="small">${h.pr}%${h.exp != null ? ' · esperado ' + h.exp + '%' : ''}</div>`;
-  const left = p => { if (!p.end) return '—'; const d = Math.round((Date.parse(p.end) - Date.parse(todayISO())) / 864e5); return fdt(p.end) + `<div class="small">${['completado', 'cancelado'].includes(p.state) ? '' : d < 0 ? 'venció hace ' + (-d) + ' d' : d === 0 ? 'vence hoy' : 'faltan ' + d + ' d'}</div>`; };
-  const dcell = p => { const d = pxDocs(p); if (!d.n) return pNeedDoc(p) ? '<span class="pill danger">Falta solicitarlo</span>' : '<span class="muted">—</span>'; return (d.pend ? `<span class="pill warn">${d.pend} pendiente${d.pend > 1 ? 's' : ''}</span> ` : '') + (d.ok ? `<span class="pill ok">${d.ok} aprobado${d.ok > 1 ? 's' : ''}</span> ` : '') + (d.no ? `<span class="pill danger">${d.no} rechazado${d.no > 1 ? 's' : ''}</span>` : ''); };
-  const card = ({ p, h }) => { const d = pxDocs(p); return `<div class="panel stack" style="padding:12px;margin:0;${h.sev >= 3 ? 'border-color:var(--danger)' : ''}"><div class="between"><b>${esc(p.name)}</b><span class="pill ${h.cls}">${h.tag}</span></div><div class="small">${cod(p)} · Líder ${esc(uName(p.uid))}</div><ul style="margin:0;padding-left:18px;font-size:13px">${h.reasons.map(x => `<li>${esc(x)}</li>`).join('')}${d.pend ? `<li>${d.pend} documento${d.pend > 1 ? 's' : ''} esperando tu decisión</li>` : ''}</ul><div class="row" style="flex-wrap:wrap"><button class="btn sm" data-act="pxopen" data-id="${p.id}">Abrir proyecto</button>${d.pend ? '<button class="btn sm primary" data-act="sdgo" data-v="pendiente">Revisar documentos</button>' : ''}</div></div>`; };
-  return `<div class="between"><div><h1>Proyectos</h1><p class="sub">El panel calcula solo la salud de cada proyecto (plazo, tareas vencidas, actividad y avance esperado) y te avisa de lo que necesita atención. Toca un recuadro para filtrar.</p></div><div class="row" style="flex-wrap:wrap"><button class="btn" data-act="pxcsv">Descargar Excel</button><button class="btn" data-act="refresh">Actualizar</button></div></div>
-  <div class="stats">${k('atras', all.filter(x => x.h.sev >= 3).length, 'Atrasados')}${k('riesgo', all.filter(x => x.h.sev === 2).length, 'En riesgo')}${k('rev', open.filter(x => x.h.sev >= 1).length, 'Por revisar (todos)')}${k('ok', open.filter(x => x.h.sev < 1).length, 'Al día')}${k('cerr', all.filter(x => x.h.closed).length, 'Cerrados')}<div class="stat" data-act="sdgo" data-v="pendiente" style="cursor:pointer"><b>${dpend}</b><span>Documentos por decidir</span></div></div>
-  ${att.length ? `<h2 style="margin:14px 0 8px">Requieren atención</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:12px;margin-bottom:16px">${att.map(card).join('')}</div>` : (S.proj.length ? '<div class="notice" style="margin:12px 0">Todo en orden: ningún proyecto abierto está atrasado, en riesgo ni con documentos por decidir.</div>' : '')}
-  <div class="row" style="flex-wrap:wrap;margin:10px 0">${S.proj.length ? searchBox('tb_px', 'Buscar proyecto, líder o categoría…') : ''}${sel('s', 'Salud: todas', [['atras', 'Atrasados'], ['riesgo', 'En riesgo'], ['rev', 'Por revisar'], ['ok', 'Al día'], ['cerr', 'Cerrados']])}${sel('e', 'Estado: todos', Object.entries(PST).map(([v, x]) => [v, x[0]]))}${cats.length ? sel('c', 'Categoría: todas', cats.map(c => [c, c])) : ''}${sel('l', 'Líder: todos', leads.map(id => [id, uName(id)]).sort((a, b) => a[1].localeCompare(b[1], 'es')))}${Object.values(f).some(Boolean) ? '<button class="btn sm" data-act="pxclr">Quitar filtros</button>' : ''}</div>
-  ${S.proj.length ? `<div class="tw"><table><thead><tr><th>Proyecto</th><th>Líder</th><th>Salud</th><th>Avance</th><th>Plazo</th><th>Equipo</th><th>Documentos</th><th></th></tr></thead><tbody id="tb_px">${rows.map(({ p, h }) => `<tr data-q="${esc(norm(p.name + ' ' + cod(p) + ' ' + p.cat + ' ' + uName(p.uid)))}"><td><b>${esc(p.name)}</b><div class="small">${cod(p)} · ${esc(p.cat)} · ${pPill(p.state)}</div></td><td>${esc(uName(p.uid))}</td><td><span class="pill ${h.cls}">${h.tag}</span>${h.reasons.length ? `<div class="small">${h.reasons.map(esc).join(' · ')}</div>` : ''}</td><td>${bar(h)}</td><td>${left(p)}</td><td>${1 + p.members.filter(m => m.st === 'ok').length}</td><td>${dcell(p)}</td><td><button class="btn sm" data-act="pxopen" data-id="${p.id}">Abrir</button></td></tr>`).join('') || `<tr><td colspan="8" class="empty">Ningún proyecto coincide con los filtros.</td></tr>`}${rows.length ? NORES(8) : ''}</tbody></table></div>` : '<div class="tw"><div class="empty">Aún no hay proyectos.</div></div>'}`;
-}
-Object.assign(ACT, {
-  pxk: t => { ui.px = ui.px || {}; ui.px.s = ui.px.s === t.dataset.k ? '' : t.dataset.k; render(); },
-  pxclr: () => { ui.px = {}; render(); },
-  pxopen: t => { ui.pid = t.dataset.id; ui.ptab = 'res'; render(); },
-  pxcsv: () => {
-    const rs = pxList(); if (!rs.length) return toast('No hay proyectos con esos filtros');
-    const H = ['Código', 'Proyecto', 'Categoría', 'Líder', 'Estado', 'Salud', 'Motivos', 'Avance %', 'Avance esperado %', 'Inicio', 'Fin', 'Equipo', 'Tareas', 'Tareas vencidas', 'Docs pendientes', 'Docs aprobados', 'Docs rechazados'];
-    const L = rs.map(({ p, h }) => { const d = pxDocs(p); return [cod(p), p.name, p.cat, uName(p.uid), PST[p.state][0], h.tag, h.reasons.join(' | '), h.pr, h.exp == null ? '' : h.exp, fdt(p.start), fdt(p.end), 1 + p.members.filter(m => m.st === 'ok').length, pTasks(p).length, h.over, d.pend, d.ok, d.no]; });
-    const csv = [H, ...L].map(r => r.map(c => '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"').join(';')).join('\r\n');
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' })); a.download = 'proyectos-' + todayISO() + '.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    toast('Descargando ' + rs.length + ' proyecto(s)');
-  }
-});
-Object.assign(CHG, { pxf: t => { ui.px = ui.px || {}; ui.px[t.dataset.k] = t.value; render(); } });
-Object.assign(ACT, { sdgo: t => { ui.sdf = t.dataset.v; ui.view = 'sdlist'; render(); } });
 
 
 /* ---- Ficha del documento (Admin Biblioteca) y subida del documento solicitado (Admin de solicitudes) ---- */
@@ -3961,11 +4010,11 @@ Object.assign(ACT, {
       <div style="display:grid;gap:8px"><div class="card-f" style="margin:0"><b>Archivo</b><div class="muted">${esc(d.fileName)} · ${d.size ? (d.size / 1048576).toFixed(d.size < 1048576 ? 2 : 1) + ' MB' : '—'} · subido el ${fmt(d.created)}</div></div>
       ${i ? INFO.map(k => row(k, esc(i[k]))).join('') + row('Modalidad de difusión', esc(modLabel(i.Modalidad))) + (modLabel(i.Modalidad) === 'En físico' ? physRows(i, row) : '') : '<div class="muted">No se registró «Información del documento» al subirlo.</div>'}
       ${fl.map(f => row(f.t || 'Recuadro', esc(f.d))).join('')}</div></div><div class="modal-f"><button class="btn primary" data-act="close">Cerrar</button></div></div>`); },
-  sdup: t => { const r = S.sdoc.find(x => x.id === t.dataset.id); if (!r || r.state !== 'aprobada' || !isSD(cur())) return; const pr = r.pid && S.proj.find(x => x.id === r.pid);
-    openModal(`<div class="modal" style="max-width:560px"><div class="modal-h"><h2 style="margin:0">Subir el documento solicitado</h2><div class="small">${cod(r)} · ${esc(unm(r))}${pr ? ' · Proyecto: ' + esc(pr.name) : ''}</div></div><div class="modal-b stack"><label>Archivo<input type="file" id="sd_file"></label><label>Título<input id="sd_title" value="${esc((r.doc || {}).nombre || '')}"></label><label>Quién lo verá<select id="sd_vis"><option value="team">Solo el solicitante${pr ? ' y el equipo del proyecto' : ''}</option><option value="public">Todos los usuarios (público)</option></select></label><label class="chk"><input type="checkbox" id="sd_dl" checked> Permitir descargar</label><div class="small">Queda guardado en la biblioteca y al solicitante le llega el aviso.</div></div><div class="modal-f"><button type="button" class="btn" data-act="close">Cancelar</button><button type="button" class="btn primary" id="sd_go" data-act="sdupgo" data-id="${r.id}">Subir documento</button></div></div>`); },
+  sdup: t => { const r = S.sdoc.find(x => x.id === t.dataset.id); if (!r || r.state !== 'aprobada' || !isSD(cur())) return; const pr = null;
+    openModal(`<div class="modal" style="max-width:560px"><div class="modal-h"><h2 style="margin:0">Subir el documento solicitado</h2><div class="small">${cod(r)} · ${esc(unm(r))}${pr ? ' · Proyecto: ' + esc(pr.name) : ''}</div></div><div class="modal-b stack"><label>Archivo<input type="file" id="sd_file"></label><label>Título<input id="sd_title" value="${esc((r.doc || {}).nombre || '')}"></label><label>Quién lo verá<select id="sd_vis"><option value="team">Solo el solicitante y el equipo de trabajo</option><option value="public">Todos los usuarios (público)</option></select></label><label class="chk"><input type="checkbox" id="sd_dl" checked> Permitir descargar</label><div class="small">Queda guardado en la biblioteca y al solicitante le llega el aviso.</div></div><div class="modal-f"><button type="button" class="btn" data-act="close">Cancelar</button><button type="button" class="btn primary" id="sd_go" data-act="sdupgo" data-id="${r.id}">Subir documento</button></div></div>`); },
   sdupgo: async t => { const u = cur(), r = S.sdoc.find(x => x.id === t.dataset.id); if (!r || r.state !== 'aprobada' || !isSD(u)) return;
     const file = $('#sd_file').files[0], title = $('#sd_title').value.trim(); if (!file) return toast('Selecciona el archivo'); if (!title) return toast('Escribe un título'); if (file.size > MAX_BYTES) return toast('El archivo supera 10 GB');
-    const pr = r.pid && S.proj.find(x => x.id === r.pid), pub = $('#sd_vis').value === 'public', perms = { [u.id]: 'allow' }; if (r.uid) perms[r.uid] = 'allow'; if (!pub && pr) pTeam(pr).forEach(id => { perms[id] = 'allow'; });
+    const pr = null, pub = $('#sd_vis').value === 'public', perms = { [u.id]: 'allow' }; if (r.uid) perms[r.uid] = 'allow'; if (!pub) ((r.proc || {}).members || []).forEach(m => { perms[m.uid] = 'allow'; });
     const dl = $('#sd_dl').checked, now = Date.now(), doc = { id: uid(), title, fileName: file.name, mime: file.type || 'application/octet-stream', size: file.size, vis: pub ? 'public' : 'private', depts: [], perms: pub ? {} : perms, download: dl, print: dl, fields: [{ t: 'Solicitud', d: cod(r) + ' · ' + SDT[r.tipo] }, { t: 'Solicitante', d: unm(r) }, ...(pr ? [{ t: 'Proyecto', d: pr.name }] : []), { t: 'Subido por', d: dn(u) }], created: now, status: 'active', sdoc: r.id, by: u.id };
     t.disabled = true; t.textContent = 'Subiendo…';
     try { await idbPut(doc.id, file); } catch (e) { t.disabled = false; t.textContent = 'Subir documento'; return toast('No se pudo subir el archivo: ' + ((e && e.message) || e)); }
@@ -3990,7 +4039,7 @@ const SUPM = [
   ['mant', 'Mantenimiento', 'Reportes de fallas, órdenes, plan de trabajo y almacén', () => ({ 'Reportes y órdenes': supFlat(supL('mant')), 'Plan de trabajo': supFlat(supL('plan')), ...(supHasD() ? {} : { 'Almacén mantenimiento': supFlat(S.mstock || []) }) })],
   ['ped', 'Compras', 'Pedidos de compra y servicios', () => ({ 'Pedidos y servicios': supFlat(supL('ped')) })],
   ['tk', 'Tickets de despacho', 'Tickets, productos, faltantes, salidas y almacén', () => { const T = supL('tk'); return { 'Tickets': supFlat(T), 'Productos de tickets': T.flatMap(r => (r.items || []).map(x => ({ 'Ticket': cod(r), 'Cliente': r.cliente, 'Estado': r.state, 'Producto': x.name, 'Unidad': x.unit, 'Pedido': x.qty, 'Despachado': x.out == null ? '' : x.out }))), 'Faltantes': T.flatMap(r => supFlat(r.faltas || [], () => ({ 'Ticket': cod(r), 'Cliente': r.cliente }))), 'Salidas': supFlat(supL('viajes')), ...(supHasD() ? {} : { 'Almacén de despacho': supFlat(S.stock || []) }) }; }],
-  ['proy', 'Proyectos y documentos', 'Proyectos, tareas y documentos solicitados', () => ({ 'Proyectos': supFlat(supL('proj')), 'Tareas': supFlat(supL('ptask')), 'Documentos solicitados': supFlat(supL('sdoc')) })],
+  ['proy', 'Documentos solicitados', 'Solicitudes de documentos y sus equipos', () => ({ 'Documentos solicitados': supFlat(supL('sdoc')) })],
   ['usr', 'Usuarios', 'Personal registrado, departamento y rol', () => ({ 'Usuarios': S.users.filter(u => !supHasD() || u.dept === ui.sx.dept).map(u => ({ 'Usuario': u.name, 'Nombre': dn(u), 'Departamento': u.dept || '', 'Cargo': u.cargo || '', 'Rol': RL[u.role] || 'Usuario' })) })]
 ];
 function viewSuper() {
@@ -4009,7 +4058,7 @@ function vSup() {
 
 /* ---- Estadísticas por departamento: números, gráficos y Excel con formato ---- */
 function supStats() {
-  const d = (ui.sx || {}).dept, ti = supL('ti'), mt = supL('mant'), pd = supL('ped'), pj = supL('proj'), sd = supL('sdoc'), tk = supL('tk'), lg = supL('logs');
+  const d = (ui.sx || {}).dept, ti = supL('ti'), mt = supL('mant'), pd = supL('ped'), sd = supL('sdoc'), tk = supL('tk'), lg = supL('logs');
   const att = [...ti.map(r => ['ti', r]), ...mt.map(r => ['mant', r])];
   const done = att.filter(([k, r]) => ['cerrada', 'aprobada', 'terminada'].includes(r.state) && !(k === 'ti' && r.state === 'terminada')).length;
   const sat = [...ti, ...mt].filter(r => r.sat), st = new Map();
@@ -4024,9 +4073,9 @@ function supStats() {
   const tu = top(who)[0];
   return { d, us: S.users.filter(u => u.dept === d).length, req: ti.length + mt.length + pd.length + sd.length, pct: att.length ? Math.round(100 * done / att.length) : null,
     sat: sat.length ? (sat.reduce((t, r) => t + r.sat.n, 0) / sat.length).toFixed(1) : '—', satN: sat.length,
-    opens: lg.filter(l => l.type === 'open').length, downs: lg.filter(l => l.type === 'download').length, pj: pj.length,
+    opens: lg.filter(l => l.type === 'open').length, downs: lg.filter(l => l.type === 'download').length,
     topUser: tu ? tu[0] + ' (' + tu[1] + ')' : '—',
-    mods: [['TI', ti.length], ['Mantenimiento', mt.length], ['Compras', pd.length], ['Proyectos', pj.length], ['Doc. solicitados', sd.length], ['Tickets', tk.length]],
+    mods: [['TI', ti.length], ['Mantenimiento', mt.length], ['Compras', pd.length], ['Doc. solicitados', sd.length], ['Tickets', tk.length]],
     st: top(st), months, mSeries: [['TI', byM(ti)], ['Mantenimiento', byM(mt)], ['Compras', byM(pd)], ['Doc. solicitados', byM(sd)]], topDocs: top(docs).slice(0, 5) };
 }
 const SUP_BGW = { id: 'bgw', beforeDraw(ch) { const x = ch.ctx; x.save(); x.globalCompositeOperation = 'destination-over'; x.fillStyle = '#fff'; x.fillRect(0, 0, ch.width, ch.height); x.restore(); } };
@@ -4050,7 +4099,7 @@ function supDash() {
   const D = supStats(), C = supCfgs(D, { text: '#667085', grid: '#e3e6eb' }), kp = (v, l, txt) => `<div class="stat"><b${txt ? ' style="font-size:16px;line-height:1.35"' : ''}>${esc(String(v))}</b><span>${l}</span></div>`;
   const box = (id, t) => `<div class="panel stack" style="margin:0"><b>${t}</b>${C[id] ? `<div class="supcv" style="position:relative;height:270px"><canvas id="${id}"></canvas></div>` : '<div class="empty">Sin datos en este período.</div>'}</div>`;
   return `<div class="between" style="margin-top:6px"><div><h2 style="margin:0">Resultados de ${esc(D.d)}</h2><div class="small">Se ajustan a las fechas que elijas arriba.</div></div></div>
-  <div class="stats" style="margin-top:12px">${kp(D.us, 'Usuarios')}${kp(D.req, 'Solicitudes en total')}${kp(D.pct == null ? '—' : D.pct + '%', 'Atendidas (TI y mantenimiento)')}${kp(D.sat === '—' ? '—' : D.sat + ' / 5', 'Satisfacción (' + D.satN + ' calificaciones)')}${kp(D.opens, 'Aperturas de documentos')}${kp(D.downs, 'Descargas de documentos')}${kp(D.pj, 'Proyectos')}${kp(D.topUser, 'Quien más solicita', 1)}</div>
+  <div class="stats" style="margin-top:12px">${kp(D.us, 'Usuarios')}${kp(D.req, 'Solicitudes en total')}${kp(D.pct == null ? '—' : D.pct + '%', 'Atendidas (TI y mantenimiento)')}${kp(D.sat === '—' ? '—' : D.sat + ' / 5', 'Satisfacción (' + D.satN + ' calificaciones)')}${kp(D.opens, 'Aperturas de documentos')}${kp(D.downs, 'Descargas de documentos')}${kp(D.topUser, 'Quien más solicita', 1)}</div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:12px;margin-bottom:18px">${box('supC1', 'Solicitudes por módulo')}${box('supC2', 'Estado de las solicitudes de TI y mantenimiento')}${box('supC3', 'Solicitudes de los últimos 6 meses')}${box('supC4', 'Documentos más consultados')}</div>`;
 }
 let SUPCH = [];
@@ -4082,7 +4131,7 @@ async function supXls(k) {
   let row = 6;
   if (d) {
     const D = supStats();
-    const kp = [['Usuarios', D.us], ['Solicitudes', D.req], ['Atendidas', D.pct == null ? '—' : D.pct + '%'], ['Satisfacción', D.sat === '—' ? '—' : D.sat + ' / 5'], ['Aperturas / descargas', D.opens + ' / ' + D.downs], ['Proyectos', D.pj]];
+    const kp = [['Usuarios', D.us], ['Solicitudes', D.req], ['Atendidas', D.pct == null ? '—' : D.pct + '%'], ['Satisfacción', D.sat === '—' ? '—' : D.sat + ' / 5'], ['Aperturas / descargas', D.opens + ' / ' + D.downs]];
     kp.forEach(([l, v], i) => { const a = ws.getCell(6, 2 + i), b = ws.getCell(7, 2 + i); a.value = l; a.font = { size: 10, color: { argb: 'FF667085' } }; b.value = v; b.font = { bold: true, size: 22, color: { argb: RED } };
       [a, b].forEach(c => { c.fill = fill('FFF9FAFB'); c.alignment = { horizontal: 'center', vertical: 'middle' }; c.border = { left: thin, right: thin, top: c === a ? { style: 'medium', color: { argb: RED } } : thin, bottom: thin }; }); });
     ws.getRow(7).height = 36;
@@ -4179,13 +4228,14 @@ Object.assign(ACT, {
 
 /* ============ Guía rápida dentro de cada módulo ============ */
 const GUIA = {
-  desk: ['Inicio', ['Cada tarjeta es un módulo. Toca la que necesites.', 'Biblioteca GILACA: consulta los documentos que te corresponden.', 'Soporte técnico (TI) y Solicitudes de mantenimiento: pide ayuda y mira cómo va tu solicitud.', 'Proyectos y documentos: crea proyectos con tu equipo y pide documentos a la biblioteca.', 'Arriba tienes los Correos y el contacto con el administrador.']],
+  desk: ['Inicio', ['Cada tarjeta es un módulo. Toca la que necesites.', 'Biblioteca GILACA: consulta los documentos que te corresponden.', 'Soporte técnico (TI) y Solicitudes de mantenimiento: pide ayuda y mira cómo va tu solicitud.', 'Proyectos: crea proyectos privados con tu equipo.', 'Solicitar documentos: pide un documento a la biblioteca y sigue el proceso con tu equipo.', 'Arriba tienes los Correos y el contacto con el administrador.']],
   lib: ['Biblioteca', ['Busca un documento por nombre o filtra por categoría.', 'Toca un documento para verlo o descargarlo, si tu usuario tiene permiso.', 'Los documentos nuevos o actualizados te llegan como aviso.']],
   ti: ['Soporte técnico (TI)', ['Elige «Nueva solicitud», selecciona la razón y describe el problema.', 'Con «Mis solicitudes» ves un tablero por estado: En espera, En proceso, En pausa y Terminada.', 'Cuando TI termine, confirma con «Dar por terminada». Si hay datos pendientes, aparece en Incompletas.', 'Al cerrar, califica la atención del 1 al 5.']],
   mant: ['Reportes de fallas', ['Elige «Nuevo reporte», escribe el lugar y cuenta qué ocurre.', 'En «Mis reportes» sigue el estado de cada falla en el tablero.', 'Cuando esté resuelta, califica la atención.']],
-  sdoc: ['Proyectos y documentos', ['Proyectos: crea uno, invita a tu equipo y reparte tareas en el tablero.', 'El líder define quién puede editar qué, fija reuniones y marca el proyecto como Completado para descargar el informe final.', 'Documentos: al crear un proyecto indicas si pedirás un documento a la biblioteca (obligatorio en los de Documentación). Se pide desde el proyecto, en su pestaña Documentos.', 'En «Mis solicitudes de documentos» ves si fueron aprobadas o rechazadas.']],
+  sdoc: ['Solicitar documentos', ['«Nueva solicitud»: llena la planilla y envíala a la biblioteca.', 'El administrador la aprueba o la rechaza. Si la rechaza con opción de reintento, verás el motivo y podrás volver a solicitar; si es definitivo, no se puede repetir.', 'Si se aprueba, abre el proceso desde «Mis solicitudes» o «Equipos de trabajo»: ahí ves tu alcance y responsabilidades.', 'En Reuniones marca cuándo puedes y responde las invitaciones. En Comentarios escribe al equipo.']],
+  proj: ['Proyectos', ['Tus proyectos son privados: solo los ven tú y quienes invites.', 'Crea uno, invita a tu equipo y reparte tareas en el tablero.', 'El líder define quién puede editar qué, fija reuniones y marca el proyecto como Completado para descargar el informe final.']],
   admin: ['Administrar Biblioteca', ['Sube y organiza los documentos, y define quién puede verlos.', 'Administra usuarios, departamentos, cargos y mensajes desde sus pestañas.', 'Para las solicitudes de documentos y los proyectos usa la tarjeta «Administrar solicitudes de documentos» en Inicio.']],
-  admin_sdoc: ['Solicitudes de documentos', ['«Estado de las solicitudes»: abre Pendientes, Aprobadas, Rechazadas o Todas.', 'En una pendiente, revisa la planilla y apruébala o recházala con su motivo.', '«Proyectos»: mira todos los proyectos, su avance y los documentos pedidos para cada uno.']],
+  admin_sdoc: ['Solicitudes de documentos', ['El tablero agrupa las solicitudes por estado. Toca una tarjeta para abrirla.', 'En una pendiente, revisa la planilla y elige: aprobar, rechazar (puede volver a solicitar) o rechazo definitivo. Rechazar exige una nota.', 'Al aprobar empieza el proceso: agrega al equipo, define alcance y responsabilidades, y convoca reuniones buscando fecha con el equipo.', 'Sube el documento cuando esté listo. Los proyectos son privados y no se ven aquí.']],
   super: ['Súper usuario', ['«Estadísticas»: elige un departamento para ver sus gráficos y números, y descarga su Excel con formato.', 'Sin elegir departamento descargas todo lo registrado, con una hoja por tema.', 'Elige un período con «Desde» y «Hasta» o déjalo vacío para bajar todo.', 'Desde el Inicio también puedes hacer solicitudes como cualquier usuario.']],
   admin_users: ['Administrar usuarios', ['«Usuarios»: tienes Lista, Crear usuario, Departamentos y Cargos.', 'Al crear un usuario escribe nombre, apellido y, si quieres, el cargo.', 'Para una contraseña perdida, edita al usuario, escribe o genera una nueva y entrégasela: las actuales no se pueden ver.']],
   admin_ti: ['Administrar TI', ['«Estado de las solicitudes» reúne Lista de espera, En proceso, En pausa, Incompletas y Terminadas.', 'Atiende cada solicitud y cambia su estado; el usuario confirma el resultado.', 'En «Reportes» descargas el resumen del mes por departamento en Excel o PDF.']],
@@ -4328,11 +4378,11 @@ document.addEventListener('keydown', e => { const t = e.target && e.target.close
 /* ============ Avisos al entrar: tarjeta, puntos con número, campanita y vaquita ============ */
 let NREAD = null, nGreet = false;
 const nKey = () => 'gilapp_nread_' + (ui.user || '');
-const NMOD = { mail: 'mail', doc: 'lib', msg: 'lib', sd: 'sdoc', sr: 'sdoc', pi: 'sdoc', pm: 'sdoc', pt: 'sdoc', ma: 'mant', mg: 'mant', mc: 'mant', mt: 'mant', cd: 'mant', tp: 'ti', tt: 'ti', ti: 'ti', tl: 'ti' };
-const MODN = { lib: 'Biblioteca', ti: 'Soporte técnico (TI)', mant: 'Mantenimiento', sdoc: 'Proyectos y documentos', own: 'Tu panel de trabajo', mail: 'Correos' };
+const NMOD = { mail: 'mail', doc: 'lib', msg: 'lib', sd: 'sdoc', sr: 'sdoc', sdg: 'sdoc', sdv: 'sdoc', sdm: 'sdoc', sdc: 'sdoc', sdd: 'sdoc', sdu: 'sdoc', pi: 'proj', pm: 'proj', pt: 'proj', ma: 'mant', mg: 'mant', mc: 'mant', mt: 'mant', cd: 'mant', tp: 'ti', tt: 'ti', ti: 'ti', tl: 'ti' };
+const MODN = { lib: 'Biblioteca', ti: 'Soporte técnico (TI)', mant: 'Mantenimiento', sdoc: 'Solicitar documentos', proj: 'Proyectos', own: 'Tu panel de trabajo', mail: 'Correos' };
 const NCOD = { mt: 'mant', mg: 'mant', mc: 'mant', mq: 'mant', ma: 'mant', cd: 'mant', ti: 'ti', tp: 'ti', tt: 'ti', sd: 'sdoc', sr: 'sdoc', td: 'tk', tdv: 'tk', tn: 'tk', tf: 'tk', tc: 'tk', ta: 'tk', sa: 'tk', ic: 'tk', oq: 'tk', oc: 'tk' };
 const nCode = k => { const p = k.split('|')[0], c = p === 'tv' ? (cur().role === 'tk_ver' ? 'tk' : 'ti') : NCOD[p]; if (!c || !Array.isArray(S[c])) return ''; const rest = k.slice(p.length + 1), r = S[c].find(x => x.id && rest.indexOf(x.id) === 0); const x = r ? cod(r) : ''; return x === '…' ? '' : x; };
-const WORK = { admin_ti: ['ti', 'tl'], admin_mant: ['mt'], sup_auto: ['mt', 'mc'], sup_infra: ['mt', 'mc'], gerente_mant: ['mg'], admin_sdoc: ['sd'], admin: ['sd', 'msg'], tk_desp: ['td', 'tdv', 'sl'], tk_ver: ['tv'], tk_alm: ['ta'], tk_anal: ['tn', 'tf', 'oc'], tk_crea: ['sa', 'ic'], cobranza: ['tc', 'mq', 'oq'], rrhh: ['as'] };
+const WORK = { admin_ti: ['ti', 'tl'], admin_mant: ['mt'], sup_auto: ['mt', 'mc'], sup_infra: ['mt', 'mc'], gerente_mant: ['mg'], admin_sdoc: ['sd', 'sdd'], admin: ['sd', 'msg'], tk_desp: ['td', 'tdv', 'sl'], tk_ver: ['tv'], tk_alm: ['ta'], tk_anal: ['tn', 'tf', 'oc'], tk_crea: ['sa', 'ic'], cobranza: ['tc', 'mq', 'oq'], rrhh: ['as'] };
 function nTodoBar() {
   document.querySelectorAll('.ntodo').forEach(e => e.remove());
   const u = cur(), w = u && (WORK[u.role] || []), v = ui.view || '';
@@ -4387,54 +4437,10 @@ Object.assign(ACT, {
 });
 const _lo2 = ACT.logout; ACT.logout = t => { NREAD = null; nGreet = false; _lo2(t); };
 /* ---- Panel del solicitante (todos los roles) ---- */
-function uSdocFull() {
-  const u = cur(), [n0, a0] = splitName(u), hoy = todayISO(), mine = S.sdoc.filter(r => r.uid === u.id).sort((a, b) => b.ts - a.ts);
-  const list = mine.map(r => `<div class="panel stack"><div class="between"><div><b>${esc((r.doc || {}).nombre || '')}</b><div class="small">${cod(r)} · ${SDT[r.tipo]} · enviada ${fmt(r.ts)}${pTag(r)}</div></div><span class="pill ${SDS[r.state][1]}">${SDS[r.state][0]}</span></div>${r.rec ? `<div class="notice" style="font-size:13px"><b>Respuesta de la biblioteca</b> · ${esc(r.rec.nombre)} ${esc(r.rec.apellido)} · ${esc(r.rec.fecha)}${r.rec.evalu ? `<div style="white-space:pre-wrap;margin-top:4px"><i>Evaluación:</i> ${esc(r.rec.evalu)}</div>` : ''}<div style="white-space:pre-wrap;margin-top:4px"><i>Conclusión:</i> ${esc(r.rec.concl)}</div></div>` : '<div class="muted" style="font-size:13px">Esperando la respuesta del administrador de la biblioteca.</div>'}<div class="row"><button class="btn sm" data-act="sdview" data-id="${r.id}">Ver planilla</button><button class="btn sm" data-act="sdpdf" data-id="${r.id}">Descargar PDF</button></div></div>`).join('');
-  return `<h2>Solicitud de documento a la biblioteca</h2><p class="sub">Planilla GILACA-F-OYP-01. Pide la elaboración, actualización, modificación o desincorporación de un documento. La recibe el administrador de la biblioteca (Organización y Procesos), la aprueba o rechaza y el resultado te llega aquí.</p>
-  <form data-form="sdocnew" class="panel stack" style="max-width:900px"><h3 style="margin:0">Responsable de la solicitud</h3>
-  <div class="sd-form"><label>Nombre<input name="nombre" value="${esc(n0)}" required></label><label>Apellido<input name="apellido" value="${esc(a0)}" required></label><label>Cargo<input name="cargo" value="${esc(u.cargo || '')}" required></label><label>Teléfono<input name="tel" type="tel" placeholder="0414-0000000"></label><label>Fecha<input name="fecha" type="date" value="${hoy}" max="${hoy}" required></label></div>
-  <h3 style="margin:8px 0 0">Solicitud</h3><div class="row" style="flex-wrap:wrap;gap:16px">${Object.entries(SDT).map(([k, l]) => `<label class="row" style="gap:6px"><input type="radio" name="tipo" value="${k}" required> ${l}</label>`).join('')}</div>
-  <h3 style="margin:8px 0 0">Proyecto</h3><div class="panel" style="padding:10px 14px"><b>${esc((S.proj.find(x => x.id === ui.sdp) || {}).name || '')}</b><input type="hidden" name="pid" value="${esc(ui.sdp || '')}"></div><h3 style="margin:8px 0 0">Documento afectado</h3><div class="small" style="margin-top:-6px">Para elaborar un documento nuevo solo indica el nombre.</div>
-  <div class="sd-form"><label>Código<input name="codigo"></label><label>Revisión<input name="rev"></label><label style="grid-column:span 2">Nombre del documento<input name="dnom" required></label></div>
-  <h3 style="margin:8px 0 0">Justificación</h3><label>Aspectos a modificar<textarea name="aspectos" rows="3"></textarea></label><label>Detalles de la propuesta<textarea name="detalles" rows="4" required></textarea></label>
-  <div><button class="btn primary">Enviar solicitud a la biblioteca</button></div></form>
-  <h2 style="margin-top:26px">Mis solicitudes</h2>${list ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px">${list}</div>` : '<div class="tw"><div class="empty">Aún no has enviado solicitudes de documentos.</div></div>'}`;
-}
-FORM.sdocnew = f => {
-  const u = cur(), g = n => f[n].value.trim(), tipo = f.tipo.value;
-  if (!tipo) return toast('Elige el tipo de solicitud');
-  if (!f.pid || !f.pid.value || !S.proj.find(x => x.id === f.pid.value)) return toast('La solicitud de documento se hace desde un proyecto');
-  if (!g('dnom') || !g('detalles')) return toast('Indica el nombre del documento y los detalles de la propuesta');
-  if ((tipo === 'actualizacion' || tipo === 'modificacion') && !g('aspectos')) return toast('Indica los aspectos a modificar');
-  const now = Date.now();
-  S.sdoc.push({ id: uid(), no: 'SD-' + now.toString(36).slice(-5).toUpperCase(), uid: u.id, uname: dn(u), dept: u.dept || '', ts: now, upd: now, state: 'pendiente', sol: { nombre: g('nombre'), apellido: g('apellido'), cargo: g('cargo'), tel: g('tel'), fecha: g('fecha') }, tipo, doc: { codigo: g('codigo'), rev: g('rev'), nombre: g('dnom') }, aspectos: g('aspectos'), detalles: g('detalles'), pid: f.pid ? f.pid.value : '', rec: null });
-  const pp = f.pid && S.proj.find(x => x.id === f.pid.value); if (pp) pLog(pp, 'solicitó el documento «' + g('dnom') + '»'); ui.sdp = ''; if (pp) { ui.sdt = 'proj'; ui.pid = pp.id; ui.ptab = 'docs'; hub().doc = ''; } else hub().doc = 'mine';
-  save(); toast('Solicitud enviada a la biblioteca'); render();
-};
 
 /* ---- Bandeja del administrador de la biblioteca ---- */
-function vASdoc() {
-  const f = ui.sdf || 'pendiente', all = S.sdoc.slice().sort((a, b) => b.ts - a.ts), rs = f === 'todas' ? all : all.filter(r => r.state === f), n = k => all.filter(r => r.state === k).length;
-  return `<div class="between"><div><h1>Solicitudes de documentos</h1><p class="sub">Planillas F-OYP-01 enviadas por los usuarios. Apruébalas o recházalas: el resultado le llega al solicitante.</p></div><button class="btn" data-act="refresh">Actualizar</button></div>
-  <div class="stats"><div class="stat"><b>${n('pendiente')}</b><span>Pendientes</span></div><div class="stat"><b>${n('aprobada')}</b><span>Aprobadas</span></div><div class="stat"><b>${n('rechazada')}</b><span>Rechazadas</span></div></div>
-  <div class="row" style="margin:0 0 12px"><select data-chg="sdf" style="width:auto;min-width:200px">${[['pendiente', 'Pendientes'], ['aprobada', 'Aprobadas'], ['rechazada', 'Rechazadas'], ['todas', 'Todas']].map(([k, l]) => `<option value="${k}" ${f === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
-  <div class="tw"><table><thead><tr><th>N.º</th><th>Solicitante</th><th>Solicitud</th><th>Documento</th><th>Enviada</th><th>Estado</th><th></th></tr></thead><tbody>${rs.map(r => `<tr><td class="mono">${cod(r)}</td><td><b>${esc(unm(r))}</b><div class="small">${esc(r.dept || '')}</div></td><td>${SDT[r.tipo]}</td><td>${esc((r.doc || {}).nombre || '')}${pTag(r)}</td><td class="muted">${fmt(r.ts)}</td><td><span class="pill ${SDS[r.state][1]}">${SDS[r.state][0]}</span></td><td style="text-align:right;white-space:nowrap"><button class="btn sm ${r.state === 'pendiente' ? 'primary' : ''}" data-act="sdrev" data-id="${r.id}">${r.state === 'pendiente' ? 'Revisar' : 'Ver'}</button> ${r.state === 'aprobada' ? (r.docId && S.docs.some(x => x.id === r.docId) ? `<button class="btn sm" data-act="view" data-id="${r.docId}">Ver documento</button>` : `<button class="btn sm primary" data-act="sdup" data-id="${r.id}">Subir documento</button>`) : ''} <button class="btn sm" data-act="sdpdf" data-id="${r.id}">PDF</button></td></tr>`).join('') || '<tr><td colspan="7" class="empty">No hay solicitudes en este estado.</td></tr>'}</tbody></table></div>`;
-}
-Object.assign(CHG, { sdf: t => { ui.sdf = t.value; render(); } });
 Object.assign(ACT, {
   sdview: t => { const r = S.sdoc.find(x => x.id === t.dataset.id); if (!r) return; openModal(`<div class="modal" style="max-width:780px"><div class="modal-h"><h2 style="margin:0">Solicitud ${cod(r)} · <span class="pill ${SDS[r.state][1]}">${SDS[r.state][0]}</span></h2></div><div class="modal-b">${sdSheet(r)}</div><div class="modal-f"><button class="btn" data-act="sdpdf" data-id="${r.id}">Descargar PDF</button><button class="btn primary" data-act="close">Cerrar</button></div></div>`); },
-  sdrev: t => {
-    const r = S.sdoc.find(x => x.id === t.dataset.id), u = cur(); if (!r) return;
-    if (r.state !== 'pendiente') return ACT.sdview(t);
-    const [n0, a0] = splitName(u);
-    openModal(`<div class="modal" style="max-width:780px"><form data-form="sdnone"><div class="modal-h"><h2 style="margin:0">Revisar solicitud ${cod(r)}</h2><div class="small">De ${esc(unm(r))}${r.dept ? ' · ' + esc(r.dept) : ''}</div></div><div class="modal-b stack">${sdSheet(r)}<h3 style="margin:8px 0 0">Recepción · Organización y Procesos</h3><label>Evaluación (sobre la solicitud)<textarea name="evalu" rows="3"></textarea></label><label>Conclusión<textarea name="concl" rows="3" required></textarea></label><div class="sd-form"><label>Nombre<input name="nombre" value="${esc(n0)}" required></label><label>Apellido<input name="apellido" value="${esc(a0)}" required></label><label>Cargo<input name="cargo" value="${esc(u.cargo || 'Administrador de documentos')}"></label><label>Fecha<input name="fecha" type="date" value="${todayISO()}"></label></div></div><div class="modal-f"><button type="button" class="btn" data-act="close">Cancelar</button><button type="button" class="btn danger" data-act="sdres" data-k="rechazada" data-id="${r.id}">Rechazar</button><button type="button" class="btn primary" data-act="sdres" data-k="aprobada" data-id="${r.id}">Aprobar</button></div></form></div>`);
-  },
-  sdres: t => {
-    const u = cur(), r = S.sdoc.find(x => x.id === t.dataset.id), f = t.closest('form'), k = t.dataset.k; if (!r || !isSD(u) || r.state !== 'pendiente' || !SDS[k] || !f) return;
-    const g = n => f[n].value.trim(); if (!g('concl')) return toast('Escribe la conclusión'); if (!g('nombre') || !g('apellido')) return toast('Completa tu nombre y apellido');
-    const now = Date.now(); r.rec = { res: k, evalu: g('evalu'), concl: g('concl'), nombre: g('nombre'), apellido: g('apellido'), cargo: g('cargo'), fecha: g('fecha'), ts: now, by: u.id }; r.state = k; r.upd = now;
-    save(); closeModal(); toast(k === 'aprobada' ? 'Solicitud aprobada. Se le avisó al solicitante' : 'Solicitud rechazada. Se le avisó al solicitante'); render();
-  },
   sdpdf: t => { const r = S.sdoc.find(x => x.id === t.dataset.id); if (r) sdPdf(r); }
 });
 FORM.sdnone = () => { };
@@ -4461,7 +4467,7 @@ async function sdPdf(r) {
   cell(m, 113, W, 26, 'Aspectos a Modificar', r.aspectos); cell(m, 142, W, 34, 'Detalles de la Propuesta', r.detalles);
   head('RECEPCIÓN', 186, '(solo para ser llenada por el área de Organización y Procesos)');
   cell(m, 194, W, 24, 'Evaluación (sobre la solicitud)', c && c.evalu); cell(m, 221, W, 26, 'Conclusión', c && c.concl);
-  [['Aprobada', 'aprobada'], ['Rechazada', 'rechazada']].forEach(([l, k], i) => { chk(m + 2, 258 + i * 6, !!c && c.res === k); d.setFont('helvetica', 'italic'); d.setFontSize(8.5); d.text(l, m + 8, 258 + i * 6); });
+  [['Aprobada', 'aprobada'], ['Rechazada', 'rechazada']].forEach(([l, k], i) => { chk(m + 2, 258 + i * 6, !!c && c.res === k); d.setFont('helvetica', 'italic'); d.setFontSize(8.5); d.text(l + (k === 'rechazada' && c && c.kind ? (c.kind === 'final' ? ' (definitivo)' : ' (puede volver a solicitar)') : ''), m + 8, 258 + i * 6); });
   x = m + 32; [['Nombre', c && c.nombre, 45], ['Apellido', c && c.apellido, 45], ['Cargo', c && c.cargo, 40], ['Fecha', c && c.fecha, 28]].forEach(([l, v, w]) => { cell(x, 251, w, 14, l, v); x += w; });
   d.setDrawColor(150); d.line(m, 285, m + W, 285); d.setFont('helvetica', 'normal'); d.setFontSize(7); d.setTextColor(120); d.text('GILACA-F-OYP-01-00-06/26', m, 289); d.text('Solicitud ' + cod(r) + ' · ' + SDS[r.state][0] + ' · generado desde GilApp', m + W, 289, { align: 'right' });
   d.save('solicitud-documento-' + cod(r) + '.pdf');
@@ -5557,6 +5563,298 @@ Object.assign(ACT, {
     askConfirm('¿Restaurar la versión ' + v.n + ' como la actual? La versión actual se guarda en el historial.', async () => { try { const b = await idbGet(v.key); if (!b) return toast('No se pudo leer esa versión'); const rec = await docSnap(d, 'Antes de restaurar la versión ' + v.n); await idbPut(d.id, b); d.vers = [...(d.vers || []), rec]; Object.assign(d, { fileName: v.fileName, mime: v.mime || b.type || 'application/octet-stream', size: v.size || b.size, updated: Date.now(), revision: false }); save(); render(); docVersModal(d.id); toast('Versión ' + v.n + ' restaurada'); } catch (e) { toast('No se pudo restaurar: ' + ((e && e.message) || e)); } }, 'Restaurar'); }
 });
 FORM.docvers = async f => { const d = S.docs.find(x => x.id === f.dataset.id), fl = f.f.files[0], b = $('#dv_btn'); if (!d || !fl) return; b.disabled = true; b.textContent = 'Subiendo…'; try { await docReplace(d, fl, f.n.value.trim()); save(); render(); docVersModal(d.id); toast('Versión ' + docVer(d) + ' subida'); } catch (e) { b.disabled = false; b.textContent = 'Subir como versión ' + (docVer(d) + 1); toast('No se pudo subir la versión: ' + ((e && e.message) || e)); } };
+
+
+/* ============================================================================
+   SOLICITAR DOCUMENTOS · el usuario solicita → el admin aprueba o rechaza →
+   si aprueba, empieza el proceso: equipo, alcance, responsabilidades,
+   reuniones (con fechas que elige cada quien), invitaciones y comentarios.
+   Los proyectos son un módulo aparte y privado.
+   ============================================================================ */
+const SV_T = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.2c2.6.3 4.5 2.4 4.5 5.1"/></svg>';
+const sdIso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const sdP = r => r.proc || { members: [], meets: [] };
+const sdMems = r => sdP(r).members || [];
+const sdMeets = r => sdP(r).meets || [];
+const sdIsMem = (r, u) => !!u && (r.uid === u.id || sdMems(r).some(m => m.uid === u.id));
+const sdName = r => (r.doc || {}).nombre || 'Documento';
+const dqFuture = m => !!m.d && new Date(m.d + 'T' + (m.h || '23:59')) >= new Date();
+const sdSt = r => r.state === 'pendiente' ? { k: 'pend', l: 'Pendiente de revisión', c: 'warn' }
+  : r.state === 'aprobada' ? (r.docId ? { k: 'fin', l: 'Documento entregado', c: 'ok' } : { k: 'proc', l: 'En proceso', c: '' })
+  : (r.rec && r.rec.kind === 'final') ? { k: 'def', l: 'Rechazo definitivo', c: 'danger' } : { k: 'rech', l: 'Rechazada · puede reintentar', c: 'danger' };
+const sdPill = r => { const s = sdSt(r); return `<span class="pill ${s.c}">${s.l}</span>`; };
+const sdDays = (a, b) => { const o = []; if (!a || !b) return o; const d = new Date(a + 'T12:00:00'), e = new Date(b + 'T12:00:00'); while (d <= e && o.length < 21) { o.push(sdIso(d)); d.setDate(d.getDate() + 1); } return o; };
+const sdDL = d => { const x = new Date(d + 'T12:00:00'); return { w: x.toLocaleDateString('es', { weekday: 'short' }).replace('.', ''), n: x.getDate(), m: x.toLocaleDateString('es', { month: 'short' }).replace('.', ''), we: [0, 6].includes(x.getDay()) }; };
+const sdAv = (id, sz) => { const n = uName(id), ini = n.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || '?'; let h = 0; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) % 360; return `<span class="sdx-av" style="--h:${h};${sz ? 'width:' + sz + 'px;height:' + sz + 'px;font-size:' + Math.round(sz / 2.6) + 'px' : ''}">${esc(ini)}</span>`; };
+const sdAvail = m => S.sdresp.filter(x => x.mid === m.id && x.k === 'a');
+const sdMyAv = (m, id) => S.sdresp.find(z => z.id === 'a_' + m.id + '_' + id);
+const sdRsvp = (m, id) => { const x = S.sdresp.find(z => z.id === 'r_' + m.id + '_' + id); return x && x.ver === (m.ver || 1) ? x : null; };
+function sdEnsure(r) {
+  if (!r.proc) r.proc = { start: (r.rec && r.rec.ts) || Date.now(), startDate: (r.rec && r.rec.fecha) || todayISO(), members: [], meets: [] };
+  if (!r.proc.members) r.proc.members = []; if (!r.proc.meets) r.proc.meets = [];
+  if (!r.proc.members.some(m => m.uid === r.uid)) r.proc.members.unshift({ uid: r.uid, owner: 1, scope: '', resp: '', ts: Date.now() });
+  return r.proc;
+}
+const sdNextMeet = r => { const m = sdMeets(r).filter(x => x.st === 'set' && dqFuture(x)).sort((a, b) => (a.d + a.h).localeCompare(b.d + b.h))[0]; if (!m) return ''; const x = sdDL(m.d); return x.w + ' ' + x.n + ' ' + x.m + ' · ' + m.h; };
+
+/* ---------- Pasos del proceso (cabecera) ---------- */
+function sdSteps(r) {
+  const P = sdMems(r).filter(m => !m.owner), run = r.state === 'aprobada', rej = r.state === 'rechazada', dd = ts => new Date(ts).toLocaleDateString('es', { day: 'numeric', month: 'short' });
+  let L;
+  if (rej) L = [{ l: 'Solicitud enviada', s: dd(r.ts), st: 'done' }, { l: r.rec && r.rec.kind === 'final' ? 'Rechazo definitivo' : 'Rechazada', s: r.rec ? fdt(r.rec.fecha) : '', st: 'bad' }];
+  else {
+    const mt = sdMeets(r).filter(m => m.st !== 'cancel'), set = mt.find(m => m.st === 'set'), poll = mt.find(m => m.st === 'poll');
+    L = [{ l: 'Solicitud enviada', s: dd(r.ts), st: 'done' }, { l: 'Aprobada', s: r.rec ? fdt(r.rec.fecha) : 'en revisión', st: run ? 'done' : 'todo' },
+      { l: 'Equipo y alcance', s: P.length ? P.length + (P.length === 1 ? ' persona' : ' personas') : '', st: run && P.some(m => m.scope || m.resp) ? 'done' : 'todo' },
+      { l: 'Reunión fijada', s: set ? fdt(set.d) : poll ? 'buscando fecha' : '', st: run && set ? 'done' : 'todo' },
+      { l: 'Documento entregado', s: r.docId ? 'listo' : '', st: r.docId ? 'done' : 'todo' }];
+    const i = L.findIndex(x => x.st !== 'done'); if (i >= 0) L[i].st = 'now';
+  }
+  return `<div class="sdx-steps">${L.map((x, i) => `<div class="sdx-step ${x.st}"><i>${x.st === 'bad' ? '✕' : x.st === 'done' ? '✓' : i + 1}</i><b>${x.l}</b><span>${esc(x.s || '')}</span></div>`).join('')}</div>`;
+}
+
+/* ---------- Tarjeta de solicitud (tablero del usuario y del admin) ---------- */
+const sdColor = { pend: '#c9a227', proc: '#3b9eff', fin: '#2fb67a', rech: '#e0883a', def: '#ff5a4f' };
+function sdCard(r, adm) {
+  const s = sdSt(r), col = sdColor[s.k], nm = sdMems(r).length, nx = sdNextMeet(r), poll = sdMeets(r).find(m => m.st === 'poll');
+  const retry = !adm && s.k === 'rech' && !S.sdoc.some(x => x.prev === r.id);
+  const top = adm && s.k === 'pend' ? `<button class="btn sm primary" data-act="sdrev" data-id="${r.id}">Revisar</button>` : retry ? `<button class="btn sm primary" data-act="dqretry" data-id="${r.id}">Volver a solicitar</button>` : '';
+  return `<div class="kcard" style="--kc:${col}" data-q="${esc(norm([cod(r), sdName(r), SDT[r.tipo], unm(r), r.dept].join(' ')))}"><code>N.º ${cod(r)}</code><div class="kr">${esc(sdName(r))}</div><div class="kf">${SDT[r.tipo]}${adm ? ' · ' + esc(unm(r)) + (r.dept ? ' · ' + esc(r.dept) : '') : ''} · ${fmt(r.ts)}</div>${s.k === 'proc' ? `<div class="kf">${r.proc && nm > 1 ? (nm - 1) + ' en el equipo' : (adm ? '<b>Falta armar el equipo</b>' : 'Equipo en preparación')}${nx ? ' · reunión ' + nx : poll ? ' · buscando fecha' : ''}</div>` : ''}${r.rec && (s.k === 'rech' || s.k === 'def') ? `<div class="small" style="margin:6px 0;white-space:pre-wrap"><b>Motivo:</b> ${esc(r.rec.nota || r.rec.concl || '')}</div>` : ''}${s.k === 'rech' && !adm && !retry ? '<div class="small" style="margin:6px 0">Ya la volviste a solicitar.</div>' : ''}<div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap">${top}<button class="btn sm ${top ? '' : s.k === 'proc' ? 'primary' : ''}" data-act="dqopen" data-id="${r.id}">${s.k === 'proc' ? 'Abrir proceso' : 'Ver'}</button></div></div>`;
+}
+
+/* ---------- Módulo del usuario ---------- */
+function sdTodo(u) {
+  const o = [];
+  S.sdoc.filter(r => r.state === 'aprobada' && !r.docId && sdIsMem(r, u)).forEach(r => sdMeets(r).forEach(m => {
+    if (m.st === 'poll' && !sdMyAv(m, u.id)) o.push([r, 'Indica cuándo puedes reunirte: ' + m.t, 'reu']);
+    else if (m.st === 'set' && dqFuture(m) && !sdRsvp(m, u.id) && m.by !== u.id) o.push([r, 'Responde la invitación: ' + m.t + ' · ' + fdt(m.d) + ' ' + m.h, 'reu']);
+  }));
+  return o;
+}
+const sdTodoBar = L => L.length ? `<div class="sdx-todo"><b>Tienes ${L.length} ${L.length === 1 ? 'cosa' : 'cosas'} por hacer</b>${L.map(([r, t, tab]) => `<div><span>${esc(t)} <span class="small">· ${esc(sdName(r))}</span></span><button class="btn sm primary" data-act="dqopen" data-id="${r.id}" data-tab="${tab}">Abrir</button></div>`).join('')}</div>` : '';
+function uSdoc() {
+  if (ui.sdr) { const r = S.sdoc.find(x => x.id === ui.sdr); if (r) return sdRoom(r); ui.sdr = ''; }
+  const v = ui.sdv || 'home', back = '<button class="btn sm" data-act="dqv" data-v="home" style="margin-bottom:14px">← Volver</button>';
+  if (v === 'new') return back + sdForm();
+  if (v === 'mine') return back + sdMine();
+  if (v === 'teams') return back + sdTeams();
+  const u = cur(), mine = S.sdoc.filter(r => r.uid === u.id), teams = S.sdoc.filter(r => r.uid !== u.id && r.state === 'aprobada' && sdIsMem(r, u)), pen = mine.filter(r => r.state === 'pendiente').length, run = mine.filter(r => sdSt(r).k === 'proc').length;
+  const card = (kv, ico, t, d, ex, b) => `<button class="tic" data-act="dqv" data-v="${kv}"><span class="tic-i">${ico}</span><b>${t}</b><span class="tic-d">${d}</span><span class="tic-x">${ex}</span><span class="btn primary tic-b">${b}</span></button>`;
+  return `<h1>Solicitar documentos</h1><p class="sub">Pide a la biblioteca que elabore, actualice, modifique o retire un documento. Si la solicitud se aprueba, empieza un proceso de trabajo con tu equipo.</p>${sdTodoBar(sdTodo(u))}<div class="tics" style="max-width:1200px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">${card('new', SV_P, 'Nueva solicitud', 'Llena la planilla GILACA-F-OYP-01 y envíala al administrador de la biblioteca.', '', 'Crear solicitud')}${card('mine', SV_L, 'Mis solicitudes', 'Mira si fue aprobada o rechazada, y sigue el proceso de cada documento.', hubN(mine.length) + (pen ? ` · <b>${pen}</b> pendiente${pen === 1 ? '' : 's'}` : '') + (run ? ` · <b>${run}</b> en proceso` : ''), 'Ver mis solicitudes')}${card('teams', SV_T, 'Equipos de trabajo', 'Procesos de documentos donde te asignaron un alcance y responsabilidades.', `<b>${teams.length}</b> ${teams.length === 1 ? 'proceso' : 'procesos'}`, 'Ver mis equipos')}</div>`;
+}
+function sdMine() {
+  const mine = S.sdoc.filter(r => r.uid === cur().id).sort((a, b) => b.ts - a.ts);
+  const C = [['Pendientes de revisión', 'pend'], ['En proceso', 'proc'], ['Documentos entregados', 'fin'], ['Rechazadas · puedes reintentar', 'rech'], ['Rechazo definitivo', 'def']];
+  return hubBoard('dq', { tag: 'h2', t: 'Mis solicitudes de documentos', all: mine, items: mine, empty: 'Aún no has enviado solicitudes de documentos.', cols: C.map(([l, k]) => [l, sdColor[k], r => sdSt(r).k === k, k === 'pend' || k === 'proc']), card: r => sdCard(r, false) });
+}
+function sdTeams() {
+  const u = cur(), L = S.sdoc.filter(r => r.uid !== u.id && r.state === 'aprobada' && sdIsMem(r, u)).sort((a, b) => b.ts - a.ts);
+  return `<h2>Equipos de trabajo</h2><p class="sub">Procesos de documentos en los que formas parte del equipo.</p>${L.length ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px">${L.map(r => sdCard(r, false)).join('')}</div>` : '<div class="tw"><div class="empty">Todavía no formas parte de ningún equipo.</div></div>'}`;
+}
+function sdForm() {
+  const u = cur(), [n0, a0] = splitName(u), hoy = todayISO(), pre = ui.sdpre && S.sdoc.find(x => x.id === ui.sdpre && x.uid === u.id), s = pre ? (pre.sol || {}) : {}, d = pre ? (pre.doc || {}) : {};
+  const blocked = S.sdoc.filter(r => r.uid === u.id && r.state === 'rechazada' && r.rec && r.rec.kind === 'final');
+  return `<h2>Nueva solicitud de documento</h2><p class="sub">Planilla GILACA-F-OYP-01. La recibe el administrador de la biblioteca, que la aprueba o la rechaza; el resultado te llega aquí y como aviso.</p>
+  ${pre ? `<div class="notice" style="margin-bottom:14px;max-width:900px"><b>Corrigiendo la solicitud N.º ${cod(pre)}.</b> Fue rechazada por: <i style="white-space:pre-wrap">${esc((pre.rec || {}).nota || (pre.rec || {}).concl || '')}</i></div>` : ''}
+  ${blocked.length ? `<div class="notice" style="margin-bottom:14px;max-width:900px">Tienes ${blocked.length === 1 ? 'una solicitud rechazada' : blocked.length + ' solicitudes rechazadas'} de forma definitiva: ${blocked.map(r => '«' + esc(sdName(r)) + '»').join(', ')}. Esos documentos no se pueden volver a pedir.</div>` : ''}
+  <form data-form="sdocnew" class="panel stack" style="max-width:900px">${pre ? `<input type="hidden" name="prev" value="${pre.id}">` : ''}<h3 style="margin:0">Responsable de la solicitud</h3>
+  <div class="sd-form"><label>Nombre<input name="nombre" value="${esc(s.nombre || n0)}" required></label><label>Apellido<input name="apellido" value="${esc(s.apellido || a0)}" required></label><label>Cargo<input name="cargo" value="${esc(s.cargo || u.cargo || '')}" required></label><label>Teléfono<input name="tel" type="tel" value="${esc(s.tel || '')}" placeholder="0414-0000000"></label><label>Fecha (del sistema)<input name="fecha" type="date" value="${hoy}" readonly></label></div>
+  <h3 style="margin:8px 0 0">Solicitud</h3><div class="row" style="flex-wrap:wrap;gap:16px">${Object.entries(SDT).map(([k, l]) => `<label class="row" style="gap:6px"><input type="radio" name="tipo" value="${k}" ${pre && pre.tipo === k ? 'checked' : ''} required> ${l}</label>`).join('')}</div>
+  <h3 style="margin:8px 0 0">Documento afectado</h3><div class="small" style="margin-top:-6px">Para elaborar un documento nuevo solo indica el nombre.</div>
+  <div class="sd-form"><label>Código<input name="codigo" value="${esc(d.codigo || '')}"></label><label>Revisión<input name="rev" value="${esc(d.rev || '')}"></label><label style="grid-column:span 2">Nombre del documento<input name="dnom" value="${esc(d.nombre || '')}" required></label></div>
+  <h3 style="margin:8px 0 0">Justificación</h3><label>Aspectos a modificar<textarea name="aspectos" rows="3">${esc(pre ? pre.aspectos || '' : '')}</textarea></label><label>Detalles de la propuesta<textarea name="detalles" rows="4" required>${esc(pre ? pre.detalles || '' : '')}</textarea></label>
+  <div><button class="btn primary">Enviar solicitud a la biblioteca</button></div></form>`;
+}
+FORM.sdocnew = f => {
+  const u = cur(), g = n => f[n].value.trim(), tipo = (f.querySelector('[name=tipo]:checked') || {}).value;
+  if (!tipo) return toast('Elige el tipo de solicitud');
+  if (!g('dnom') || !g('detalles')) return toast('Indica el nombre del documento y los detalles de la propuesta');
+  if ((tipo === 'actualizacion' || tipo === 'modificacion') && !g('aspectos')) return toast('Indica los aspectos a modificar');
+  const nm = norm(g('dnom'));
+  if (S.sdoc.some(r => r.uid === u.id && r.state === 'rechazada' && r.rec && r.rec.kind === 'final' && norm(sdName(r)) === nm)) return toast('Esa solicitud fue rechazada de forma definitiva: no se puede volver a pedir');
+  const now = Date.now();
+  S.sdoc.push({ id: uid(), no: 'SD-' + now.toString(36).slice(-5).toUpperCase(), uid: u.id, uname: dn(u), dept: u.dept || '', ts: now, upd: now, state: 'pendiente', sol: { nombre: g('nombre'), apellido: g('apellido'), cargo: g('cargo'), tel: g('tel'), fecha: todayISO() }, tipo, doc: { codigo: g('codigo'), rev: g('rev'), nombre: g('dnom') }, aspectos: g('aspectos'), detalles: g('detalles'), rec: null, ...(f.prev && f.prev.value ? { prev: f.prev.value } : {}) });
+  ui.sdpre = null; ui.sdv = 'mine'; save(); toast('Solicitud enviada a la biblioteca'); render();
+};
+
+/* ---------- Sala del proceso (la ven el solicitante, el equipo y el admin) ---------- */
+function sdRoom(r) {
+  const u = cur(), adm = isSD(u), coms = S.sdcom.filter(c => c.rid === r.id), run = r.state === 'aprobada';
+  const tabs = run ? [['res', 'Resumen'], ['eq', 'Equipo (' + sdMems(r).length + ')'], ['reu', 'Reuniones (' + sdMeets(r).filter(m => m.st !== 'cancel').length + ')'], ['com', 'Comentarios (' + coms.length + ')']] : [['res', 'Resumen']];
+  const t0 = ui.sdtab || 'res', tab = tabs.some(x => x[0] === t0) ? t0 : 'res';
+  const body = tab === 'eq' ? sdEquipo(r, adm) : tab === 'reu' ? sdReuniones(r, adm) : tab === 'com' ? sdComentarios(r, coms) : sdResumen(r, adm);
+  return `<button class="btn sm" data-act="dqclose" style="margin-bottom:14px">← ${adm ? 'Todas las solicitudes' : 'Volver'}</button>
+  <div class="sdx-hero"><div class="sdx-hero-t"><code>N.º ${cod(r)}</code><span class="pill gray">${SDT[r.tipo]}</span>${sdPill(r)}</div><h1>${esc(sdName(r))}</h1><div class="sdx-hero-s">Solicitado por <b>${esc(unm(r))}</b>${r.dept ? ' · ' + esc(r.dept) : ''} · ${fmt(r.ts)}</div>${sdSteps(r)}</div>
+  <div class="sdx-tabs">${tabs.map(([k, l]) => `<button data-act="dqtab" data-v="${k}" class="${tab === k ? 'on' : ''}">${l}</button>`).join('')}</div>${body}`;
+}
+function sdResumen(r, adm) {
+  const u = cur(), c = r.rec, s = sdSt(r), kv = (k, v) => `<div class="sdx-kv"><span>${k}</span><b>${v || '—'}</b></div>`, P = sdMems(r).filter(m => !m.owner);
+  const meets = sdMeets(r).filter(m => m.st !== 'cancel'), poll = meets.find(m => m.st === 'poll'), nx = sdNextMeet(r), team = sdMems(r);
+  let t = '', d = '', go = '', acts = '';
+  if (r.state === 'pendiente') { t = adm ? 'Hay una solicitud esperando tu decisión' : 'Esperando la revisión'; d = adm ? 'Revisa la planilla y aprueba o rechaza. Si aprueba, empieza el proceso.' : 'El administrador de la biblioteca revisará tu planilla. Te llegará un aviso con su decisión.'; if (adm) acts += `<button class="btn primary" data-act="sdrev" data-id="${r.id}">Revisar solicitud</button>`; }
+  else if (r.state === 'rechazada') { const fin = c && c.kind === 'final'; t = fin ? 'Rechazo definitivo' : 'Solicitud rechazada'; d = 'Motivo: ' + ((c && (c.nota || c.concl)) || '—') + (fin ? '\nEsta solicitud no se puede volver a intentar.' : '\nPuedes corregirla y enviar otra solicitud.'); if (!adm && !fin && r.uid === u.id && !S.sdoc.some(x => x.prev === r.id)) acts += `<button class="btn primary" data-act="dqretry" data-id="${r.id}">Volver a solicitar</button>`; }
+  else if (r.docId) { t = 'Documento entregado'; d = 'El documento ya está disponible en la biblioteca.'; }
+  else if (!P.length) { t = adm ? 'Arma el equipo' : 'El administrador está armando el equipo'; d = adm ? 'Agrega a las personas y define el alcance y las responsabilidades de cada una.' : 'Cuando te asigne tu alcance y responsabilidades lo verás en la pestaña Equipo.'; go = 'eq'; }
+  else if (poll) { const ans = team.filter(x => sdAvail(poll).some(a => a.uid === x.uid)).length, mine = sdMyAv(poll, u.id); t = adm ? ans + ' de ' + team.length + ' ya indicaron su disponibilidad' : mine ? 'Ya indicaste tu disponibilidad' : 'Indica cuándo puedes reunirte'; d = adm ? 'Cuando quieras, elige el mejor día en la pestaña Reuniones.' : mine ? 'Te llegará la invitación cuando el administrador fije el día.' : 'Marca los días en que puedes, en la pestaña Reuniones.'; go = 'reu'; }
+  else if (nx) { t = 'Próxima reunión: ' + nx; d = 'Revisa quién confirmó en la pestaña Reuniones.'; go = 'reu'; }
+  else { t = adm ? 'Convoca una reunión' : 'Equipo listo'; d = adm ? 'Busca una fecha con el equipo o fija una reunión directa.' : 'El administrador convocará la próxima reunión.'; go = 'reu'; }
+  const mine = team.find(m => m.uid === u.id && (m.scope || m.resp));
+  return `<div class="sdx-grid"><div class="sdx-card sdx-next"><h3>${esc(t)}</h3><p>${esc(d)}</p>${go ? `<button class="btn sm primary" data-act="dqtab" data-v="${go}">Ir a ${go === 'eq' ? 'Equipo' : 'Reuniones'}</button>` : ''}${acts}${mine && !adm ? `<div class="small" style="margin-top:12px"><b>Tu alcance:</b> ${esc(mine.scope || '—')}<br><b>Tus responsabilidades:</b> ${esc(mine.resp || '—')}</div>` : ''}</div>
+  <div class="sdx-card"><h3>Datos de la solicitud</h3><div class="sdx-kvs">${kv('Solicitante', esc(unm(r)))}${kv('Departamento', esc(r.dept))}${kv('Tipo', SDT[r.tipo])}${kv('Documento', esc(sdName(r)))}${kv('Enviada', fmt(r.ts))}${c ? kv(c.res === 'aprobada' ? 'Aprobada el' : 'Rechazada el', fdt(c.fecha) + ' <span class="small" title="Fecha fijada por el sistema">· fecha del sistema</span>') : ''}${c ? kv('Revisó', esc((c.nombre || '') + ' ' + (c.apellido || ''))) : ''}${r.docId ? kv('Entregado', fmt(r.docTs)) : ''}</div>${c && c.evalu ? `<div class="small" style="margin-top:12px;white-space:pre-wrap"><b>Evaluación:</b> ${esc(c.evalu)}</div>` : ''}${c && c.nota ? `<div class="small" style="margin-top:8px;white-space:pre-wrap"><b>Nota:</b> ${esc(c.nota)}</div>` : ''}<div class="row" style="margin-top:14px;flex-wrap:wrap"><button class="btn sm" data-act="sdview" data-id="${r.id}">Ver planilla</button><button class="btn sm" data-act="sdpdf" data-id="${r.id}">Descargar PDF</button>${sdDocBtn(r)}${adm && r.state === 'aprobada' && !r.docId ? `<button class="btn sm primary" data-act="sdup" data-id="${r.id}">Subir el documento</button>` : ''}</div></div></div>`;
+}
+
+/* ---------- Equipo: alcance y responsabilidades (solo el admin configura) ---------- */
+function sdEquipo(r, adm) {
+  const me = cur(), ms = sdMems(r);
+  const card = m => { const usr = S.users.find(x => x.id === m.uid) || {}, mine = m.uid === me.id;
+    const head = `<div class="sdx-mh">${sdAv(m.uid, 44)}<div><b>${esc(uName(m.uid))}${mine ? ' <span class="pill gray">Tú</span>' : ''}</b><div class="small">${m.owner ? 'Solicitante' : 'Miembro'}${usr.dept ? ' · ' + esc(usr.dept) : ''}${usr.cargo ? ' · ' + esc(usr.cargo) : ''}</div></div></div>`;
+    if (adm) return `<form data-form="dqmem" data-id="${r.id}" data-uid="${m.uid}" class="sdx-m">${head}<label>Alcance<textarea name="scope" rows="3" placeholder="Qué parte del documento cubre esta persona">${esc(m.scope || '')}</textarea></label><label>Responsabilidades<textarea name="resp" rows="3" placeholder="Qué debe hacer y entregar">${esc(m.resp || '')}</textarea></label><div class="row"><button class="btn sm primary">Guardar</button>${m.owner ? '' : `<button type="button" class="btn sm danger" data-act="dqrm" data-id="${r.id}" data-uid="${m.uid}">Quitar del equipo</button>`}</div></form>`;
+    const blk = (l, v) => `<div class="sdx-blk"><span>${l}</span>${v ? `<p>${esc(v)}</p>` : '<p class="muted">Aún sin definir</p>'}</div>`;
+    return `<div class="sdx-m ${mine ? 'me' : ''}">${head}${blk('Alcance', m.scope)}${blk('Responsabilidades', m.resp)}</div>`; };
+  const cand = S.users.filter(x => x.id !== me.id && !ms.some(m => m.uid === x.id)).sort((a, b) => uName(a.id).localeCompare(uName(b.id), 'es'));
+  const add = adm ? `<form data-form="dqadd" data-id="${r.id}" class="panel stack"><h3 style="margin:0">Agregar personas al equipo</h3><div class="small">Cada persona recibe un aviso. Luego defines el alcance y las responsabilidades de cada una.</div>${searchBox('dq_us', 'Buscar por nombre, departamento o cargo…')}<div id="dq_us" class="sdx-pick">${cand.map(x => `<label class="sdx-pk" data-q="${esc(norm(uName(x.id) + ' ' + (x.dept || '') + ' ' + (x.cargo || '')))}"><input type="checkbox" name="u" value="${x.id}" style="width:auto">${sdAv(x.id, 30)}<span><b>${esc(uName(x.id))}</b><em>${esc(x.dept || 'Sin departamento')}</em></span></label>`).join('') || '<div class="small">No hay más personas para agregar.</div>'}</div>${cand.length ? '<div><button class="btn primary">Agregar seleccionadas</button></div>' : ''}</form>` : `<div class="notice" style="margin-bottom:14px">El alcance y las responsabilidades los define el administrador. Aquí puedes ver los tuyos y los de tus compañeros.</div>`;
+  return add + `<div class="sdx-ms">${ms.map(card).join('')}</div>`;
+}
+
+/* ---------- Reuniones: buscar fecha con el equipo, invitaciones y respuestas ---------- */
+function sdReuniones(r, adm) {
+  const ms = sdMeets(r).slice().sort((a, b) => b.ts - a.ts), fm = ui.sdform || '', hoy = todayISO(), man = sdIso(new Date(Date.now() + 864e5)), sem = sdIso(new Date(Date.now() + 8 * 864e5));
+  const tools = adm ? `<div class="row" style="flex-wrap:wrap;margin-bottom:14px"><button class="btn ${fm === 'poll' ? '' : 'primary'}" data-act="dqform" data-v="${fm === 'poll' ? '' : 'poll'}">Buscar fecha con el equipo</button><button class="btn" data-act="dqform" data-v="${fm === 'fixed' ? '' : 'fixed'}">Fijar reunión directa</button><span class="small">Puedes convocar reuniones en cualquier momento.</span></div>` : '';
+  const forms = fm === 'poll' ? `<form data-form="dqpoll" data-id="${r.id}" class="panel stack"><h3 style="margin:0">Buscar fecha con el equipo</h3><div class="small">Defines un rango de fechas. Cada persona marca los días y la franja (mañana o tarde) en que puede. Luego tú eliges el día y la hora, y a todos les llega la invitación.</div><label>Título<input name="t" required placeholder="Ej.: Arranque del documento"></label><div class="sd-form"><label>Desde<input name="from" type="date" min="${hoy}" value="${man}" required></label><label>Hasta<input name="to" type="date" min="${hoy}" value="${sem}" required></label><label>Duración (min)<input name="dur" type="number" min="15" step="15" value="60"></label><label>Lugar o enlace<input name="lugar" placeholder="Sala, oficina o enlace"></label></div><div class="small">Máximo 21 días de rango.</div><div class="row"><button type="button" class="btn" data-act="dqform" data-v="">Cancelar</button><button class="btn primary">Enviar al equipo</button></div></form>`
+    : fm === 'fixed' ? `<form data-form="dqfixed" data-id="${r.id}" class="panel stack"><h3 style="margin:0">Fijar reunión directa</h3><div class="small">Se invita a todo el equipo y cada persona confirma si asistirá.</div><label>Título<input name="t" required placeholder="Ej.: Revisión del borrador"></label><div class="sd-form"><label>Fecha<input name="d" type="date" min="${hoy}" value="${man}" required></label><label>Hora<input name="h" type="time" value="09:00" required></label><label>Duración (min)<input name="dur" type="number" min="15" step="15" value="60"></label><label>Lugar o enlace<input name="lugar" placeholder="Sala, oficina o enlace"></label></div><div class="row"><button type="button" class="btn" data-act="dqform" data-v="">Cancelar</button><button class="btn primary">Fijar y enviar invitaciones</button></div></form>` : '';
+  const cards = ms.map(m => m.st === 'poll' ? sdPoll(r, m, adm) : sdMeetCard(r, m, adm)).join('');
+  return tools + forms + (cards || '<div class="tw"><div class="empty">' + (adm ? 'Aún no hay reuniones. Busca una fecha con el equipo o fija una directa.' : 'Todavía no hay reuniones convocadas.') + '</div></div>');
+}
+function sdPoll(r, m, adm) {
+  const me = cur(), team = sdMems(r), days = sdDays(m.from, m.to), rows = sdAvail(m).filter(a => team.some(x => x.uid === a.uid)), isM = team.some(x => x.uid === me.id), mine = sdMyAv(m, me.id);
+  const answered = team.filter(x => rows.some(a => a.uid === x.uid)), wait = team.filter(x => !answered.includes(x));
+  const head = `<div class="between"><div><h3 style="margin:0">${esc(m.t)}</h3><div class="small">Buscando fecha entre el ${fdt(m.from)} y el ${fdt(m.to)} · ${m.dur || 60} min${m.lugar ? ' · ' + esc(m.lugar) : ''}</div></div><span class="pill warn">${answered.length} de ${team.length} respondieron</span></div>`;
+  const hdr = `<div class="sdx-cal" style="--n:${days.length}"><div></div>${days.map(d => { const x = sdDL(d); return `<div class="sdx-dh ${x.we ? 'we' : ''}">${x.w}<b>${x.n}</b>${x.m}</div>`; }).join('')}`;
+  const RL2 = [['m', 'Mañana', '8 a 12'], ['t', 'Tarde', '1 a 5']];
+  let body, foot = '';
+  if (adm) {
+    const cnt = (d, b) => rows.filter(a => ((a.slots || {})[d] || []).includes(b)).length, mx = Math.max(0, ...days.flatMap(d => ['m', 't'].map(b => cnt(d, b))));
+    const who = (d, b) => rows.filter(a => ((a.slots || {})[d] || []).includes(b)).map(a => uName(a.uid)).join(', ');
+    body = hdr + RL2.map(([b, l, h]) => `<div class="sdx-rl">${l}<small>${h}</small></div>${days.map(d => { const n = cnt(d, b); return `<button class="sdx-c heat ${n ? '' : 'z'} ${n && n === mx ? 'best' : ''}" style="--k:${team.length ? n / team.length : 0}" title="${esc(who(d, b) || 'Nadie')}" data-act="dqpick" data-id="${r.id}" data-m="${m.id}" data-d="${d}" data-b="${b}">${n}</button>`; }).join('')}`).join('') + '</div>';
+    foot = `<div class="sdx-leg"><span>El número es cuántas personas pueden. El recuadro dorado es la mejor opción. Toca una casilla para fijar la reunión.</span></div>${wait.length ? `<div class="small" style="margin-top:8px"><b>Faltan por responder:</b> ${wait.map(x => esc(uName(x.uid))).join(', ')}</div>` : ''}<div class="row" style="margin-top:12px"><button class="btn sm danger" data-act="dqcancel" data-id="${r.id}" data-m="${m.id}">Cancelar la búsqueda</button></div>`;
+  } else if (isM) {
+    ui.sdav = ui.sdav || {}; const dr = ui.sdav[m.id] = ui.sdav[m.id] || JSON.parse(JSON.stringify((mine && mine.slots) || {}));
+    body = hdr + RL2.map(([b, l, h]) => `<div class="sdx-rl">${l}<small>${h}</small></div>${days.map(d => { const on = (dr[d] || []).includes(b); return `<button class="sdx-c ${on ? 'on' : ''}" data-act="dqtog" data-m="${m.id}" data-d="${d}" data-b="${b}" aria-pressed="${on}">${on ? '✓' : ''}</button>`; }).join('')}`).join('') + '</div>';
+    foot = `<div class="row" style="margin-top:12px;flex-wrap:wrap"><button class="btn primary" data-act="dqsave" data-id="${r.id}" data-m="${m.id}">Guardar mi disponibilidad</button>${mine ? '<span class="pill ok">Ya respondiste</span>' : '<span class="pill warn">Falta tu respuesta</span>'}<span class="small">Marca todas las franjas en las que puedes. El administrador elige el día.</span></div>`;
+  } else body = '<div class="small">Solo las personas del equipo indican su disponibilidad.</div>';
+  return `<div class="sdx-meet"><div class="sdx-mb sdx-poll">${head}<div class="sdx-calw" style="margin-top:14px">${body}</div>${foot}</div></div>`;
+}
+function sdMeetCard(r, m, adm) {
+  const me = cur(), team = sdMems(r), x = sdDL(m.d), past = !dqFuture(m), mine = sdRsvp(m, me.id), isM = team.some(t => t.uid === me.id), rs = id => sdRsvp(m, id);
+  const no = team.filter(t => rs(t.uid) && rs(t.uid).r === 'no'), pend = team.filter(t => !rs(t.uid));
+  const st = m.st === 'cancel' ? '<span class="pill gray">Cancelada</span>' : past ? '<span class="pill gray">Ya pasó</span>' : no.length ? '<span class="pill danger">Hay rechazos: cambia la fecha</span>' : pend.length ? '<span class="pill warn">Faltan respuestas</span>' : '<span class="pill ok">Confirmada</span>';
+  const live = m.st === 'set' && !past;
+  return `<div class="sdx-meet ${m.st === 'cancel' || past ? 'dim' : ''}"><div class="sdx-date"><span>${x.w}</span><b>${x.n}</b><span>${x.m}</span></div><div class="sdx-mb"><div class="between"><h3>${esc(m.t)}</h3>${st}</div><div class="sdx-mt">${esc(m.h)} · ${m.dur || 60} min${m.lugar ? ' · ' + esc(m.lugar) : ''}</div><div class="small">Convocada por ${esc(uName(m.by))}${(m.hist || []).length ? ' · cambió de fecha ' + m.hist.length + (m.hist.length === 1 ? ' vez' : ' veces') : ''}</div>
+  <div class="sdx-att">${team.map(t => { const y = rs(t.uid); return `<span class="sdx-chip ${y ? y.r : 'p'}">${sdAv(t.uid, 22)}${esc(uName(t.uid).split(' ')[0])}<i>${y ? (y.r === 'ok' ? '✓' : '✕') : '…'}</i></span>`; }).join('')}</div>
+  ${no.map(t => `<div class="small" style="margin-top:4px">${esc(uName(t.uid))} no puede: ${esc(rs(t.uid).why || '')}</div>`).join('')}
+  <div class="row" style="flex-wrap:wrap;gap:6px;margin-top:12px">${isM && live ? (mine ? `<span class="small">Tu respuesta: <b>${mine.r === 'ok' ? 'asistirás' : 'no puedes'}</b></span>` : '<span class="small"><b>Te invitaron:</b> ¿asistirás?</span>') + (!mine || mine.r !== 'ok' ? `<button class="btn sm primary" data-act="dqrsvp" data-id="${r.id}" data-m="${m.id}" data-r="ok">Asistiré</button>` : '') + (!mine || mine.r !== 'no' ? `<button class="btn sm" data-act="dqrsvp" data-id="${r.id}" data-m="${m.id}" data-r="no">No puedo</button>` : '') : ''}${m.st === 'set' ? `<button class="btn sm" data-act="dqics" data-id="${r.id}" data-m="${m.id}">Agregar a mi calendario</button>` : ''}${adm && live ? `<button class="btn sm" data-act="dqmove" data-id="${r.id}" data-m="${m.id}">Cambiar fecha u hora</button><button class="btn sm danger" data-act="dqcancel" data-id="${r.id}" data-m="${m.id}">Cancelar</button>` : ''}</div></div></div>`;
+}
+
+/* ---------- Comentarios del equipo (sección aparte) ---------- */
+function sdComentarios(r, coms) {
+  const me = cur(), L = coms.slice().sort((a, b) => b.ts - a.ts);
+  return `<form data-form="dqcom" data-id="${r.id}" class="sdx-send"><textarea name="t" rows="2" required maxlength="1000" placeholder="Escribe un comentario para el equipo…" aria-label="Comentario"></textarea><button class="btn primary">Enviar</button></form>${L.length ? L.map(c => `<div class="sdx-b ${c.uid === me.id ? 'me' : ''}">${sdAv(c.uid, 32)}<div><div class="sdx-bh"><b>${esc(uName(c.uid))}</b><span>${fmt(c.ts)}</span></div><p>${esc(c.t)}</p></div></div>`).join('') : '<div class="tw"><div class="empty">Todavía no hay comentarios. Escribe el primero.</div></div>'}`;
+}
+
+/* ---------- Panel del administrador (sin menú lateral) ---------- */
+function sdTop(u, v, body) {
+  const pend = sdPend();
+  return `<div class="sdx-wrap"><header class="sdx-top"><div class="sdx-brand">${I.logo}<div><b>GilApp</b><span>Solicitudes de documentos</span></div></div><nav class="sdx-nav"><button data-act="dqadm" data-v="estado" class="${v === 'estado' ? 'on' : ''}">Solicitudes${pend ? `<span class="badge">${pend}</span>` : ''}</button><button data-act="dqadm" data-v="cuenta" class="${v === 'cuenta' ? 'on' : ''}">Mi cuenta</button></nav><div class="sdx-who"><span><b>${esc(dn(u))}</b><em>${RL[u.role]}</em></span><button class="btn sm" data-act="logout">Cerrar sesión</button></div></header><main class="sdx-main">${body}</main></div>`;
+}
+function sdAdminBoard() {
+  const all = S.sdoc.slice().sort((a, b) => b.ts - a.ts), f = ui.sdf || '', n = k => all.filter(r => sdSt(r).k === k).length;
+  const K = [['pend', 'Por revisar'], ['proc', 'En proceso'], ['fin', 'Entregados'], ['rech', 'Rechazadas · pueden reintentar'], ['def', 'Rechazo definitivo']];
+  const cols = K.filter(([k]) => !f || f === k).map(([k, l]) => { const li = all.filter(r => sdSt(r).k === k); return `<div><div class="kh"><i style="background:${sdColor[k]}"></i>${l}<em>${li.length}</em></div>${li.map(r => sdCard(r, true)).join('') || '<div class="small muted" style="padding:6px 2px">Nada por aquí.</div>'}</div>`; }).join('');
+  return `<div class="between"><div><h1>Solicitudes de documentos</h1><p class="sub">Aprueba o rechaza las planillas y acompaña cada proceso con su equipo.</p></div><button class="btn" data-act="refresh">Actualizar</button></div><div class="sdx-stats">${K.map(([k, l]) => `<button class="sdx-stat ${f === k ? 'on' : ''}" style="--c:${sdColor[k]}" data-act="dqf" data-v="${k}"><b>${n(k)}</b><span>${l}</span></button>`).join('')}</div><div style="margin:6px 0 18px;max-width:420px">${searchBox('hb_sdadm', 'Buscar por documento, persona o N.º…')}</div>${all.length ? `<div class="kan" id="hb_sdadm" style="grid-auto-columns:minmax(222px,1fr)">${cols}</div>` : '<div class="tw"><div class="empty">Todavía no hay solicitudes de documentos.</div></div>'}`;
+}
+function viewSdoc() {
+  const u = cur(), v = ui.view === 'cuenta' ? 'cuenta' : 'estado', r = ui.sdr && S.sdoc.find(x => x.id === ui.sdr);
+  return sdTop(u, v, v === 'cuenta' ? vCuenta() : r ? sdRoom(r) : sdAdminBoard());
+}
+
+/* ---------- Decisión del administrador: aprobar o rechazar (2 tipos) ---------- */
+Object.assign(ACT, {
+  sdrev: t => {
+    const r = S.sdoc.find(x => x.id === t.dataset.id), u = cur(); if (!r || !isSD(u)) return;
+    if (r.state !== 'pendiente') return ACT.dqopen(t);
+    const [n0, a0] = splitName(u), hoy = todayISO();
+    openModal(`<div class="modal" style="max-width:820px"><form data-form="sdnone"><div class="modal-h"><h2 style="margin:0">Revisar solicitud ${cod(r)}</h2><div class="small">De ${esc(unm(r))}${r.dept ? ' · ' + esc(r.dept) : ''}</div></div><div class="modal-b stack">${sdSheet(r)}<h3 style="margin:8px 0 0">Tu decisión</h3>
+      <div class="sdx-dec"><label class="sdx-opt ok"><input type="radio" name="k" value="aprobada" checked><b>Aprobar</b><span>Inicia el proceso: armas el equipo, defines alcance y responsabilidades y convocas la reunión.</span></label>
+      <label class="sdx-opt warn"><input type="radio" name="k" value="retry"><b>Rechazar · puede volver a solicitar</b><span>El usuario podrá enviar otra solicitud corregida. La nota es obligatoria.</span></label>
+      <label class="sdx-opt danger"><input type="radio" name="k" value="final"><b>Rechazo definitivo</b><span>El usuario no podrá volver a intentarlo. La nota es obligatoria.</span></label></div>
+      <label>Evaluación (sobre la solicitud)<textarea name="evalu" rows="2"></textarea></label>
+      <label>Nota para el solicitante <span class="small">(opcional al aprobar; obligatoria si rechazas: explica por qué)</span><textarea name="concl" rows="3"></textarea></label>
+      <div class="sd-form"><label>Nombre<input name="nombre" value="${esc(n0)}" required></label><label>Apellido<input name="apellido" value="${esc(a0)}" required></label><label>Cargo<input name="cargo" value="${esc(u.cargo || 'Administrador de documentos')}"></label><label>Fecha (del sistema)<input name="fecha" type="date" value="${hoy}" readonly style="opacity:.8"></label></div>
+      <div class="small">La fecha la fija el sistema el día en que decides; no se puede modificar.</div></div>
+      <div class="modal-f"><button type="button" class="btn" data-act="close">Cancelar</button><button type="button" class="btn primary" data-act="sdres" data-id="${r.id}">Confirmar decisión</button></div></form></div>`);
+  },
+  sdres: t => {
+    const u = cur(), r = S.sdoc.find(x => x.id === t.dataset.id), f = t.closest('form'); if (!r || !isSD(u) || r.state !== 'pendiente' || !f) return;
+    const g = n => f[n].value.trim(), k0 = (f.querySelector('[name=k]:checked') || {}).value;
+    if (!['aprobada', 'retry', 'final'].includes(k0)) return toast('Elige tu decisión');
+    if (k0 !== 'aprobada' && !g('concl')) return toast('Escribe la nota: es obligatoria para explicar por qué se rechaza');
+    if (!g('nombre') || !g('apellido')) return toast('Completa tu nombre y apellido');
+    const now = Date.now(), ok = k0 === 'aprobada', hoy = todayISO();
+    r.rec = { res: ok ? 'aprobada' : 'rechazada', ...(ok ? {} : { kind: k0 === 'final' ? 'final' : 'retry' }), evalu: g('evalu'), concl: g('concl') || (ok ? 'Solicitud aprobada' : ''), nota: g('concl'), nombre: g('nombre'), apellido: g('apellido'), cargo: g('cargo'), fecha: hoy, ts: now, by: u.id };
+    r.state = ok ? 'aprobada' : 'rechazada'; r.upd = now;
+    if (ok) { r.proc = { start: now, startDate: hoy, members: [{ uid: r.uid, owner: 1, scope: '', resp: '', ts: now }], meets: [] }; ui.sdr = r.id; ui.sdtab = 'eq'; }
+    save(); closeModal(); toast(ok ? 'Solicitud aprobada: el proceso comenzó. Arma el equipo' : k0 === 'final' ? 'Rechazo definitivo registrado. Se le avisó al solicitante' : 'Solicitud rechazada. Se le avisó al solicitante'); render();
+  }
+});
+
+/* ---------- Acciones de la sala ---------- */
+const dqRM = t => { const id = t.dataset ? t.dataset.id : t.id, mid = t.dataset ? t.dataset.m : t.m, r = S.sdoc.find(x => x.id === id); return r ? { r, m: sdMeets(r).find(x => x.id === mid) } : {}; };
+Object.assign(ACT, {
+  dqv: t => { ui.sdv = t.dataset.v; ui.sdr = ''; ui.sdpre = null; render(); window.scrollTo(0, 0); },
+  dqopen: t => { ui.sdr = t.dataset.id; ui.sdtab = t.dataset.tab || 'res'; ui.sdform = ''; render(); window.scrollTo(0, 0); },
+  dqclose: () => { ui.sdr = ''; ui.sdform = ''; render(); window.scrollTo(0, 0); },
+  dqtab: t => { ui.sdtab = t.dataset.v; ui.sdform = ''; render(); },
+  dqadm: t => { ui.view = t.dataset.v; ui.sdr = ''; render(); window.scrollTo(0, 0); },
+  dqf: t => { ui.sdf = ui.sdf === t.dataset.v ? '' : t.dataset.v; render(); },
+  dqform: t => { ui.sdform = t.dataset.v; render(); },
+  dqretry: t => { const r = S.sdoc.find(x => x.id === t.dataset.id); if (!r || r.uid !== cur().id || r.state !== 'rechazada' || (r.rec && r.rec.kind === 'final')) return; ui.sdpre = r.id; ui.sdv = 'new'; ui.sdr = ''; render(); window.scrollTo(0, 0); },
+  dqrm: t => { const r = S.sdoc.find(x => x.id === t.dataset.id); if (!r || !isSD(cur())) return; const m = sdMems(r).find(x => x.uid === t.dataset.uid); if (!m || m.owner) return; askConfirm('¿Quitar a ' + uName(m.uid) + ' del equipo?', () => { r.proc.members = r.proc.members.filter(x => x.uid !== m.uid); closeModal(); save(); toast('Persona quitada del equipo'); render(); }, 'Quitar'); },
+  dqtog: t => { const mid = t.dataset.m, d = t.dataset.d, b = t.dataset.b; ui.sdav = ui.sdav || {}; const dr = ui.sdav[mid] = ui.sdav[mid] || {}, a = dr[d] || []; dr[d] = a.includes(b) ? a.filter(x => x !== b) : [...a, b]; if (!dr[d].length) delete dr[d]; render(); },
+  dqsave: t => { const { r, m } = dqRM(t), me = cur(); if (!r || !m || !sdMems(r).some(x => x.uid === me.id)) return; const dr = (ui.sdav || {})[m.id] || {}, slots = {}; sdDays(m.from, m.to).forEach(d => { if ((dr[d] || []).length) slots[d] = dr[d]; });
+    const id = 'a_' + m.id + '_' + me.id, v = { id, rid: r.id, mid: m.id, uid: me.id, k: 'a', slots, ts: Date.now() }, x = S.sdresp.find(z => z.id === id); if (x) Object.assign(x, v); else S.sdresp.push(v);
+    save(); toast(Object.keys(slots).length ? 'Tu disponibilidad quedó guardada' : 'Quedó registrado que no puedes ningún día del rango'); render(); },
+  dqpick: t => { const { r, m } = dqRM(t); if (!r || !m || !isSD(cur())) return; const d = t.dataset.d, b = t.dataset.b, team = sdMems(r), rows = sdAvail(m), x = sdDL(d);
+    const can = team.filter(z => { const a = rows.find(q => q.uid === z.uid); return a && ((a.slots || {})[d] || []).includes(b); }), cant = team.filter(z => !can.includes(z));
+    openModal(`<div class="modal" style="max-width:520px"><form data-form="dqset" data-id="${r.id}" data-m="${m.id}"><div class="modal-h"><h2 style="margin:0">Fijar la reunión</h2><div class="small">${esc(m.t)}</div></div><div class="modal-b stack"><div class="sdx-card" style="padding:12px 14px"><b style="text-transform:capitalize">${x.w} ${x.n} de ${x.m}</b> · ${b === 'm' ? 'Mañana' : 'Tarde'}<div class="small">Pueden ${can.length} de ${team.length} personas</div></div><div class="sdx-att">${can.map(z => `<span class="sdx-chip ok">${sdAv(z.uid, 22)}${esc(uName(z.uid).split(' ')[0])}<i>✓</i></span>`).join('')}${cant.map(z => `<span class="sdx-chip p">${sdAv(z.uid, 22)}${esc(uName(z.uid).split(' ')[0])}<i>✕</i></span>`).join('')}</div><div class="sd-form"><label>Fecha<input name="d" type="date" value="${d}" min="${todayISO()}" required></label><label>Hora<input name="h" type="time" value="${b === 'm' ? '09:00' : '14:00'}" required></label><label>Duración (min)<input name="dur" type="number" min="15" step="15" value="${m.dur || 60}"></label></div><div class="small">Cada persona recibe la invitación y un aviso, y confirma si asistirá.</div></div><div class="modal-f"><button type="button" class="btn" data-act="close">Cancelar</button><button class="btn primary">Fijar y enviar invitaciones</button></div></form></div>`); },
+  dqrsvp: t => { const { r, m } = dqRM(t), me = cur(); if (!r || !m || m.st !== 'set' || !sdMems(r).some(x => x.uid === me.id)) return;
+    if (t.dataset.r === 'ok') { dqRsvpSave(r, m, 'ok', ''); toast('Asistencia confirmada'); return render(); }
+    openModal(`<div class="modal" style="max-width:520px"><form data-form="dqno" data-id="${r.id}" data-m="${m.id}"><div class="modal-h"><h2 style="margin:0">No puedo asistir</h2></div><div class="modal-b stack"><div>${esc(m.t)} · ${fdt(m.d)} ${esc(m.h)}</div><label>¿Por qué no puedes? (obligatorio, así se busca otra fecha)<textarea name="why" rows="3" required></textarea></label></div><div class="modal-f"><button type="button" class="btn" data-act="close">Cancelar</button><button class="btn danger">Enviar respuesta</button></div></form></div>`); },
+  dqmove: t => { const { r, m } = dqRM(t); if (!r || !m || !isSD(cur())) return;
+    openModal(`<div class="modal" style="max-width:520px"><form data-form="dqmovego" data-id="${r.id}" data-m="${m.id}"><div class="modal-h"><h2 style="margin:0">Cambiar fecha u hora</h2><div class="small">${esc(m.t)}</div></div><div class="modal-b stack"><div class="small">Las confirmaciones se reinician: todos reciben una nueva invitación y deben responder de nuevo.</div><div class="sd-form"><label>Fecha<input name="d" type="date" value="${m.d}" min="${todayISO()}" required></label><label>Hora<input name="h" type="time" value="${m.h}" required></label></div></div><div class="modal-f"><button type="button" class="btn" data-act="close">Cancelar</button><button class="btn primary">Enviar nueva invitación</button></div></form></div>`); },
+  dqcancel: t => { const { r, m } = dqRM(t); if (!r || !m || !isSD(cur())) return; askConfirm('¿Cancelar «' + m.t + '»?', () => { m.st = 'cancel'; r.upd = Date.now(); closeModal(); save(); toast('Cancelada'); render(); }, 'Cancelar reunión'); },
+  dqics: t => { const { r, m } = dqRM(t); if (!r || !m || !m.d) return; const f = x => x.getFullYear() + String(x.getMonth() + 1).padStart(2, '0') + String(x.getDate()).padStart(2, '0') + 'T' + String(x.getHours()).padStart(2, '0') + String(x.getMinutes()).padStart(2, '0') + '00', a = new Date(m.d + 'T' + m.h), b = new Date(a.getTime() + (m.dur || 60) * 60000), q = s => String(s || '').replace(/[\\,;]/g, c => '\\' + c).replace(/\n/g, ' ');
+    const txt = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//GilApp//ES', 'BEGIN:VEVENT', 'UID:' + m.id + '@gilapp', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z', 'DTSTART:' + f(a), 'DTEND:' + f(b), 'SUMMARY:' + q(m.t + ' · ' + sdName(r)), 'LOCATION:' + q(m.lugar), 'DESCRIPTION:' + q('Proceso del documento ' + sdName(r) + ' (' + cod(r) + ')'), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    repFile('reunion-' + cod(r) + '.ics', new Blob([txt], { type: 'text/calendar' })); }
+});
+function dqRsvpSave(r, m, ans, why) { const me = cur(), id = 'r_' + m.id + '_' + me.id, v = { id, rid: r.id, mid: m.id, uid: me.id, k: 'r', r: ans, why: why || '', ver: m.ver || 1, ts: Date.now() }, x = S.sdresp.find(z => z.id === id); if (x) Object.assign(x, v); else S.sdresp.push(v); save(); }
+Object.assign(FORM, {
+  dqadd: f => { const r = S.sdoc.find(x => x.id === f.dataset.id); if (!r || !isSD(cur()) || r.state !== 'aprobada') return; const ids = [...f.querySelectorAll('[name=u]:checked')].map(i => i.value); if (!ids.length) return toast('Marca al menos una persona'); sdEnsure(r); const now = Date.now(); ids.forEach(id => { if (!r.proc.members.some(m => m.uid === id)) r.proc.members.push({ uid: id, scope: '', resp: '', ts: now }); }); r.upd = now; save(); toast('Se agregaron ' + ids.length + (ids.length === 1 ? ' persona' : ' personas') + ': les llegó un aviso. Ahora define su alcance'); render(); },
+  dqmem: f => { const r = S.sdoc.find(x => x.id === f.dataset.id); if (!r || !isSD(cur())) return; const m = sdMems(r).find(x => x.uid === f.dataset.uid); if (!m) return; const sc = f.scope.value.trim(), rp = f.resp.value.trim(); if (sc !== (m.scope || '') || rp !== (m.resp || '')) { m.scope = sc; m.resp = rp; if (!m.owner) m.upd = Date.now(); r.upd = Date.now(); } save(); toast('Alcance y responsabilidades guardados'); render(); },
+  dqpoll: f => { const r = S.sdoc.find(x => x.id === f.dataset.id); if (!r || !isSD(cur()) || r.state !== 'aprobada') return; const g = n => f[n].value.trim(), a = g('from'), b = g('to'); if (b < a) return toast('La fecha final no puede ser anterior a la inicial'); if ((Date.parse(b) - Date.parse(a)) / 864e5 > 20) return toast('El rango puede tener como máximo 21 días'); sdEnsure(r);
+    r.proc.meets.push({ id: uid(), t: g('t'), kind: 'poll', st: 'poll', from: a, to: b, dur: +g('dur') || 60, lugar: g('lugar'), ver: 1, by: cur().id, ts: Date.now(), hist: [] }); ui.sdform = ''; r.upd = Date.now(); save(); toast('Enviado al equipo: cada persona elegirá cuándo puede'); render(); },
+  dqfixed: f => { const r = S.sdoc.find(x => x.id === f.dataset.id); if (!r || !isSD(cur()) || r.state !== 'aprobada') return; const g = n => f[n].value.trim(); sdEnsure(r);
+    r.proc.meets.push({ id: uid(), t: g('t'), kind: 'fixed', st: 'set', d: g('d'), h: g('h'), dur: +g('dur') || 60, lugar: g('lugar'), ver: 1, by: cur().id, ts: Date.now(), setTs: Date.now(), hist: [] }); ui.sdform = ''; r.upd = Date.now(); save(); toast('Reunión fijada: se envió la invitación a todo el equipo'); render(); },
+  dqset: f => { const { r, m } = dqRM({ id: f.dataset.id, m: f.dataset.m }); if (!r || !m || !isSD(cur())) return; if (!f.d.value || !f.h.value) return; m.st = 'set'; m.d = f.d.value; m.h = f.h.value; m.dur = +f.dur.value || 60; m.ver = m.ver || 1; m.setTs = Date.now(); r.upd = Date.now(); ui.sdtab = 'reu'; closeModal(); save(); toast('Reunión fijada: se envió la invitación a todo el equipo'); render(); },
+  dqmovego: f => { const { r, m } = dqRM({ id: f.dataset.id, m: f.dataset.m }); if (!r || !m || !isSD(cur())) return; (m.hist = m.hist || []).push({ d: m.d, h: m.h, ts: Date.now() }); m.d = f.d.value; m.h = f.h.value; m.ver = (m.ver || 1) + 1; r.upd = Date.now(); closeModal(); save(); toast('Nueva invitación enviada: el equipo debe confirmar de nuevo'); render(); },
+  dqno: f => { const { r, m } = dqRM({ id: f.dataset.id, m: f.dataset.m }); if (!r || !m) return; const why = f.why.value.trim(); if (!why) return toast('Indica el motivo'); dqRsvpSave(r, m, 'no', why); closeModal(); toast('Respuesta enviada: el administrador buscará otra fecha'); render(); },
+  dqcom: f => { const r = S.sdoc.find(x => x.id === f.dataset.id), me = cur(); if (!r || !(isSD(me) || sdIsMem(r, me))) return; const t = f.t.value.trim(); if (!t) return; S.sdcom.push({ id: uid(), rid: r.id, uid: me.id, uname: dn(me), t, ts: Date.now() }); save(); render(); }
+});
+const _unavDq = ACT.unav; ACT.unav = t => { if (['sdoc', 'desk'].includes(t.dataset.v)) { ui.sdr = ''; ui.sdv = ''; ui.sdform = ''; ui.sdpre = null; } if (t.dataset.v === 'proj') { ui.pid = ''; ui.pnew = false; } _unavDq(t); };
+
+/* ---------- Módulo de proyectos (privado: sin administrador y sin solicitud de documentos) ---------- */
+function uProjMod() {
+  return ((ui.pid || ui.pnew) ? '' : '<h1>Proyectos</h1><p class="sub">Tus proyectos son privados: solo los ven tú y las personas que invites. Ningún administrador tiene acceso.</p>') + uProj();
+}
 
 </script>
 </body>
