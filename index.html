@@ -4371,7 +4371,7 @@ const GUIA = {
   admin_mant: ['Administrar mantenimiento', ['«Estado de las solicitudes»: elige un estado para ver y atender sus solicitudes.', '«Estadísticas» muestra totales por lugar, departamento, mes y solicitante.', '«Reportes» descarga el resumen del mes en Excel o PDF.']],
   sup_infra: ['Supervisor de infraestructura', ['Tu menú izquierdo tiene tres secciones: «Reportes de fallas», «Pedidos y compras» y «Planificación y control». Al entrar a una verás un cuadro por cada función; el botón «←» de arriba te devuelve a los cuadros.', '«Reportes por atender»: abre la falla y asigna la «Orden de trabajo» (trabajadores, qué se repara y foto opcional). Puedes crear tus propios reportes en «Crear reporte de falla».', 'Una orden termina por uno de dos caminos: reparable y listo (descuenta del almacén si usaste material) o reparable pero requiere solicitud de pedido. La firmas tú y pasa al gerente para su visto bueno; puedes descargarla.', '«Solicitudes de pedido»: describe lo que necesitas, sin precios, y envíala. Sigues su camino por cuadros (enviadas, en proceso, historial); si la rechazan puedes hacer otra.', '«Trabajo externo»: igual, para contratar un servicio. Al terminar registra la experiencia con el servicio para el gerente.', '«Plan de trabajo»: sube tu planificación; el gerente la revisa y puede añadirle trabajo. «Almacén de mantenimiento»: registra y consulta productos (cada uno muestra quién lo creó).']],
   sup_auto: ['Supervisor automotriz', ['Tu panel está en creación: por ahora tus funciones serán los reportes de fallas.', 'Puedes crear reportes de fallas y usar la Biblioteca y Soporte técnico como cualquier usuario.', 'Cuando tu panel esté listo, aquí verás su guía completa.']],
-  gerente_mant: ['Gerencia de mantenimiento', ['«Reportes de fallas»: ves lo reportado y quién lo atiende. «Órdenes de trabajo»: da tu visto bueno y firma; al firmar se envía sola a Compras.', '«Solicitudes de pedido»: revisa las de tus supervisores y apruébalas con tu firma o recházalas con el motivo. Te avisan cuando ya se compró.', 'Tu firma se guarda una sola vez; con un clic firmas las demás.', '«Trabajo externo»: revisa la experiencia del servicio y envía el resumen (tiempo estimado vs real y evaluación) a Compras.', '«Planes de trabajo»: ve lo que suben los supervisores y añade trabajo. «Estadísticas» y «KPIs y reportes» muestran lo de tu área.']],
+  gerente_mant: ['Gerencia de mantenimiento', ['Tu menú izquierdo tiene tres secciones: «Reportes y órdenes», «Pedidos y compras» y «Planificación y control». Al entrar a una verás un cuadro por cada función; el botón «←» de arriba te devuelve a los cuadros.', '«Reportes de fallas»: ves lo reportado y quién lo atiende. «Órdenes de trabajo»: da tu visto bueno y firma; al firmar se envía sola a Compras.', '«Solicitudes de pedido»: revisa las de tus supervisores y apruébalas con tu firma o recházalas con el motivo. Te avisan cuando ya se compró.', 'Tu firma se guarda una sola vez; con un clic firmas las demás.', '«Trabajo externo»: revisa la experiencia del servicio y envía el resumen (tiempo estimado vs real y evaluación) a Compras.', '«Planes de trabajo»: ve lo que suben los supervisores y añade trabajo. «Estadísticas» y «KPIs y reportes» muestran lo de tu área.']],
   compradora: ['Compras de mantenimiento', ['«Por revisar»: llegan las solicitudes ya aprobadas por el gerente. Apruébalas o recházalas con el motivo.', 'Tú decides cuáles envías a Aprobador Álvaro Then, solas o varias juntas con «Enviar seleccionadas», sin importar el monto. «Órdenes de trabajo»: las firmadas por el gerente llegan solas; evalúa si las envías a Aprobador Álvaro.', 'Lo aprobado pasa a «Aprobadas por comprar»: registra la compra y la fecha de llegada. «Por llegar» te avisa si hay atrasos.', '«Servicios en curso» e «Historial de servicios»: registra la experiencia de cada agencia (estimado vs real y evaluación).', '«Precios por artículo», «Historial de pedidos» y «Gasto del mes»: consulta, filtra y usa «pedir de nuevo».']],
   aprobador: ['Aprobación de compras', ['«Por aprobar»: compras y servicios que Compras te envía. Apruébalos o recházalos con el motivo.', 'Lo que decidas se refleja de inmediato a Compras y al gerente de mantenimiento.', '«Órdenes de trabajo»: revísalas y descárgalas. «Mis decisiones» guarda lo que ya resolviste.']],
   rrhh: ['Talento Humano', ['Aquí gestionas lo que corresponde a Talento Humano.', 'También accedes a la Biblioteca y haces solicitudes a TI y Mantenimiento como cualquier usuario.']],
@@ -4822,10 +4822,11 @@ const SUP_CARD = {
   malm: ['Almacén de mantenimiento', 'Registra y consulta productos; cada uno muestra quién lo creó.', supIc('<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>')],
   stats: ['Estadísticas', 'Tus números de reportes, órdenes y almacén.', supIc('<path d="M3 21h18M6 21V11M12 21V4M18 21v-7"/>')]
 };
-function supHub(k, cnt) {
-  const [t, sub, items] = SUP_HUBS[k], its = items.filter(x => x !== 'legacy' || cnt.legacy);
-  const resumen = k === 'h_fallas' ? `<div class="stats" style="margin-bottom:16px"><div class="stat"><b>${cnt.recv}</b><span>Por atender</span></div><div class="stat"><b>${cnt.ots}</b><span>Órdenes en curso</span></div><div class="stat"><b>${cnt.fin}</b><span>Terminadas</span></div></div>` : '';
-  return `<h1>${t}</h1><p class="sub">${sub}</p>${resumen}<div class="folders">${its.map(x => { const c = SUP_CARD[x], n = cnt[x] || 0; return `<button class="folder" data-act="nav" data-v="${x}">${c[2]}<b>${c[0]}${n ? `<i class="hcount" title="${n} pendiente${n === 1 ? '' : 's'}">${n}</i>` : ''}</b><span class="hc-d">${c[1]}</span></button>`; }).join('')}</div>`;
+function supHub(k, cnt, H, C) {
+  H = H || SUP_HUBS; C = C || SUP_CARD;
+  const [t, sub, items] = H[k], its = items.filter(x => x !== 'legacy' || cnt.legacy);
+  const resumen = (k === 'h_fallas' || k === 'g_fallas') ? `<div class="stats" style="margin-bottom:16px"><div class="stat"><b>${cnt.recv}</b><span>Por atender</span></div><div class="stat"><b>${cnt.ots}</b><span>Órdenes en curso</span></div><div class="stat"><b>${cnt.fin}</b><span>Terminadas</span></div></div>` : '';
+  return `<h1>${t}</h1><p class="sub">${sub}</p>${resumen}<div class="folders">${its.map(x => { const c = C[x], n = cnt[x] || 0; return `<button class="folder" data-act="nav" data-v="${x}">${c[2]}<b>${c[0]}${n ? `<i class="hcount" title="${n} pendiente${n === 1 ? '' : 's'}">${n}</i>` : ''}</b><span class="hc-d">${c[1]}</span></button>`; }).join('')}</div>`;
 }
 
 /* ---------- Panel del Supervisor de Infraestructura (y Automotriz en creación) ---------- */
@@ -4849,19 +4850,41 @@ function viewSup() {
   return mShell('Mantenimiento', nav, isU(v) ? v : (g || v), body, u);
 }
 
+const GER_HUBS = {
+  g_fallas: ['Reportes y órdenes', 'Todo lo que se reporta y las órdenes de trabajo de tus supervisores.', ['rep', 'ots', 'nuevo']],
+  g_pedidos: ['Pedidos y compras', 'Revisa y firma los pedidos y servicios que te envían tus supervisores.', ['pedidos', 'servicios', 'legacy']],
+  g_control: ['Planificación y control', 'Planes de trabajo, almacén, estadísticas y reportes de gerencia.', ['planes', 'malm', 'stats', 'kpi']]
+};
+const gerHubOf = v => Object.keys(GER_HUBS).find(k => GER_HUBS[k][2].includes(v)) || '';
+const GER_CARD = Object.assign({}, SUP_CARD, {
+  rep: ['Reportes de fallas', 'Todo lo reportado, quién lo reportó y en qué va cada uno.', SUP_CARD.recv[2]],
+  ots: ['Órdenes de trabajo', 'Las órdenes de tus supervisores: revisa la planilla y firma tu visto bueno.', SUP_CARD.ots[2]],
+  nuevo: ['Crear reporte de falla', 'Reporta una falla que encontraste tú mismo.', SUP_CARD.nuevo[2]],
+  pedidos: ['Solicitudes de pedido', 'Las que te envían tus supervisores para tu aprobación y firma.', SUP_CARD.pedidos[2]],
+  servicios: ['Trabajo externo', 'Servicios externos solicitados y la experiencia con cada uno.', SUP_CARD.servicios[2]],
+  planes: ['Planes de trabajo', 'Los planes que suben tus supervisores; puedes añadirles trabajo.', SUP_CARD.plan[2]],
+  malm: ['Almacén de mantenimiento', 'Productos y existencias; cada uno muestra quién lo creó.', SUP_CARD.malm[2]],
+  stats: ['Estadísticas', 'Control de procesos, almacén y solicitudes de pago.', SUP_CARD.stats[2]],
+  kpi: ['KPIs y reportes', 'Indicadores de mantenimiento y reportes para descargar.', supIc('<circle cx="12" cy="12" r="9"/><path d="M12 12 17 8M12 3v2M3 12h2M19 12h2"/>')]
+});
+
 /* ---------- Panel del Gerente de Mantenimiento ---------- */
 function viewGer() {
   const u = cur(); let v = ui.view;
-  const VS = ['rep', 'ots', 'planes', 'nuevo', 'pedidos', 'servicios', 'legacy', 'malm', 'stats', 'kpi', 'cuenta']; if (!isU(v) && !VS.includes(v)) v = 'rep';
+  const VS = [...Object.keys(GER_HUBS), 'rep', 'ots', 'planes', 'nuevo', 'pedidos', 'servicios', 'legacy', 'malm', 'stats', 'kpi', 'cuenta']; if (!isU(v) && !VS.includes(v)) v = 'g_fallas';
   const rep = S.mant.filter(isFalla).sort((a, b) => b.ts - a.ts), ots = rep.filter(r => r.ot && OTST.includes(r.state)).sort((a, b) => (b.ot.ts || 0) - (a.ot.ts || 0));
   const run = ots.filter(r => r.state !== 'terminada'), nosign = ots.filter(r => !r.ot.firmaGer);
   const leg = S.mant.filter(r => r.pedido && ['gerente', 'contaduria', 'cobranza'].includes(r.state)).sort(tsDesc), pend = leg.filter(r => r.state !== 'cobranza');
-  const body = isU(v) ? uBody() : v === 'cuenta' ? vCuenta() : v === 'malm' ? vMalm() : v === 'stats' ? vG1Stats() : v === 'kpi' ? vKpi() : v === 'nuevo' ? mantNewForm() : v === 'planes' ? planGerBody() : v === 'pedidos' ? pedGerBody() : v === 'servicios' ? pedGerBody(true) : v === 'legacy' ? legacyGrid(leg, 'ger') : v === 'ots'
+  const body0 = () => isU(v) ? uBody() : v === 'cuenta' ? vCuenta() : v === 'malm' ? vMalm() : v === 'stats' ? vG1Stats() : v === 'kpi' ? vKpi() : v === 'nuevo' ? mantNewForm() : v === 'planes' ? planGerBody() : v === 'pedidos' ? pedGerBody() : v === 'servicios' ? pedGerBody(true) : v === 'legacy' ? legacyGrid(leg, 'ger') : v === 'ots'
     ? `<div class="between"><div><h1>Órdenes de trabajo</h1><p class="sub">Las órdenes que asignan tus supervisores. Puedes ver la planilla y poner tu firma de visto bueno.</p></div><button class="btn" data-act="refresh">Actualizar</button></div>${otSections(ots, 'ger')}`
     : `<div class="between"><div><h1>Reportes de fallas</h1><p class="sub">Todo lo que se ha reportado, con quién lo reportó y en qué va cada uno.</p></div><button class="btn" data-act="refresh">Actualizar</button></div><div class="stats"><div class="stat"><b>${rep.filter(r => r.state === 'enviada').length}</b><span>Por atender</span></div><div class="stat"><b>${run.length}</b><span>Órdenes en curso</span></div><div class="stat"><b>${ots.length - run.length}</b><span>Resueltas</span></div></div>${fallaTable(rep, 'all')}${quienSol(rep)}`;
-  const nav = [['rep', 'Reportes de fallas', rep.filter(r => r.state === 'enviada').length], ['ots', 'Órdenes de trabajo', nosign.length], ['planes', 'Planes de trabajo', plGerBadge()], ['nuevo', 'Crear reporte de falla', 0], ['pedidos', 'Solicitudes de pedido', pdBadgeGer(false)], ['servicios', 'Trabajo externo', pdBadgeGer(true)], ...(leg.length ? [['legacy', 'Pedidos anteriores', pend.length]] : []), ['malm', 'Almacén de mantenimiento', 0], ['stats', 'Estadísticas', 0], ['kpi', 'KPIs y reportes', 0], ['cuenta', 'Mi cuenta', 0]];
-  return mShell('Gerencia de Mantenimiento', nav, v, body, u);
+  const cnt = { rep: rep.filter(r => r.state === 'enviada').length, recv: rep.filter(r => r.state === 'enviada').length, ots: nosign.length, fin: ots.length - run.length, pedidos: pdBadgeGer(false), servicios: pdBadgeGer(true), legacy: pend.length, planes: plGerBadge() };
+  const g = gerHubOf(v);
+  const body = GER_HUBS[v] ? supHub(v, Object.assign({}, cnt, { recv: run.length }), GER_HUBS, GER_CARD) : isU(v) ? uBody() : (g ? `<button class="btn sm" data-act="nav" data-v="${g}" style="margin-bottom:10px">← ${GER_HUBS[g][0]}</button>` : '') + body0();
+  const nav = [['g_fallas', 'Reportes y órdenes', cnt.rep + cnt.ots], ['g_pedidos', 'Pedidos y compras', cnt.pedidos + cnt.servicios + cnt.legacy], ['g_control', 'Planificación y control', cnt.planes], ['cuenta', 'Mi cuenta', 0]];
+  return mShell('Gerencia de Mantenimiento', nav, isU(v) ? v : (g || v), body, u);
 }
+
 
 /* ---------- Crear la orden de trabajo ---------- */
 let OTFOTO = '';
