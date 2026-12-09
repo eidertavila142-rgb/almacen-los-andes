@@ -1575,9 +1575,9 @@ function viewUser() {
   const u = cur();
   const nav = [['mail', 'Correos'], ['contact', 'Dudas del aplicativo'], ['tono', 'Tono de notificación']];
   const active = ui.uview.startsWith('folder') ? 'lib' : ui.uview;
-  const inMod = ['lib', 'ti', 'mant', 'sdoc', 'proj', 'reu'].includes(active);
+  const inMod = ['lib', 'ti', 'mant', 'sdoc', 'proj', 'reu', 'cps'].includes(active);
   const back = active === 'desk' ? '' : '<button class="btn sm" data-act="unav" data-v="desk">← Regresa al comienzo</button>';
-  const V = ui.uview.startsWith('folder') ? uFolder : ui.uview === 'contact' ? uContact : ui.uview === 'tono' ? uTono : ui.uview === 'mail' ? uMail : ui.uview === 'lib' ? uLib : ui.uview === 'ti' ? uTI : ui.uview === 'mant' ? uMant : ui.uview === 'sdoc' ? uSdoc : ui.uview === 'proj' ? uProjMod : ui.uview === 'reu' ? uReu : uDesk;
+  const V = ui.uview.startsWith('folder') ? uFolder : ui.uview === 'contact' ? uContact : ui.uview === 'tono' ? uTono : ui.uview === 'mail' ? uMail : ui.uview === 'lib' ? uLib : ui.uview === 'ti' ? uTI : ui.uview === 'mant' ? uMant : ui.uview === 'sdoc' ? uSdoc : ui.uview === 'proj' ? uProjMod : ui.uview === 'reu' ? uReu : ui.uview === 'cps' ? cpUser : uDesk;
   return `<div class="top"><div class="brand">${I.logo} <span>GilApp</span></div>
     ${back}${inMod ? '' : `<nav>${nav.map(([k, l]) => `<button data-act="unav" data-v="${k}" class="${active === k ? 'on' : ''}">${l}</button>`).join('')}</nav>`}
     <div class="right row"><span class="muted">${esc(dn(u))} · ${esc(u.dept) || 'Sin departamento'}</span><button class="btn sm" data-act="logout">Salir</button></div></div>
@@ -1950,7 +1950,7 @@ function uDesk() {
   const EXTRA = { super: ['Súper usuario', 'Descarga todas las estadísticas del sistema'], compradora: ['Compras de mantenimiento', 'Evalúa solicitudes de pedido y órdenes de trabajo'], aprobador: ['Aprobación de compras', 'Aprueba las compras y revisa órdenes de trabajo'], admin_users: ['Administrar usuarios', 'Crea usuarios, departamentos, cargos y gestiona contraseñas'], tk_crea: ['Fase 1 del proceso', 'Crea tus clientes y tickets de despacho'], tk_desp: ['Vamos a almacenar y a despachar', 'Almacén, salida para el cliente y producción'], tk_ver: ['Vamos a verificar', 'Verifica lo que despacho marcó'], tk_anal: ['Vamos a despachar', 'Choferes, salidas, direcciones y planillas'], tk_alm: ['Vamos a confirmar', 'Confirma la salida del almacén'], cobranza: ['Vamos a facturar', 'Tickets recibidos y pedidos de mantenimiento'], rrhh: ['Talento Humano', 'Asistencia y personal'] };
   const base = [['lib', 'Biblioteca GILACA', 'Documentos públicos, tuyos y de tu departamento', I.books], ['ti', 'Soporte técnico (TI)', 'Impresora, internet, tinta, papel y más', I.pc], ['mant', 'Solicitud de mantenimiento', 'Reporta una falla: escribe el lugar y qué ocurre', I.wrench], ['proj', 'Proyectos', 'Crea proyectos privados, invita a tu equipo, reparte tareas y fija reuniones', I.team], ['sdoc', 'Solicitar documentos', 'Pide a la biblioteca elaborar, actualizar o retirar un documento y sigue el proceso con tu equipo', I.globe], ['reu', 'Reuniones', 'Invita a tus compañeros, elige la fecha y confirma asistencia', SV_C], ['cps', 'Compras e insumos', 'Insumos, solicitudes de compra o servicio y programación de compras', I.team]];
   const o = OWN[r], mods = base.map(m => o && o[0] === m[0] ? [m[0], o[1], o[2], m[3], 1] : m);
-  if (EXTRA[r]) mods.push(['own', EXTRA[r][0], EXTRA[r][1], I.team, 1]);
+  if (r === 'compradora' || r === 'aprobador') { const i = mods.findIndex(m => m[0] === 'cps'); const T = r === 'compradora' ? ['Administrar Compras', 'Pedidos, órdenes, servicios, proveedores, insumos y programación de compras'] : ['Aprobación de compras', 'Aprueba las compras, programaciones y órdenes de trabajo que te envía Compras']; if (i >= 0) mods[i] = ['own', T[0], T[1], I.team, 1]; } else if (EXTRA[r]) mods.push(['own', EXTRA[r][0], EXTRA[r][1], I.team, 1]);
   if (r === 'admin') { const i = mods.findIndex(m => m[0] === 'sdoc'); if (i >= 0) mods[i] = ['sdoc', 'Administrar solicitudes de documentos', 'Aprueba o rechaza solicitudes y acompaña cada proceso con su equipo', I.globe, 1]; }
   return nBanner() + lrBanner() + `<h1>Inicio</h1><p class="sub">Elige un módulo.${roleOpts(cur()).length ? ' Tienes más de un rol: puedes cambiarlo manualmente desde «Mi cuenta».' : ''}</p><div class="folders">${mods.map(([k, t, s, ic, own]) => `<button class="folder" data-act="${own ? 'own' : 'unav'}" data-v="${k}">${ic}<b>${t}</b><span>${s}</span></button>`).join('')}</div>`;
 }
@@ -3762,7 +3762,7 @@ async function liveRefresh() {
   if (!u || (u.role === 'admin' && ui.view === 'subir')) return;
   const typing = /INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '');
   try { await chain; await loadAll(); if (FAILED.size) { save(); await chain; } notifyScan(); } catch (e) { return; }
-  const live = u.role === 'admin' ? ['resumen', 'msgs', 'docs', 'sdoc'].includes(ui.view) : u.role === 'user' ? (ui.uview.startsWith('folder') || ['desk', 'lib', 'ti', 'mant', 'mail', 'sdoc', 'proj', 'reu'].includes(ui.uview)) : !['cuenta', 'nuevo', 'razones'].includes(ui.view);
+  const live = u.role === 'admin' ? ['resumen', 'msgs', 'docs', 'sdoc'].includes(ui.view) : u.role === 'user' ? (ui.uview.startsWith('folder') || ['desk', 'lib', 'ti', 'mant', 'mail', 'sdoc', 'proj', 'reu', 'cps'].includes(ui.uview)) : !['cuenta', 'nuevo', 'razones'].includes(ui.view);
   if (!typing && live && !$('#modal').innerHTML) render();
 }
 function rtStart() {
@@ -4972,7 +4972,7 @@ document.addEventListener('keydown', e => { const t = e.target && e.target.close
 let NREAD = null, nGreet = false;
 const nKey = () => 'gilapp_nread_' + (ui.user || '');
 const NMOD = { mail: 'mail', doc: 'lib', msg: 'lib', sd: 'sdoc', sr: 'sdoc', sdg: 'sdoc', sdv: 'sdoc', sdm: 'sdoc', sdc: 'sdoc', sdd: 'sdoc', sdu: 'sdoc', pi: 'proj', pm: 'proj', ri: 'reu', rq: 'reu', rp: 'reu', rn: 'reu', rv: 'reu', du: 'own', pt: 'proj', ma: 'mant', mg: 'mant', mc: 'mant', mt: 'mant', cd: 'mant', tp: 'ti', tt: 'ti', ti: 'ti', tl: 'ti', tq: 'ti' };
-const MODN = { lib: 'Biblioteca', ti: 'Soporte técnico (TI)', mant: 'Mantenimiento', sdoc: 'Solicitar documentos', proj: 'Proyectos', reu: 'Reuniones', own: 'Tu panel de trabajo', mail: 'Correos' };
+const MODN = { lib: 'Biblioteca', ti: 'Soporte técnico (TI)', mant: 'Mantenimiento', sdoc: 'Solicitar documentos', proj: 'Proyectos', reu: 'Reuniones', cps: 'Compras e insumos', own: 'Tu panel de trabajo', mail: 'Correos' };
 const NCOD = { mt: 'mant', mg: 'mant', mc: 'mant', mq: 'mant', ma: 'mant', cd: 'mant', ti: 'ti', tp: 'ti', tt: 'ti', tq: 'ti', sd: 'sdoc', sr: 'sdoc', td: 'tk', tdv: 'tk', tn: 'tk', tf: 'tk', tc: 'tk', ta: 'tk', sa: 'tk', ic: 'tk', oq: 'tk', oc: 'tk' };
 const nCode = k => { const p = k.split('|')[0], c = p === 'tv' ? (cur().role === 'tk_ver' ? 'tk' : 'ti') : NCOD[p]; if (!c || !Array.isArray(S[c])) return ''; const rest = k.slice(p.length + 1), r = S[c].find(x => x.id && rest.indexOf(x.id) === 0); const x = r ? cod(r) : ''; return x === '…' ? '' : x; };
 const WORK = { admin_ti: ['ti', 'tl'], admin_mant: ['mt'], sup_auto: ['mt', 'mc'], sup_infra: ['mt', 'mc'], gerente_mant: ['mg'], admin_sdoc: ['sd', 'sdd'], admin: ['sd', 'msg'], tk_desp: ['td', 'tdv', 'sl'], tk_ver: ['tv'], tk_alm: ['ta'], tk_anal: ['tn', 'tf', 'oc'], tk_crea: ['sa', 'ic'], cobranza: ['tc', 'mq', 'oq'], rrhh: ['as'] };
@@ -4984,7 +4984,7 @@ function nTodoBar() {
   const t = nItems().filter(i => w.includes(i[0].split('|')[0])), n = t.length;
   m.insertAdjacentHTML('afterbegin', n ? `<div class="ntodo"><div class="ntn">${n}</div><div class="ntb"><div class="ntt"><span class="nplight"></span>${n === 1 ? 'Tienes 1 solicitud o gestión por atender' : 'Tienes ' + n + ' solicitudes o gestiones por atender'}</div><ul>${t.slice(0, 5).map(i => { const c = nCode(i[0]); return `<li>${c ? `<code>${c}</code> ` : ''}<b>${esc(i[1])}</b>${i[2] ? ` · ${esc(i[2])}` : ''}</li>`; }).join('')}</ul>${n > 5 ? `<div class="small">y ${n - 5} más en la bandeja…</div>` : ''}</div></div>` : '<div class="ntodo ok"><div class="ntn">✓</div><div class="ntb"><div class="ntt">Todo al día: no tienes solicitudes por atender</div></div></div>');
 }
-const nMod = k => { const p = k.split('|')[0]; if ((p === 'pm' || p === 'pi') && S.ped.some(x => x.id === k.split('|')[1])) return 'mant'; return p === 'tv' ? (cur().role === 'tk_ver' ? 'own' : 'ti') : (NMOD[p] || 'own'); };
+const nMod = k => { const p = k.split('|')[0]; if ((p === 'pm' || p === 'pi') && S.ped.some(x => x.id === k.split('|')[1])) return 'mant'; if (p === 'cp') return ['compradora', 'aprobador'].includes(cur().role) ? 'own' : 'cps'; return p === 'tv' ? (cur().role === 'tk_ver' ? 'own' : 'ti') : (NMOD[p] || 'own'); };
 const nSave = () => { try { localStorage.setItem(nKey(), JSON.stringify([...NREAD].slice(-1000))); } catch (e) { } };
 function nLoad() {
   if (NREAD) return NREAD;
@@ -5049,8 +5049,8 @@ Object.assign(ACT, {
 });
 /* ============ Diseño nuevo de avisos: cinta rotativa en el inicio + buzón por módulos ============ */
 (() => { const st = document.createElement('style'); st.textContent = '.ncin{position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 10px 8px 16px;margin-bottom:18px;box-shadow:var(--shadow);overflow:hidden}.ncin:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--brand-red)}.ncin .npimg{width:40px;height:40px;border-radius:50%;animation:npwig 2.6s ease-in-out infinite}.ncn{min-width:28px;height:28px;border-radius:14px;background:var(--brand-red);color:#fff;font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0 8px;animation:npblink 1.2s ease-in-out infinite}.ncx{flex:1;min-width:200px;display:flex;align-items:center;gap:10px;text-align:left;background:none;border:0;color:var(--text);cursor:pointer;padding:4px 6px;border-radius:10px;min-height:44px;font:inherit}.ncx:hover{background:var(--accent-weak,rgba(0,0,0,.06))}.nct{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nbc{width:34px;height:34px;border-radius:9px;color:#fff;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:none}.ncp{font-size:12px;color:var(--muted)}.ncarr{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font-size:18px;line-height:1}.nbx{border:1px solid var(--line);border-left-width:5px;border-radius:12px;margin-bottom:10px;overflow:hidden;background:var(--surface)}.nbx summary{display:flex;align-items:center;gap:10px;padding:8px 12px;cursor:pointer;list-style:none;min-height:48px}.nbx summary::-webkit-details-marker{display:none}.nbx summary b{flex:1}.nbr{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border:0;border-top:1px solid var(--line);background:none;color:var(--text);cursor:pointer;font:inherit}.nbr:hover{background:var(--accent-weak,rgba(0,0,0,.05))}.nbt{flex:1;min-width:0}.nbo{font-size:12px;font-weight:600;color:var(--brand-red);white-space:nowrap}@media (prefers-reduced-motion:reduce){.ncin .npimg,.ncn{animation:none}}'; document.head.appendChild(st); })();
-const NMC = { lib: '#1f7a52', ti: '#1f66b3', mant: '#a85f00', sdoc: '#6d3fc0', proj: '#b03a6d', reu: '#0e8f8a', own: '#c8241b', mail: '#55607a' };
-const NMI = { lib: 'BI', ti: 'TI', mant: 'MT', sdoc: 'SD', proj: 'PR', reu: 'RE', own: 'MI', mail: 'CO' };
+const NMC = { lib: '#1f7a52', ti: '#1f66b3', mant: '#a85f00', sdoc: '#6d3fc0', proj: '#b03a6d', reu: '#0e8f8a', cps: '#7a5a1f', own: '#c8241b', mail: '#55607a' };
+const NMI = { lib: 'BI', ti: 'TI', mant: 'MT', sdoc: 'SD', proj: 'PR', reu: 'RE', cps: 'CO', own: 'MI', mail: 'CO' };
 let NBI = 0;
 function nCintaInner() {
   const un = nUnread(); if (!un.length) return '';
@@ -5063,7 +5063,7 @@ if (!window._ncT) window._ncT = setInterval(() => { const e = $('#ncin'); if (!e
 function nBuzon() {
   const un = nUnread(); if (!un.length) return '<div class="empty">Estás al día: no tienes avisos nuevos.</div>';
   const by = {}; un.forEach(i => { (by[i.m] = by[i.m] || []).push(i); });
-  const ks = ['own', 'ti', 'mant', 'lib', 'sdoc', 'proj', 'reu', 'mail'].filter(k => by[k]);
+  const ks = ['own', 'ti', 'mant', 'lib', 'sdoc', 'proj', 'reu', 'cps', 'mail'].filter(k => by[k]);
   return `<div class="small" style="margin-bottom:10px">${un.length} sin leer en ${ks.length} ${ks.length === 1 ? 'módulo' : 'módulos'}</div>` + ks.map(k => `<details class="nbx" open style="border-left-color:${NMC[k]}"><summary><span class="nbc" style="background:${NMC[k]}">${NMI[k]}</span><b>${MODN[k]}</b><span class="nbadge">${by[k].length}</span><button type="button" class="btn sm" data-act="nreadm" data-m="${k}">Leer</button></summary>${by[k].map(i => `<button type="button" class="nbr" data-act="nbopen" data-k="${esc(i.k)}" data-m="${i.m}"><span class="nbt">${i.c ? `<code>${i.c}</code> ` : ''}<b>${esc(i.t)}</b>${i.b ? `<div class="small">${esc(i.b)}</div>` : ''}</span><span class="nbo">Abrir →</span></button>`).join('')}</details>`).join('');
 }
 Object.assign(ACT, {
