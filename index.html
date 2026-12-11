@@ -808,6 +808,136 @@ html:has(#app.gw.light),body:has(#app.gw.light){background:#eaf1f8}
 }
 .pj .sd-form label{display:flex;flex-direction:column}
 
+/* ===== Control de Calidad (Calidad e Higiene) ===== */
+.cq-hero{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.cq-hero h1{margin:0}
+.cq-emg{background:#b3120b!important;border-color:#b3120b!important;color:#fff!important;font-weight:800;letter-spacing:.3px;box-shadow:0 0 0 0 rgba(226,58,46,.6);animation:cqpulse 2.2s infinite}
+@keyframes cqpulse{0%{box-shadow:0 0 0 0 rgba(226,58,46,.55)}70%{box-shadow:0 0 0 14px rgba(226,58,46,0)}100%{box-shadow:0 0 0 0 rgba(226,58,46,0)}}
+.cq-ic{width:44px;height:44px;border-radius:12px;background:var(--accent-weak);color:var(--accent);display:flex;align-items:center;justify-content:center;margin:0 auto 8px}
+.cq-ic svg{width:26px;height:26px}
+.cq-bdg{position:absolute;top:10px;right:10px;background:var(--brand-red);color:#fff;border-radius:999px;min-width:22px;height:22px;padding:0 6px;font:700 12px/22px system-ui,sans-serif;text-align:center}
+.cq-bdg.g{background:var(--muted)}
+.cq-alert-b{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--danger-weak);border:2px solid var(--danger);color:var(--danger);border-radius:12px;padding:12px 16px;margin-bottom:14px;font-weight:600}
+.cq-rec{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.cq-rec .cq-m{min-width:0;flex:1 1 260px}
+.cq-rec .cq-a{display:flex;gap:6px;flex-wrap:wrap}
+.cq-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.cq-f label{display:block}
+.cq-f input,.cq-f select,.cq-f textarea{width:100%;margin-top:3px;padding:8px 9px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text)}
+.cq-f input:disabled,.cq-f select:disabled,.cq-f textarea:disabled{opacity:.75;background:var(--bg)}
+/* grid de inspección */
+.cq-gw{overflow:auto;max-height:68vh;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table.cq-g{border-collapse:separate;border-spacing:0;font-size:12px;min-width:max-content}
+.cq-g th,.cq-g td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:0;text-align:center;background:var(--surface)}
+.cq-g thead th{position:sticky;top:0;z-index:3;background:var(--bg);height:132px;vertical-align:bottom}
+.cq-g thead th.s{height:auto;vertical-align:middle;padding:6px}
+.cq-g thead th span{display:block;writing-mode:vertical-rl;transform:rotate(180deg);padding:6px 3px;font-weight:600;font-size:11.5px;white-space:nowrap;margin:0 auto}
+.cq-g .c0{position:sticky;left:0;z-index:2;min-width:34px;font-weight:700;background:var(--bg)}
+.cq-g thead .c0{z-index:4}
+.cq-g td input{width:100%;border:0;background:transparent;padding:6px 4px;font-size:12px;min-width:86px;color:var(--text)}
+.cq-g td.l input{min-width:64px}
+.cq-x{width:38px;min-width:38px;height:36px;border:0;background:transparent;cursor:pointer;font-weight:800;color:#fff;font-size:14px}
+.cq-x.on{background:var(--brand-red)}
+.cq-x:disabled{cursor:default}
+.cq-g tfoot td{position:sticky;bottom:0;background:var(--bg);font-weight:700;padding:6px 2px;z-index:2}
+.cq-g tfoot tr+tr td{bottom:30px}
+.cq-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.cq-sum div{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--brand-red);border-radius:10px;padding:10px 12px}
+.cq-sum b{display:block;font-size:22px}
+.cq-sum span{font-size:12px;color:var(--muted)}
+/* temperaturas */
+.cq-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.cq-tabs button{padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:600;font-size:13px}
+.cq-tabs button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+.cq-tabs button i{font-style:normal;margin-left:6px;background:var(--brand-red);color:#fff;border-radius:999px;padding:0 6px;font-size:11px}
+.cq-par{display:grid;grid-template-columns:minmax(150px,1.4fr) minmax(110px,.8fr) repeat(3,minmax(70px,.7fr));gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.cq-par.h{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.4px;border-bottom:2px solid var(--line)}
+.cq-par input{width:100%;padding:9px 6px;border:2px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);text-align:center;font-weight:700}
+.cq-par input.ok{border-color:var(--ok);background:var(--ok-weak)}
+.cq-par input.warn{border-color:#e0a100;background:var(--warn-weak)}
+.cq-par input.bad{border-color:var(--danger);background:var(--danger-weak);color:var(--danger)}
+.cq-par .rg{font-size:12px;color:var(--muted)}
+.cq-grp{font-weight:800;margin:16px 0 2px;color:var(--accent)}
+@media(max-width:700px){.cq-par{grid-template-columns:1fr 1fr 1fr;row-gap:4px}.cq-par>.nm{grid-column:1/4;font-weight:700}.cq-par>.rg{grid-column:1/4;margin-top:-4px}.cq-par.h{display:none}}
+.cq-res{border-collapse:collapse;font-size:12px;min-width:860px;width:100%}
+.cq-res th,.cq-res td{border:1px solid var(--line);padding:5px 6px;text-align:center}
+.cq-res th{background:var(--bg)}
+.cq-res td.bad{background:var(--danger-weak);color:var(--danger);font-weight:700}
+.cq-res td.warn{background:var(--warn-weak)}
+.cq-res td.nm{text-align:left;min-width:170px}
+.cq-res input{width:100%;min-width:120px;border:1px solid var(--line);border-radius:6px;padding:4px 6px;background:var(--surface);color:var(--text)}
+/* BPM */
+.cq-it{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--surface)}
+.cq-it.nc{border-color:var(--danger);background:var(--danger-weak)}
+.cq-it.c{border-color:var(--ok)}
+.cq-seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cq-seg button{padding:8px 14px;border:0;background:var(--surface);font-weight:700;border-right:1px solid var(--line);min-width:52px}
+.cq-seg button:last-child{border-right:0}
+.cq-seg button.on.C{background:var(--ok);color:#fff}
+.cq-seg button.on.NC{background:var(--danger);color:#fff}
+.cq-seg button.on.NA{background:var(--muted);color:#fff}
+.cq-seg button.on.B{background:#2e9e6b;color:#fff}
+.cq-seg button.on.M{background:#e0a100;color:#fff}
+.cq-seg button.on.A{background:var(--danger);color:#fff}
+.cq-it textarea{width:100%;margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text)}
+/* firmas */
+.cq-sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px}
+.cq-sb{border:1px dashed var(--muted);border-radius:12px;padding:12px 14px;min-height:150px;display:flex;flex-direction:column;gap:6px;background:var(--surface)}
+.cq-sb h4{margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+.cq-sb img{height:56px;max-width:220px;background:#fff;border-radius:6px;padding:2px;align-self:flex-start;border:1px solid var(--line)}
+.cq-sb .ln{border-top:1px solid var(--text);margin-top:auto;padding-top:4px;font-size:12px}
+/* reportes */
+.cq-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.cq-pk{border:2px solid var(--line);border-radius:12px;padding:14px;background:var(--surface);text-align:left;cursor:pointer}
+.cq-pk.on{border-color:var(--accent);background:var(--accent-weak)}
+.cq-pk b{display:block;margin-bottom:4px}
+.cq-chk{display:flex;gap:8px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:8px;margin:4px 0;font-size:13px;color:var(--text);background:var(--surface)}
+.cq-chk input{width:auto;margin:0}
+.cq-paper{background:#fff;color:#1a2230;border-radius:12px;padding:26px 28px;box-shadow:var(--shadow);max-width:980px;margin:12px auto;border:1px solid #d9dde3}
+.cq-paper h2{margin:22px 0 8px;color:#b3120b;border-bottom:2px solid #b3120b;padding-bottom:4px;font-size:18px}
+.cq-paper h3{margin:14px 0 6px;font-size:15px;color:#1a2230}
+.cq-paper p{line-height:1.55;margin:6px 0}
+.cq-paper ul{margin:6px 0 6px 20px;line-height:1.5}
+.cq-paper img{max-width:100%;height:auto;border:1px solid #e3e6eb;border-radius:8px;margin:8px 0}
+.cq-paper table{border-collapse:collapse;font-size:12px;width:100%;margin:8px 0}
+.cq-paper th,.cq-paper td{border:1px solid #cfd4db;padding:4px 6px;text-align:left}
+.cq-paper th{background:#f1f3f6}
+.cq-paper .tw2{overflow-x:auto}
+.cq-paper .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.cq-paper .kpi div{border:1px solid #d9dde3;border-top:3px solid #b3120b;border-radius:8px;padding:8px 10px;background:#fafbfc}
+.cq-paper .kpi b{display:block;font-size:20px}
+.cq-paper .kpi span{font-size:11.5px;color:#667085}
+.cq-paper .sg{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:26px}
+.cq-paper .sg div{border-top:1px solid #1a2230;padding-top:6px;font-size:12.5px;min-height:92px}
+.cq-paper .sg img{height:50px;border:0;margin:0 0 4px}
+.cq-paper .tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.cq-paper .tag.r{background:#fdecea;color:#b42318}.cq-paper .tag.a{background:#fff4d6;color:#9a6700}.cq-paper .tag.v{background:#e6f4ec;color:#067647}
+@media(max-width:640px){.cq-paper{padding:16px 14px}.cq-paper .sg{grid-template-columns:1fr}}
+/* widget y alarma */
+#cqw{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:49;display:flex;flex-direction:column;gap:8px;align-items:flex-start;max-width:min(92vw,330px)}
+#cqw .cq-fab{background:#b3120b;color:#fff;border:2px solid #fff;border-radius:999px;padding:12px 18px;font-weight:800;font-size:14px;letter-spacing:.4px;box-shadow:0 6px 18px rgba(179,18,11,.55);animation:cqpulse 2.2s infinite;min-height:48px}
+#cqw .cq-pill{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:700;font-size:13px;box-shadow:var(--shadow);color:var(--text)}
+#cqw .cq-pill.hot{background:#b3120b;border-color:#fff;color:#fff}
+#cqw .cq-st{background:var(--surface);border:2px solid var(--danger);border-radius:12px;padding:10px 12px;font-size:12.5px;box-shadow:var(--shadow);color:var(--text)}
+#cqw .cq-st b{color:var(--danger)}
+#cqa{position:fixed;inset:0;z-index:240;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(120,0,0,.92);animation:cqflash 1s steps(2,end) infinite;overflow-y:auto}
+@keyframes cqflash{0%{background:rgba(120,0,0,.94)}100%{background:rgba(200,20,10,.94)}}
+#cqa .box{background:#fff;color:#1a2230;border-radius:18px;max-width:560px;width:100%;padding:22px;border:5px solid #b3120b;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#cqa h1{margin:0 0 4px;color:#b3120b;font-size:28px;letter-spacing:.5px}
+#cqa .al{border:2px solid #b3120b;background:#fff4f3;border-radius:12px;padding:12px;margin:10px 0}
+#cqa .al b{font-size:17px}
+#cqa .btn{min-height:52px;font-size:16px;font-weight:800;width:100%;margin-top:8px}
+#cqa .btn.go{background:#b3120b;border-color:#b3120b;color:#fff}
+#cqa .snd{background:#fff4d6;border:1px solid #e0a100;border-radius:8px;padding:8px 10px;font-size:13px;margin-top:8px}
+#cqa.bar{inset:0 0 auto 0;display:block;padding:0;background:#b3120b;animation:none;overflow:visible}
+#cqa.bar .in{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:#fff;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px}
+#cqa.bar .in b{font-size:14px}
+#cqa.bar .btn{width:auto;min-height:38px;margin:0;font-size:13px;background:#fff;color:#b3120b;border-color:#fff}
+body.cq-bar #app{padding-top:48px}
+body.cq-alert .overlay{z-index:260}
+body.cq-alert #toast{z-index:300}
+@media(prefers-reduced-motion:reduce){#cqa,.cq-emg,#cqw .cq-fab{animation:none}}
+
 </style>
 </head>
 <body>
@@ -853,7 +983,7 @@ const idleReset = () => { clearTimeout(idleT); idleT = setTimeout(() => { if (!u
 window.addEventListener('beforeunload', e => { if (FAILED.size) { e.preventDefault(); e.returnValue = ''; } });
 const EMAIL = n => 'almacen.' + String(n).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '.').replace(/^\.+|\.+$/g, '') + '@gmail.com';
 const TICAT_FIX = ['Soporte técnico', 'Falla de equipo', 'Sistema', 'Conexiones', 'Implementos'].map(n => ({ id: 'cat-' + n, n, reg: n }));
-let S = { users: [], choferes: [], dirs: [], clientes: [], depts: [], cargos: [], ticat: TICAT_FIX.slice(), docs: [], fixed: [], logs: [], msgs: [], mails: [], docinfo: [], ti: [], mant: [], ped: [], plan: [], tk: [], viajes: [], stock: [], mstock: [], tstock: [], reu: [], reur: [], reusala: [], sdoc: [], sdcom: [], sdresp: [], proj: [], ptask: [], tkdir: [], tkpay: [], tkprice: [], tkrate: [], asis: [], asisrh: [], fin: [], firmas: [], sdeleg: [], prov: [], pcp: [], scom: [], insu: [], lockdown: false };
+let S = { users: [], choferes: [], dirs: [], clientes: [], depts: [], cargos: [], ticat: TICAT_FIX.slice(), docs: [], fixed: [], logs: [], msgs: [], mails: [], docinfo: [], ti: [], mant: [], ped: [], plan: [], tk: [], viajes: [], stock: [], mstock: [], tstock: [], reu: [], reur: [], reusala: [], sdoc: [], sdcom: [], sdresp: [], proj: [], ptask: [], tkdir: [], tkpay: [], tkprice: [], tkrate: [], asis: [], asisrh: [], fin: [], firmas: [], sdeleg: [], prov: [], pcp: [], scom: [], insu: [], calq: [], calt: [], calb: [], calqj: [], calalm: [], calrep: [], lockdown: false };
 let SNAP = {};
 let TEMA = {}, TEMA_L = {}, SND = {}, SND_L = {};
 let FAILED = new Map(), FAILMSG = '';
@@ -872,7 +1002,7 @@ const mkCargo = f => { const c = f.cargo.value.trim().replace(/\s+/g, ' '); if (
 const cod = r => r.num ? String(r.num).padStart(3, '0') : (r.no || r.code || '…');
 const NUMK = ['ti', 'mant', 'sdoc', 'tk', 'proj', 'ped'];
 const isSD = u => !!u && (u.role === 'admin_sdoc' || u.role === 'admin');
-const COLL = { choferes: () => S.choferes, dirs: () => S.dirs, clientes: () => S.clientes, docs: () => S.docs, fixed: () => S.fixed, logs: () => S.logs, msgs: () => S.msgs, mails: () => S.mails, docinfo: () => S.docinfo, ti: () => S.ti, mant: () => S.mant, ped: () => S.ped, prov: () => S.prov, pcp: () => S.pcp, scom: () => S.scom, insu: () => S.insu, plan: () => S.plan, depts: () => S.depts.map(n => ({ id: n, n })), cargos: () => S.cargos.map(n => ({ id: n, n })), ticat: () => [], tk: () => S.tk, viajes: () => S.viajes, stock: () => S.stock, mstock: () => S.mstock, tstock: () => S.tstock, reu: () => S.reu, reur: () => S.reur, reusala: () => S.reusala, sdoc: () => S.sdoc, sdcom: () => S.sdcom, sdresp: () => S.sdresp, proj: () => S.proj, ptask: () => S.ptask, tkdir: () => S.tkdir, tkpay: () => S.tkpay, tkprice: () => S.tkprice, tkrate: () => S.tkrate, asis: () => S.asis, asisrh: () => S.asisrh, fin: () => S.fin, firmas: () => S.firmas, sdeleg: () => S.sdeleg, ucargo: () => S.users.filter(u => u.cargo).map(u => ({ id: u.id, cargo: u.cargo })) };
+const COLL = { choferes: () => S.choferes, dirs: () => S.dirs, clientes: () => S.clientes, docs: () => S.docs, fixed: () => S.fixed, logs: () => S.logs, msgs: () => S.msgs, mails: () => S.mails, docinfo: () => S.docinfo, ti: () => S.ti, mant: () => S.mant, ped: () => S.ped, prov: () => S.prov, pcp: () => S.pcp, scom: () => S.scom, insu: () => S.insu, plan: () => S.plan, depts: () => S.depts.map(n => ({ id: n, n })), cargos: () => S.cargos.map(n => ({ id: n, n })), ticat: () => [], tk: () => S.tk, viajes: () => S.viajes, stock: () => S.stock, mstock: () => S.mstock, tstock: () => S.tstock, reu: () => S.reu, reur: () => S.reur, reusala: () => S.reusala, sdoc: () => S.sdoc, sdcom: () => S.sdcom, sdresp: () => S.sdresp, proj: () => S.proj, ptask: () => S.ptask, tkdir: () => S.tkdir, tkpay: () => S.tkpay, tkprice: () => S.tkprice, tkrate: () => S.tkrate, asis: () => S.asis, asisrh: () => S.asisrh, fin: () => S.fin, firmas: () => S.firmas, sdeleg: () => S.sdeleg, calq: () => S.calq, calt: () => S.calt, calb: () => S.calb, calqj: () => S.calqj, calalm: () => S.calalm, calrep: () => S.calrep, ucargo: () => S.users.filter(u => u.cargo).map(u => ({ id: u.id, cargo: u.cargo })) };
 function snapNow() {
   const m = {};
   for (const c in COLL) for (const x of COLL[c]()) m[c + '|' + x.id] = JSON.stringify(x);
@@ -943,7 +1073,7 @@ async function loadAll() {
   const MYID = ui.user || (((await SB.auth.getSession()).data.session || { user: {} }).user || {}).id;
   const [p, it] = await Promise.all([SB.from('profiles').select('*'), itemsAll()]);
   if (p.error || it.error) throw (p.error || it.error);
-  S = { users: p.data.map(r => { const ex = Array.isArray(r.extra_roles) ? r.extra_roles : [], ar = (r.id === MYID && r.active_role && r.active_role !== r.role && ex.some(e => e.role === r.active_role && (!e.until || e.until >= todayYmd()))) ? r.active_role : r.role; return { id: r.id, name: r.name, dept: r.dept, role: ar, ...(ar !== r.role ? { role0: r.role } : {}), extra: ex, download: r.download, full: r.full_name || '', cargo: '' }; }), choferes: [], dirs: [], clientes: [], depts: [], cargos: [], ticat: TICAT_FIX.slice(), docs: [], fixed: [], logs: [], msgs: [], mails: [], docinfo: [], ti: [], mant: [], ped: [], plan: [], tk: [], viajes: [], stock: [], mstock: [], tstock: [], reu: [], reur: [], reusala: [], sdoc: [], sdcom: [], sdresp: [], proj: [], ptask: [], tkdir: [], tkpay: [], tkprice: [], tkrate: [], asis: [], asisrh: [], fin: [], firmas: [], sdeleg: [], prov: [], pcp: [], scom: [], insu: [], lockdown: false };
+  S = { users: p.data.map(r => { const ex = Array.isArray(r.extra_roles) ? r.extra_roles : [], ar = (r.id === MYID && r.active_role && r.active_role !== r.role && ex.some(e => e.role === r.active_role && (!e.until || e.until >= todayYmd()))) ? r.active_role : r.role; return { id: r.id, name: r.name, dept: r.dept, role: ar, ...(ar !== r.role ? { role0: r.role } : {}), extra: ex, download: r.download, full: r.full_name || '', cargo: '' }; }), choferes: [], dirs: [], clientes: [], depts: [], cargos: [], ticat: TICAT_FIX.slice(), docs: [], fixed: [], logs: [], msgs: [], mails: [], docinfo: [], ti: [], mant: [], ped: [], plan: [], tk: [], viajes: [], stock: [], mstock: [], tstock: [], reu: [], reur: [], reusala: [], sdoc: [], sdcom: [], sdresp: [], proj: [], ptask: [], tkdir: [], tkpay: [], tkprice: [], tkrate: [], asis: [], asisrh: [], fin: [], firmas: [], sdeleg: [], prov: [], pcp: [], scom: [], insu: [], calq: [], calt: [], calb: [], calqj: [], calalm: [], calrep: [], lockdown: false };
   const UC = {}; for (const r of it.data) { if (r.coll === 'depts') S.depts.push(r.data.n); else if (r.coll === 'cargos') S.cargos.push(r.data.n); else if (r.coll === 'ucargo') UC[r.id] = r.data.cargo; else if (r.coll === 'settings') S.lockdown = !!r.data.v; else if (r.coll === 'tema') { if (String(r.id).indexOf('snd_') === 0) { const k = String(r.id).slice(4); if (!SND_L[k] && r.data && ['vaca', 'cencerro', 'campana', 'timbre', 'none'].includes(r.data.s)) SND[k] = r.data.s; } else if (!TEMA_L[r.id]) TEMA[r.id] = r.data && r.data.m === 'light' ? 'light' : 'dark'; } else if (r.coll === 'ticat') { /* categorías ahora fijas: se ignoran las guardadas antes */ } else if (S[r.coll]) S[r.coll].push(r.data); }
   S.users.forEach(u => { u.cargo = UC[u.id] || ''; });
   SNAP = snapNow();
@@ -1575,9 +1705,9 @@ function viewUser() {
   const u = cur();
   const nav = [['mail', 'Correos'], ['contact', 'Dudas del aplicativo'], ['tono', 'Tono de notificación']];
   const active = ui.uview.startsWith('folder') ? 'lib' : ui.uview;
-  const inMod = ['lib', 'ti', 'mant', 'sdoc', 'proj', 'reu', 'cps'].includes(active);
+  const inMod = ['lib', 'ti', 'mant', 'sdoc', 'proj', 'reu', 'cps', 'cal'].includes(active);
   const back = active === 'desk' ? '' : '<button class="btn sm" data-act="unav" data-v="desk">← Regresa al comienzo</button>';
-  const V = ui.uview.startsWith('folder') ? uFolder : ui.uview === 'contact' ? uContact : ui.uview === 'tono' ? uTono : ui.uview === 'mail' ? uMail : ui.uview === 'lib' ? uLib : ui.uview === 'ti' ? uTI : ui.uview === 'mant' ? uMant : ui.uview === 'sdoc' ? uSdoc : ui.uview === 'proj' ? uProjMod : ui.uview === 'reu' ? uReu : ui.uview === 'cps' ? cpUser : uDesk;
+  const V = ui.uview.startsWith('folder') ? uFolder : ui.uview === 'contact' ? uContact : ui.uview === 'tono' ? uTono : ui.uview === 'mail' ? uMail : ui.uview === 'lib' ? uLib : ui.uview === 'ti' ? uTI : ui.uview === 'mant' ? uMant : ui.uview === 'sdoc' ? uSdoc : ui.uview === 'proj' ? uProjMod : ui.uview === 'reu' ? uReu : ui.uview === 'cps' ? cpUser : ui.uview === 'cal' ? uCal : uDesk;
   return `<div class="top"><div class="brand">${I.logo} <span>GilApp</span></div>
     ${back}${inMod ? '' : `<nav>${nav.map(([k, l]) => `<button data-act="unav" data-v="${k}" class="${active === k ? 'on' : ''}">${l}</button>`).join('')}</nav>`}
     <div class="right row"><span class="muted">${esc(dn(u))} · ${esc(u.dept) || 'Sin departamento'}</span><button class="btn sm" data-act="logout">Salir</button></div></div>
@@ -1950,6 +2080,7 @@ function uDesk() {
   const EXTRA = { super: ['Súper usuario', 'Descarga todas las estadísticas del sistema'], compradora: ['Compras de mantenimiento', 'Evalúa solicitudes de pedido y órdenes de trabajo'], aprobador: ['Aprobación de compras', 'Aprueba las compras y revisa órdenes de trabajo'], admin_users: ['Administrar usuarios', 'Crea usuarios, departamentos, cargos y gestiona contraseñas'], tk_crea: ['Fase 1 del proceso', 'Crea tus clientes y tickets de despacho'], tk_desp: ['Vamos a almacenar y a despachar', 'Almacén, salida para el cliente y producción'], tk_ver: ['Vamos a verificar', 'Verifica lo que despacho marcó'], tk_anal: ['Vamos a despachar', 'Choferes, salidas, direcciones y planillas'], tk_alm: ['Vamos a confirmar', 'Confirma la salida del almacén'], cobranza: ['Vamos a facturar', 'Tickets recibidos y pedidos de mantenimiento'], rrhh: ['Talento Humano', 'Asistencia y personal'] };
   const base = [['lib', 'Biblioteca GILACA', 'Documentos públicos, tuyos y de tu departamento', I.books], ['ti', 'Soporte técnico (TI)', 'Impresora, internet, tinta, papel y más', I.pc], ['mant', 'Solicitud de mantenimiento', 'Reporta una falla: escribe el lugar y qué ocurre', I.wrench], ['proj', 'Proyectos', 'Crea proyectos privados, invita a tu equipo, reparte tareas y fija reuniones', I.team], ['sdoc', 'Solicitar documentos', 'Pide a la biblioteca elaborar, actualizar o retirar un documento y sigue el proceso con tu equipo', I.globe], ['reu', 'Reuniones', 'Invita a tus compañeros, elige la fecha y confirma asistencia', SV_C], ['cps', 'Compras e insumos', 'Insumos, solicitudes de compra o servicio y programación de compras', I.team]];
   const o = OWN[r], mods = base.map(m => o && o[0] === m[0] ? [m[0], o[1], o[2], m[3], 1] : m);
+  if (esCal(u)) mods.push(['cal', 'CONTROL DE CALIDAD', 'Inspecciones, temperaturas, BPM, quejas de clientes, reportes y emergencia de cava', CQI.rep]);
   if (r === 'compradora' || r === 'aprobador') { const i = mods.findIndex(m => m[0] === 'cps'); const T = r === 'compradora' ? ['Administrar Compras', 'Pedidos, órdenes, servicios, proveedores, insumos y programación de compras'] : ['Aprobación de compras', 'Aprueba las compras, programaciones y órdenes de trabajo que te envía Compras']; if (i >= 0) mods[i] = ['own', T[0], T[1], I.team, 1]; } else if (EXTRA[r]) mods.push(['own', EXTRA[r][0], EXTRA[r][1], I.team, 1]);
   if (r === 'admin') { const i = mods.findIndex(m => m[0] === 'sdoc'); if (i >= 0) mods[i] = ['sdoc', 'Administrar solicitudes de documentos', 'Aprueba o rechaza solicitudes y acompaña cada proceso con su equipo', I.globe, 1]; }
   return nBanner() + lrBanner() + `<h1>Inicio</h1><p class="sub">Elige un módulo.${roleOpts(cur()).length ? ' Tienes más de un rol: puedes cambiarlo manualmente desde «Mi cuenta».' : ''}</p><div class="folders">${mods.map(([k, t, s, ic, own]) => `<button class="folder" data-act="${own ? 'own' : 'unav'}" data-v="${k}">${ic}<b>${t}</b><span>${s}</span></button>`).join('')}</div>`;
@@ -2009,7 +2140,7 @@ const rgrid = (rs, empty) => rs.length ? `<div style="display:grid;grid-template
 const pgrid = (rs, mode, empty) => rs.length ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px">${rs.map(r => pcard(r, mode)).join('')}</div>` : `<div class="tw"><div class="empty">${empty}</div></div>`;
 const isU = v => String(v).startsWith('u:');
 const ukey = () => (ui.uview || 'lib').startsWith('folder') ? 'lib' : (ui.uview || 'lib');
-const uBody = () => { const uv = ui.uview || 'lib'; return (uv.startsWith('folder') ? uFolder : uv === 'contact' ? uContact : uv === 'mail' ? uMail : uv === 'ti' ? uTI : uv === 'mant' ? uMant : uv === 'sdoc' ? uSdoc : uv === 'proj' ? uProjMod : uv === 'reu' ? uReu : uv === 'cps' ? cpUser : uLib)(); };
+const uBody = () => { const uv = ui.uview || 'lib'; return (uv.startsWith('folder') ? uFolder : uv === 'contact' ? uContact : uv === 'mail' ? uMail : uv === 'ti' ? uTI : uv === 'mant' ? uMant : uv === 'sdoc' ? uSdoc : uv === 'proj' ? uProjMod : uv === 'reu' ? uReu : uv === 'cps' ? cpUser : uv === 'cal' ? uCal : uLib)(); };
 const UG = u => { const bib = ['Biblioteca', [['lib', 'Biblioteca GILACA'], ['mail', 'Correos'], ['proj', 'Proyectos'], ['reu', 'Reuniones'], ['sdoc', 'Solicitar documentos'], ['cps', 'Compras e insumos'], ['contact', 'Dudas del aplicativo']]]; const maG = ['Reportes de fallas', [['mant', 'Mis reportes de fallas']]], tiG = ['Soporte técnico (TI)', [['ti', 'Mis solicitudes a TI']]]; return ['rrhh', 'tk_anal'].includes(u.role) ? [bib, tiG, maG] : [bib, u.role === 'admin_ti' ? maG : tiG]; };
 const rolOf = r => RL[(S.users.find(x => x.id === r.uid) || {}).role] || '';
 function mShell(brand, nav, v, body, u) {
@@ -2404,7 +2535,7 @@ const fp = ts => { const x = new Date(ts), p = n => String(n).padStart(2, '0'); 
 /* Lo que Leovanny ya marcó pero Yorgely aún no descuenta (queda "en el aire") */
 const stReserved = pid => S.tk.filter(r => ['salida', 'confirmado', 'encamino', 'planilla'].includes(r.state)).reduce((a, r) => a + (r.items || []).filter(x => x.pid === pid).reduce((b, x) => b + (+x.out || 0), 0), 0);
 const TKN = {
-  tk_crea: [['inicio', 'Inicio'], ['mis', 'Mis tickets'], ['act', 'Tickets activos'], ['pend', 'Tickets pendientes'], ['nuevo', 'Nuevo ticket'], ['cli', 'Clientes'], ['alm', 'Almacén'], ['stats', 'Estadísticas'], ['cuenta', 'Mi cuenta']],
+  tk_crea: [['inicio', 'Inicio'], ['mis', 'Mis tickets'], ['act', 'Tickets activos'], ['pend', 'Tickets pendientes'], ['nuevo', 'Nuevo ticket'], ['cli', 'Clientes'], ['quej', 'Quejas de clientes'], ['alm', 'Almacén'], ['stats', 'Estadísticas'], ['cuenta', 'Mi cuenta']],
   tk_desp: [['bandeja', 'Bandeja de despacho'], ['por', 'Por despachar'], ['rap', 'Despacho rápido'], ['dev', 'Ticket devuelto'], ['hec', 'Con salida marcada'], ['rep', 'Repertorio de tickets'], ['alm', 'Almacén'], ['cuenta', 'Mi cuenta']],
   tk_ver: [['bandeja', 'Bandeja de verificación'], ['por', 'Por verificar'], ['rap', 'Despacho rápido'], ['hec', 'Enviados a Eva'], ['cuenta', 'Mi cuenta']],
   tk_alm: [['bandeja', 'Salidas'], ['por', 'Por dar salida'], ['cob', 'Por enviar a facturación'], ['hec', 'Historial'], ['alm', 'Almacén'], ['stats', 'Estadísticas'], ['cuenta', 'Mi cuenta']],
@@ -2485,10 +2616,11 @@ function vTkNew() {
 function viewTK() {
   const u = cur(), role = u.role, N = tkNav(u), G = TKGRP[role], v = (isU(ui.view) || N.some(x => x[0] === ui.view)) ? ui.view : N[0][0], SUBG = !!G && G.items.includes(v), SUBC = role === 'tk_crea' && ['mis', 'act', 'nuevo'].includes(v);
   const list = k => S.tk.filter(TKF[role][k] || (() => false)).sort((a, b) => b.ts - a.ts);
-  const cnt = k => k === 'bandeja' ? G.items.reduce((a, x) => a + cnt(x), 0) : k === 'inicio' ? tkActive().length : k === 'alm' ? (role === 'tk_crea' ? 0 : stLow().length) : ['por', 'ruta', 'cob', 'tk', 'dev'].includes(k) ? list(k).length : k === 'inc' ? incOpen().length : k === 'act' ? tkActive().length : k === 'ped' ? S.mant.filter(r => r.state === 'cobranza' && !r.cobDec).length : k === 'ord' ? ordPend().length : 0;
+  const cnt = k => k === 'bandeja' ? G.items.reduce((a, x) => a + cnt(x), 0) : k === 'inicio' ? tkActive().length : k === 'alm' ? (role === 'tk_crea' ? 0 : stLow().length) : ['por', 'ruta', 'cob', 'tk', 'dev'].includes(k) ? list(k).length : k === 'inc' ? incOpen().length : k === 'act' ? tkActive().length : k === 'ped' ? S.mant.filter(r => r.state === 'cobranza' && !r.cobDec).length : k === 'ord' ? ordPend().length : k === 'quej' ? cqACBadge() : 0;
   const nav = N.filter(x => !(G && G.items.includes(x[0])) && (role !== 'tk_crea' || !['mis', 'act', 'nuevo'].includes(x[0]))).map(([k, l]) => [k, k === 'alm' && role !== 'tk_crea' && stLow().length ? l + '<span class="lowdot" title="Producto en mínimo"></span>' : l, cnt(k)]);
   let body;
   if (isU(v)) body = uBody(); else if (v === 'cuenta') body = vCuenta(); else if (v === 'stats') body = role === 'tk_anal' ? anaStats() : role === 'cobranza' ? vFactStats() : tiStats(); else if (v === 'pla') body = vPla(); else if (v === 'rut') body = vRut(); else if (v === 'inc') body = vInc(); else if (v === 'alm') body = vAlm(role); else if (v === 'act') body = vTkAct(); else if (v === 'pend') body = vTkPend(); else if (v === 'nuevo') body = vTkNew(); else if (v === 'cli') body = vCli(); else if (v === 'chof') body = vChof(); else if (v === 'dir') body = vDir(); else if (v === 'pre') body = vPre(role); else if (v === 'ord') body = vOrd();
+  else if (v === 'quej') body = cqQuejasAC();
   else if (v === 'inicio') body = tkInicio();
   else if (v === 'bandeja' && G) body = bandejaHub(G.l, 'Elige una sección.', G.items.map(k => [k, (N.find(x => x[0] === k) || [0, k])[1], G.desc[k], cnt(k)]));
   else if (v === 'ped') body = `<div class="between"><div><h1>Pedidos de mantenimiento</h1><p class="sub">Solicitudes de pedido firmadas que envió el gerente de mantenimiento. Marca qué hacer con cada una: procesar, mantener en espera, devolver al solicitante o no procesar. G1, S1 y S2 ven tu decisión en tiempo real.</p></div><button class="btn" data-act="refresh">Actualizar</button></div>${cobStats()}${pgrid(S.mant.filter(r => r.state === 'cobranza').sort((a, b) => (b.cobTs || b.ts) - (a.cobTs || a.ts)), 'cob', 'Aún no has recibido solicitudes de pedido.')}`;
@@ -7941,6 +8073,721 @@ Object.assign(NCOD, { cp: 'ped', cpl: 'ped' });
 const _cpNB = nItemsBase; nItemsBase = function () { const o = _cpNB(), u = cur(); try { if (u) cpNotif(u, o); } catch (e) { } return o; };
 
 setInterval(() => { try { if (ui.user && typeof notifyScan === 'function') notifyScan(); } catch (e) { } }, 60000);
+
+/* ============================================================================
+   CONTROL DE CALIDAD · Gerencia de Aseguramiento de la Calidad e Higiene
+   Documentos digitales F-PRO-003 (inspección de canal), F-CAL-003 (BPM) y F-CAL-004 (temperaturas),
+   quejas de clientes (Atención al cliente ⇄ Calidad), generador de reportes y botón de emergencia de cava
+   (Calidad y Despacho → alarma máxima a Supervisor de Infraestructura y Gerente de Mantenimiento).
+   Colecciones nuevas en «items»: calq, calt, calb, calqj, calalm, calrep.
+   ============================================================================ */
+const CQ_DEPT = 'Gerencia de Aseguramiento de la Calidad e Higiene';
+const cqN = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const esCal = u => !!u && /calidad/.test(cqN(u.dept)) && /higiene/.test(cqN(u.dept));
+const cqRecv = u => !!u && (u.role === 'sup_infra' || u.role === 'gerente_mant');
+const cqIssuer = u => !!u && (esCal(u) || u.role === 'tk_desp');
+const cqCargo = u => (u && u.cargo) || (esCal(u) ? 'Inspector(a) de Calidad, Higiene y Ambiente' : (RL[u && u.role] || ''));
+const cqPad = n => String(n).padStart(2, '0');
+const cqYmd = d => d.getFullYear() + '-' + cqPad(d.getMonth() + 1) + '-' + cqPad(d.getDate());
+const cqDate = ymd => { const p = String(ymd || '').split('-'); return new Date(+p[0], (+p[1] || 1) - 1, +p[2] || 1, 12); };
+const cqAdd = (ymd, n) => { const d = cqDate(ymd); d.setDate(d.getDate() + n); return cqYmd(d); };
+const cqMon = ymd => { const d = cqDate(ymd || cqYmd(new Date())), w = (d.getDay() + 6) % 7; d.setDate(d.getDate() - w); return cqYmd(d); };
+const cqFd = ymd => ymd ? String(ymd).split('-').reverse().join('/') : '—';
+const cqNum = v => { const x = parseFloat(String(v == null ? '' : v).replace(',', '.')); return isFinite(x) ? x : null; };
+const cqF1 = n => n == null ? '—' : (Math.round(n * 10) / 10).toString().replace('.', ',');
+const cqPc = (a, b) => b ? Math.round(a / b * 1000) / 10 : 0;
+const cqPcs = (a, b) => cqF1(cqPc(a, b)) + ' %';
+const cqDias = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+const cqSlots = ['Inicio', 'Intermedio', 'Final'];
+const cqMs = (a, b) => { const m = Math.max(0, Math.round((b - a) / 60000)); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; };
+
+/* ---- F-PRO-003: defectos en la inspección de canal (columnas E a W del formato) ---- */
+const CQ_DEF = [
+  ['División asimétrica de media canal', 'Div. asimétrica'], ['Presencia de pelos', 'Pelos'], ['Presencia de cuero', 'Cuero'],
+  ['Contenido ruminal', 'Ruminal'], ['Grasa mecánica / suciedad', 'Grasa / suciedad'], ['Materia fecal / bilis', 'Fecal / bilis'], ['Presencia de aserrín de huesos', 'Aserrín'],
+  ['Restos de médula / dura madre', 'Médula / dura madre'], ['Presencia de coágulos', 'Coágulos'], ['Hematomas / traumatismo', 'Hematomas'], ['Abscesos evidentes', 'Abscesos'],
+  ['Restos de glándula bulbouretral', 'Gl. bulbouretral'], ['Restos de ubre', 'Ubre'], ['Otros / maduración', 'Otros / maduración'], ['Restos de vísceras rojas (VR)', 'VR'],
+  ['Rayado por desolle', 'Rayado'], ['Mal acabado por desolle', 'Mal acabado'], ['Olor / color no característico', 'Olor / color'], ['Pleuresía', 'Pleuresía']
+];
+const CQ_ND = CQ_DEF.length;
+/* ---- F-CAL-004: parámetros y rangos normativos ---- */
+const CQ_G = ['1. TEMPERATURAS AMBIENTALES (°C)', '2. TEMPERATURAS DE PRODUCTO (°C)', '3. CALIDAD DEL AGUA Y SANITIZACIÓN'];
+const CQ_PAR = [
+  { g: 0, n: 'Sala de Desposte', r: '≤ +10 °C a +12 °C', max: 12, warn: 10 },
+  { g: 0, n: 'Andén de Carga / Descarga', r: '≤ +12 °C a +15 °C', max: 15, warn: 12 },
+  { g: 0, n: 'Cava de Canales (Conservación)', r: '0 °C a +2 °C', min: 0, max: 2, cava: 1 },
+  { g: 0, n: 'Cava de Producto Terminado', r: '-18 °C a -22 °C', min: -22, max: -18, cava: 1 },
+  { g: 0, n: 'Túnel de Congelación Rápida', r: '-30 °C a -35 °C', min: -35, max: -30, cava: 1 },
+  { g: 1, n: 'Centro Térmico Canal Bovino/Porcino', r: '≤ +7 °C', max: 7 },
+  { g: 1, n: 'Producto Despostado en Empaque', r: '≤ +4 °C', max: 4 },
+  { g: 1, n: 'Producto Terminado para Despacho', r: '≤ +4 °C / ≤ -18 °C', max: 4 },
+  { g: 2, n: 'Cloro Libre Residual (ppm)', r: '1.0 ppm - 2.0 ppm', min: 1, max: 2 },
+  { g: 2, n: 'pH del Agua de Proceso', r: '6.5 - 7.5', min: 6.5, max: 7.5 },
+  { g: 2, n: 'Conc. Pédiluvios / Lavabotas (ppm)', r: '> 50 ppm / Amonio', min: 50 }
+];
+const cqTS = (p, v) => { const x = cqNum(v); if (x == null) return ''; if ((p.min != null && x < p.min) || (p.max != null && x > p.max)) return 'bad'; if (p.warn != null && x > p.warn) return 'warn'; return 'ok'; };
+const CQ_CAVAS = ['Cava de canales (conservación)', 'Cava de producto terminado', 'Túnel de congelación rápida', 'Cava de desechos', 'Cava de almacenamiento / despojos', 'Sala de desposte', 'Otra cava o cámara'];
+/* ---- F-CAL-003: lista de chequeo BPM ---- */
+const CQ_BPM = [
+  ['1. HIGIENE Y VESTIMENTA DEL PERSONAL (Art. 30, 31, 34)', 'Higiene del personal', [
+    ['1.1', 'Uso correcto de tapabocas (cubriendo nariz y boca en todo momento)', 'Sala de Desposte / Andenes'],
+    ['1.2', 'Uso obligatorio de gorro/cofia (cabello totalmente recogido)', 'Áreas Operativas'],
+    ['1.3', 'Indumentaria limpia, de color claro y en buen estado (sin roturas)', 'Personal Operativo'],
+    ['1.4', 'Ausencia de joyas, relojes, accesorios y/o maquillaje en salas', 'Todo el Personal'],
+    ['1.5', 'Prohibición de uso de teléfonos celulares en líneas de proceso', 'Salas de Proceso'],
+    ['1.6', 'Uso de calzado de seguridad/botas limpias y desinfectadas', 'Filtro Sanitario'],
+    ['1.7', 'Cumplimiento de lavado y desinfección de manos antes del ingreso', 'Filtro Sanitario']]],
+  ['2. CONDUCTA Y CONTROL DE ACCESO A PLANTA', 'Conducta y accesos', [
+    ['2.1', 'Personal directivo, visitantes y terceros cumplen indumentaria reglamentaria', 'Accesos / Andenes'],
+    ['2.2', 'Prohibición de comer, beber o fumar en áreas productivas y cavas', 'Todas las Áreas'],
+    ['2.3', 'Puertas de acceso a salas cerradas para mantener hermeticidad', 'Filtros / Andenes']]],
+  ['3. INFRAESTRUCTURA SANITARIA E INSTALACIONES (Art. 14, 18, 21)', 'Infraestructura', [
+    ['3.1', 'Puertas y ventanas en buen estado (vidrios/ventanas con protección anti-esquirlas)', 'Puerta Entrada Andenes'],
+    ['3.2', 'Paredes, techos y pisos limpios, sin grietas ni desprendimiento de pintura', 'Salas / Cavas'],
+    ['3.3', 'Drenajes y rejillas limpias, con rejilla anti-plagas instalada', 'Sala de Desposte'],
+    ['3.4', 'Luminarias protegidas y operativas en su totalidad', 'Áreas de Proceso']]],
+  ['4. UTENSILIOS, RECIPIENTES Y MANEJO DE DESECHOS (Art. 19, 24, 25, 40)', 'Utensilios y desechos', [
+    ['4.1', 'Contenedores y cestas plásticas en buen estado (sin grietas, rasgaduras o desgaste)', 'Línea / Lavado Cestas'],
+    ['4.2', 'Ausencia de residuos orgánicos adheridos en contenedores desinfectados', 'Almacén de Cestas'],
+    ['4.3', 'Cavas o áreas identificadas exclusivamente para desechos orgánicos', 'Cava de Desechos'],
+    ['4.4', 'Contenedores de basura identificados, con tapa y pedal en salas', 'Puntos de Acopio']]],
+  ['5. CONTROL DE PROCESO Y SEGREGACIÓN (Art. 42, 45)', 'Proceso y segregación', [
+    ['5.1', 'Segregación o turnos independientes para desposte de res y cerdo (evitar contaminación cruzada)', 'Línea de Desposte'],
+    ['5.2', 'Ejecución de POES de desinfección profunda entre transiciones de especies', 'Línea de Desposte'],
+    ['5.3', 'Separación adecuada de materia prima, producto terminado y despojos', 'Cavas de Almacenamiento']]]
+];
+const CQ_BI = CQ_BPM.flatMap(s => s[2]);
+const CQ_QT = ['Calidad / aspecto del producto', 'Temperatura / cadena de frío', 'Empaque o etiquetado', 'Peso o cantidad', 'Entrega o transporte', 'Atención o servicio', 'Otro'];
+const CQ_QCH = ['Llamada', 'WhatsApp', 'Correo', 'Visita', 'Carta o documento', 'Otro'];
+const CQ_FORMS = {
+  insp: { coll: 'calq', code: 'F-PRO-003', n: 'Inspección de canal de res en recepción', vig: 'Octubre 2026', ver: '0' },
+  temp: { coll: 'calt', code: 'F-CAL-004', n: 'Registro semanal de control de temperaturas y parámetros operativos', vig: 'Noviembre 2026', ver: '01' },
+  bpm: { coll: 'calb', code: 'F-CAL-003', n: 'Lista de chequeo y evaluación de BPM e infraestructura', vig: 'Noviembre 2026', ver: '01' }
+};
+Object.assign(S, { calq: S.calq || [], calt: S.calt || [], calb: S.calb || [], calqj: S.calqj || [], calalm: S.calalm || [], calrep: S.calrep || [] });
+
+/* ---- guardado diferido (los campos se guardan solos poco después de escribir) ---- */
+let CQ_T = 0, CQ_PEND = false;
+const cqSoon = () => { CQ_PEND = true; clearTimeout(CQ_T); CQ_T = setTimeout(cqFlush, 450); };
+function cqFlush() { clearTimeout(CQ_T); if (CQ_PEND) { CQ_PEND = false; save(); } }
+const cqFind = (coll, id) => S[coll].find(x => x.id === id);
+
+/* ---- firma digital: la que cada persona guarda en su cuenta; se estampa sola al firmar ---- */
+const cqSig = () => { const u = cur(), f = S.firmas.find(x => x.id === u.id); return f ? { uid: u.id, img: f.img, name: dn(u), cargo: cqCargo(u), ts: Date.now() } : null; };
+function cqNeedFirma() {
+  if (S.firmas.some(x => x.id === cur().id)) return false;
+  toast('Primero guarda tu firma: la dibujas una sola vez y queda en tu cuenta');
+  const h = hub(); h.cq = 'firma'; h.cqid = ''; ui.uview = 'cal'; closeModal(); render(); return true;
+}
+const cqSigLine = (lbl, s) => s ? `${lbl}: ${s.name} · ${s.cargo}` : `${lbl}:`;
+/* Caja «Elaborado por / Verificado por» de cada documento digital (con botón para firmar) */
+function cqSigBoxes(coll, r) {
+  const u = cur(), me = u.id, ed = r.state === 'borrador', mk = (lbl, s, btn, hint) => `<div class="cq-sb"><h4>${lbl}</h4>${s ? `<img src="${s.img}" alt="Firma"><div><b>${esc(s.name)}</b></div><div class="small">${esc(s.cargo)}</div><div class="small">${fp(s.ts)}</div>` : `<div class="small">${hint}</div>${btn || ''}`}<div class="ln">${s ? esc(s.name) : '&nbsp;'}</div></div>`;
+  const canE = esCal(u) && ed && (r.by === me || !r.by);
+  const canV = esCal(u) && r.state === 'firmado' && r.elab && r.elab.uid !== me;
+  const elab = mk('Elaborado por', r.elab, canE ? `<button class="btn primary" data-act="cqsign" data-c="${coll}" data-id="${r.id}">✍ Firmar (Elaborado por)</button>` : '', ed ? 'Pendiente de firma' : '—');
+  const ver = mk('Verificado por', r.verif, canV ? `<button class="btn primary" data-act="cqver" data-c="${coll}" data-id="${r.id}">✔ Verificar y firmar</button>` : '', r.state === 'firmado' ? (esCal(u) && r.elab && r.elab.uid === me ? 'Lo verifica otra persona del departamento de Calidad e Higiene' : 'Pendiente de verificación') : 'Se habilita cuando el documento esté firmado');
+  return `<div class="cq-sg">${elab}${ver}</div>${r.state === 'firmado' && r.elab && r.elab.uid === me ? `<div style="margin-top:8px"><button class="btn sm" data-act="cqreopen" data-c="${coll}" data-id="${r.id}">Quitar mi firma y volver a editar</button></div>` : ''}`;
+}
+const cqStP = s => s === 'verificado' ? '<span class="pill ok">Verificado</span>' : s === 'firmado' ? '<span class="pill warn">Firmado · por verificar</span>' : '<span class="pill gray">Borrador</span>';
+
+/* ============================ EMERGENCIA DE CAVA ============================ */
+const cqAct = () => S.calalm.filter(a => a.st !== 'cerrada').sort((a, b) => a.ts - b.ts);
+const cqAckd = (a, u) => (a.acks || []).some(k => k.uid === u.id);
+const cqRoleName = u => (u.role === 'gerente_mant' ? 'Gerente ' : u.role === 'sup_infra' ? 'Supervisor ' : '') + dn(u);
+function cqEmgModal(pre) {
+  const u = cur(); if (!cqIssuer(u)) return;
+  pre = pre || {}; const mine = cqAct().filter(a => a.by === u.id);
+  const now = new Date(), hh = cqPad(now.getHours()) + ':' + cqPad(now.getMinutes());
+  openModal(`<div class="modal" style="max-width:560px"><form data-form="cqalm"><div class="modal-h" style="background:#b3120b;color:#fff;border-radius:12px 12px 0 0"><h2 style="margin:0;color:#fff">🚨 Emergencia: cava sin control de temperatura</h2><div class="small" style="color:#ffd9d6">Al activarla suena una alarma máxima en el equipo del Supervisor de Infraestructura y del Gerente de Mantenimiento.</div></div>
+  <div class="modal-b stack">${mine.length ? '<div class="cq-alert-b">Ya tienes una alarma activa. Solo activa otra si es en una cava distinta.</div>' : ''}
+  <label>¿Qué cava o cámara?<select name="cava" required><option value="">Elige…</option>${CQ_CAVAS.map(c => `<option ${pre.cava === c ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
+  <div class="cq-f"><label>Temperatura que marca ahora (°C)<input name="temp" inputmode="decimal" placeholder="Ej.: 6,5" value="${esc(pre.temp || '')}"></label><label>Desde qué hora<input type="time" name="desde" value="${hh}" required></label></div>
+  <label>Lo que averiguaste (obligatorio): qué ves, qué se sabe, qué falló<textarea name="desc" rows="4" required minlength="8" placeholder="Ej.: El termómetro marca 6 °C hace 40 minutos, la puerta estaba cerrada y no se escucha el compresor.">${esc(pre.desc || '')}</textarea></label>
+  <label>¿Hay producto en riesgo?<select name="riesgo"><option>Sí, hay producto adentro</option><option>No, está vacía</option><option>No sé</option></select></label>
+  <div class="small">Quienes reciban la alarma verán todo esto para ir a evaluar la cava.</div></div>
+  <div class="modal-f"><button type="button" class="btn" data-act="close">Cancelar</button><button class="btn danger" style="background:#b3120b;color:#fff;border-color:#b3120b;font-weight:800">ACTIVAR ALARMA MÁXIMA</button></div></form></div>`);
+}
+FORM.cqalm = f => {
+  const u = cur(); if (!cqIssuer(u)) return; const cava = f.cava.value, desc = f.desc.value.trim();
+  if (!cava) return toast('Elige la cava'); if (desc.length < 8) return toast('Cuenta lo que averiguaste para que puedan ir a evaluar');
+  askConfirm('¿Activar la alarma máxima de «' + cava + '»? Le suena de inmediato al Supervisor de Infraestructura y al Gerente de Mantenimiento.', () => {
+    const now = Date.now(), a = { id: uid(), st: 'activa', cava, temp: cqNum(f.temp.value), desde: f.desde.value, desc, riesgo: f.riesgo.value, by: u.id, byName: dn(u), byCargo: cqCargo(u), dept: u.dept || '', ts: now, acks: [], hist: [{ a: 'Alarma activada', by: dn(u), ts: now }] };
+    S.calalm.push(a); save(); closeModal(); toast('🚨 Alarma enviada a Fulgencio y Richard'); render(); cqWidget(); cqAlarmSync();
+  }, 'Sí, activar');
+};
+Object.assign(ACT, {
+  cqemg: t => cqEmgModal(t && t.dataset && t.dataset.cava ? { cava: t.dataset.cava, temp: t.dataset.temp || '' } : null),
+  cqack: t => {
+    const u = cur(), a = cqFind('calalm', t.dataset.id); if (!a || !cqRecv(u) || a.st === 'cerrada' || cqAckd(a, u)) return; const now = Date.now();
+    (a.acks = a.acks || []).push({ uid: u.id, name: dn(u), cargo: cqRoleName(u), ts: now }); if (a.st === 'activa') a.st = 'enruta';
+    (a.hist = a.hist || []).push({ a: 'Va en camino: ' + cqRoleName(u), by: dn(u), ts: now }); save(); toast('Avisamos que vas en camino'); cqAlarmSync(); cqWidget(); if (ui.uview === 'cal') render();
+  },
+  cqclosem: t => {
+    const u = cur(), a = cqFind('calalm', t.dataset.id); if (!a || !cqRecv(u) || a.st === 'cerrada') return;
+    if (!cqAckd(a, u)) return toast('Primero marca «Voy en camino»: la alarma se desactiva después de ir a evaluar la cava');
+    openModal(`<div class="modal" style="max-width:560px"><form data-form="cqclose" data-id="${a.id}"><div class="modal-h"><h2 style="margin:0">Desactivar alarma · ${esc(a.cava)}</h2><div class="small">Escribe lo que averiguaste en la cava: queda en el historial y le llega a ${esc(a.byName)}.</div></div><div class="modal-b stack">
+    <label>Causa encontrada<select name="causa" required><option value="">Elige…</option><option>Falla del equipo de frío / compresor</option><option>Puerta abierta o mal cerrada</option><option>Corte o baja de energía eléctrica</option><option>Sensor o termómetro descalibrado / dañado</option><option>Descongelamiento programado</option><option>Sobrecarga de producto</option><option>No se encontró falla (falsa alarma)</option><option>Otra</option></select></label>
+    <label>Lo que averiguaste y la acción que tomaste (obligatorio)<textarea name="acc" rows="4" required minlength="8" placeholder="Ej.: Fui a la cava, la puerta estaba entreabierta. La cerré, revisé el compresor y la temperatura bajó."></textarea></label>
+    <div class="cq-f"><label>Temperatura actual (°C)<input name="tf" inputmode="decimal"></label><label>¿Ya volvió a la normalidad?<select name="norm"><option value="1">Sí, normalizada</option><option value="0">No, sigue fuera de rango</option></select></label></div>
+    <label>¿Qué pasó con el producto?<select name="prod"><option>Sin afectación</option><option>En revisión por Calidad</option><option>Producto afectado: avisar a Calidad</option><option>No aplica (cava vacía)</option></select></label></div>
+    <div class="modal-f"><button type="button" class="btn" data-act="close">Cancelar</button><button class="btn primary">Desactivar alarma</button></div></form></div>`);
+  },
+  cqcancel: t => {
+    const u = cur(), a = cqFind('calalm', t.dataset.id); if (!a || a.by !== u.id || a.st !== 'activa' || (a.acks || []).length || Date.now() - a.ts > 180000) return toast('Ya no se puede cancelar: alguien la está atendiendo');
+    askConfirm('¿Cancelar esta alarma porque se activó por error?', () => { const now = Date.now(); a.st = 'cerrada'; a.cierre = { err: true, uid: u.id, name: dn(u), cargo: cqCargo(u), ts: now, causa: 'Activada por error', acc: 'Cancelada por quien la activó', norm: true }; (a.hist = a.hist || []).push({ a: 'Cancelada por error', by: dn(u), ts: now }); save(); toast('Alarma cancelada'); cqAlarmSync(); cqWidget(); render(); }, 'Sí, cancelar');
+  },
+  cqhist: () => cqHistModal()
+});
+FORM.cqclose = f => {
+  const u = cur(), a = cqFind('calalm', f.dataset.id); if (!a || !cqRecv(u) || a.st === 'cerrada' || !cqAckd(a, u)) return;
+  const acc = f.acc.value.trim(), causa = f.causa.value; if (!causa || acc.length < 8) return toast('Escribe la causa y lo que averiguaste');
+  const norm = f.norm.value === '1', go = () => { const now = Date.now(); a.st = 'cerrada'; a.cierre = { uid: u.id, name: dn(u), cargo: cqRoleName(u), ts: now, causa, acc, tf: cqNum(f.tf.value), norm, prod: f.prod.value }; (a.hist = a.hist || []).push({ a: 'Alarma desactivada por ' + cqRoleName(u), by: dn(u), ts: now }); save(); closeModal(); toast('Alarma desactivada'); cqAlarmSync(); cqWidget(); render(); };
+  if (!norm) askConfirm('La temperatura sigue fuera de rango. ¿Desactivar la alarma de todas formas?', go, 'Desactivar'); else go();
+};
+const cqAlmRow = a => { const c = a.cierre; return `<div class="panel stack" style="margin:0 0 8px"><div class="between"><b>${esc(a.cava)}</b><span class="pill ${a.st === 'cerrada' ? 'ok' : 'danger'}">${a.st === 'cerrada' ? (c && c.err ? 'Cancelada' : 'Desactivada') : a.st === 'enruta' ? 'En atención' : 'ACTIVA'}</span></div><div class="small">${fp(a.ts)} · activó ${esc(a.byName)}${a.temp != null ? ' · ' + cqF1(a.temp) + ' °C' : ''}</div><div>${esc(a.desc)}</div>${(a.acks || []).map(k => `<div class="small">🚶 ${esc(k.cargo || k.name)} fue a evaluar · ${fp(k.ts)} (${cqMs(a.ts, k.ts)} después)</div>`).join('')}${c && !c.err ? `<div class="small"><b>Averiguación:</b> ${esc(c.causa)} — ${esc(c.acc)}${c.tf != null ? ' · ' + cqF1(c.tf) + ' °C' : ''} · ${c.norm ? 'normalizada' : 'sigue fuera de rango'} · ${esc(c.cargo)} · ${fp(c.ts)} · duró ${cqMs(a.ts, c.ts)}</div>` : ''}</div>`; };
+function cqHistModal() {
+  const L = S.calalm.slice().sort((a, b) => b.ts - a.ts).slice(0, 40), row = cqAlmRow;
+  openModal(`<div class="modal wide"><div class="modal-h"><h2 style="margin:0">Historial de alarmas de cava</h2></div><div class="modal-b">${L.length ? L.map(row).join('') : '<div class="empty">Aún no se ha activado ninguna alarma.</div>'}</div><div class="modal-f"><button class="btn" data-act="close">Cerrar</button></div></div>`);
+}
+
+/* ---- sirena, aviso del navegador y pantalla de alarma ---- */
+let CQ_SIR = null, CQ_TT = null, CQ_NOTI = new Set(), CQ_T0 = document.title;
+function cqSiren(on) {
+  if (on && !CQ_SIR) {
+    const beep = () => {
+      try { if (!AC || AC.state !== 'running') { audioInit(); } if (AC && AC.state === 'running') { const t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(680, t); o.frequency.linearRampToValueAtTime(1150, t + .45); o.frequency.linearRampToValueAtTime(680, t + .9); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.4, t + .05); g.gain.setValueAtTime(.4, t + .82); g.gain.exponentialRampToValueAtTime(.0001, t + .95); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + 1); } } catch (e) { }
+      try { navigator.vibrate && navigator.vibrate([300, 120, 300]); } catch (e) { }
+    };
+    beep(); CQ_SIR = setInterval(beep, 1000);
+    let f = 0; CQ_TT = setInterval(() => { document.title = (f++ % 2) ? CQ_T0 : '🚨 ALARMA DE CAVA'; }, 700);
+  } else if (!on && CQ_SIR) { clearInterval(CQ_SIR); clearInterval(CQ_TT); CQ_SIR = CQ_TT = null; document.title = CQ_T0; try { navigator.vibrate && navigator.vibrate(0); } catch (e) { } }
+}
+function cqPush(a) {
+  if (CQ_NOTI.has(a.id)) return; CQ_NOTI.add(a.id);
+  try { if (document.hidden && 'Notification' in window && Notification.permission === 'granted') { const t = '🚨 ALARMA DE CAVA: ' + a.cava, o = { body: (a.temp != null ? cqF1(a.temp) + ' °C · ' : '') + a.desc, icon: ICON, tag: 'cqalm-' + a.id, requireInteraction: true, vibrate: [300, 150, 300, 150, 600] }; if (SWREG) SWREG.showNotification(t, o); else { const n = new Notification(t, o); n.onclick = () => { window.focus(); n.close(); }; } } } catch (e) { }
+}
+function cqAlarmSync() {
+  const u = ui.user && cur(), el = document.getElementById('cqa'); let b = document.body;
+  if (!u || !cqRecv(u)) { cqSiren(false); if (el) el.remove(); b.classList.remove('cq-alert', 'cq-bar'); return; }
+  const act = cqAct(); if (!act.length) { cqSiren(false); if (el) el.remove(); b.classList.remove('cq-alert', 'cq-bar'); return; }
+  const un = act.filter(a => !cqAckd(a, u)); act.forEach(a => { if (!cqAckd(a, u)) cqPush(a); });
+  const card = a => `<div class="al"><b>🚨 ${esc(a.cava)}</b>${a.temp != null ? ` · <b style="color:#b3120b">${cqF1(a.temp)} °C</b>` : ''}<div style="margin:6px 0">${esc(a.desc)}</div><div class="small">Activó: <b>${esc(a.byName)}</b> (${esc(a.byCargo || '')}) · desde las ${esc(a.desde || '—')} · ${esc(a.riesgo || '')}</div><div class="small" data-cqel="${a.ts}">Transcurrido: ${cqMs(a.ts, Date.now())}</div>${(a.acks || []).map(k => `<div class="small">🚶 ${esc(k.cargo)} va en camino (${fp(k.ts)})</div>`).join('')}${cqAckd(a, u) ? `<button class="btn" data-act="cqclosem" data-id="${a.id}">Desactivar alarma (después de evaluar)</button>` : `<button class="btn go" data-act="cqack" data-id="${a.id}">VOY EN CAMINO A EVALUAR</button>`}</div>`;
+  let h, cls;
+  if (un.length) {
+    cls = ''; h = `<div class="box"><h1>🚨 ALARMA DE CAVA</h1><div class="small" style="margin-bottom:6px">Una cava no está controlando la temperatura. Ve a evaluarla y marca «Voy en camino» para silenciar la sirena.</div>${act.map(card).join('')}${AC && AC.state === 'running' ? '' : '<div class="snd">🔊 Toca la pantalla para activar el sonido de la sirena en este equipo.</div>'}</div>`;
+    b.classList.add('cq-alert'); b.classList.remove('cq-bar');
+  } else {
+    cls = 'bar'; h = `<div class="in"><b>🚨 ALARMA ACTIVA</b><span>${act.map(a => esc(a.cava) + (a.temp != null ? ' (' + cqF1(a.temp) + ' °C)' : '')).join(' · ')}</span>${act.map(a => `<button class="btn" data-act="cqclosem" data-id="${a.id}">Desactivar: ${esc(a.cava.slice(0, 24))}</button>`).join('')}<button class="btn" data-act="cqhist">Ver detalle</button></div>`;
+    b.classList.add('cq-bar'); b.classList.remove('cq-alert');
+  }
+  const sig = cls + '|' + h.replace(/Transcurrido: [^<]*/g, '');
+  if (!el || el.dataset.sig !== sig) { if (el) el.remove(); const d = document.createElement('div'); d.id = 'cqa'; d.className = cls; d.dataset.sig = sig; d.setAttribute('role', 'alertdialog'); d.setAttribute('aria-live', 'assertive'); d.innerHTML = h; document.body.appendChild(d); }
+  cqSiren(un.length > 0);
+}
+setInterval(() => { try { document.querySelectorAll('[data-cqel]').forEach(e => { e.textContent = 'Transcurrido: ' + cqMs(+e.dataset.cqel, Date.now()); }); } catch (e) { } }, 15000);
+/* botón flotante: Calidad y Despacho activan; Supervisor de Infraestructura y Gerente ven el historial */
+function cqWidget() {
+  const u = ui.user && cur(); let w = document.getElementById('cqw');
+  if (!u || !(cqIssuer(u) || cqRecv(u))) { if (w) w.remove(); return; }
+  const act = cqAct(); let h = '';
+  if (cqIssuer(u)) {
+    const mine = act.filter(a => a.by === u.id);
+    h = mine.map(a => `<div class="cq-st"><b>🚨 Alarma enviada: ${esc(a.cava)}</b><div>${(a.acks || []).length ? (a.acks.map(k => esc(k.cargo) + ' va en camino').join(' · ')) : 'Esperando que alguien confirme…'}</div><div class="small">${fp(a.ts)}</div>${(!(a.acks || []).length && Date.now() - a.ts < 180000) ? `<button class="btn sm" data-act="cqcancel" data-id="${a.id}">Fue un error: cancelar</button>` : ''}</div>`).join('') + `<button class="cq-fab" data-act="cqemg" title="Cava sin control de temperatura">🚨 EMERGENCIA</button>`;
+  } else h = `<button class="cq-pill ${act.length ? 'hot' : ''}" data-act="cqhist">🚨 Alarmas de cava${act.length ? ' · ' + act.length + ' activa(s)' : ''}</button>`;
+  if (!w) { w = document.createElement('div'); w.id = 'cqw'; document.body.appendChild(w); }
+  if (w.dataset.h !== h) { w.dataset.h = h; w.innerHTML = h; }
+}
+async function cqPoll() {
+  const u = ui.user && cur(); if (!u || !(cqRecv(u) || cqIssuer(u))) return;
+  try {
+    await chain; const r = await SB.from('items').select('id,data').eq('coll', 'calalm').limit(500); if (r.error) return;
+    const ids = new Set(r.data.map(x => x.id)); let ch = false;
+    r.data.forEach(x => { const d = x.data, i = S.calalm.findIndex(z => z.id === d.id); if (i < 0) { S.calalm.push(d); ch = true; } else if (JSON.stringify(S.calalm[i]) !== JSON.stringify(d)) { S.calalm[i] = d; ch = true; } SNAP['calalm|' + d.id] = JSON.stringify(d); });
+    for (const a of S.calalm.filter(x => x.st !== 'cerrada' && !ids.has(x.id) && !FAILED.has('calalm|' + x.id))) { const g = await SB.from('items').select('data').eq('coll', 'calalm').eq('id', a.id).maybeSingle(); if (g.data && g.data.data) { const i = S.calalm.findIndex(z => z.id === a.id); S.calalm[i] = g.data.data; SNAP['calalm|' + a.id] = JSON.stringify(g.data.data); ch = true; } }
+    if (ch) { cqAlarmSync(); cqWidget(); }
+  } catch (e) { }
+}
+setInterval(cqPoll, 10000);
+document.addEventListener('pointerdown', () => { try { if (ui.user && cqRecv(cur())) audioInit(); } catch (e) { } }, { passive: true });
+
+/* ============================ MÓDULO: pantallas ============================ */
+const CQI = {
+  insp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 7l2-3h12l2 3M6 7v12a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7M10 12h4"/></svg>',
+  temp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/></svg>',
+  bpm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2 2 4-4M5 4h14v16H5zM9 2v4M15 2v4"/></svg>',
+  quej: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+  rep: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  alm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg>',
+  firma: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20c3 0 4-8 7-8s1 6 4 3 3-3 7-3M3 22h18"/></svg>'
+};
+const cqRecs = k => S[CQ_FORMS[k].coll].slice().sort((a, b) => (b.fecha || b.desde || '').localeCompare(a.fecha || a.desde || '') || b.ts - a.ts);
+const cqQNew = () => S.calqj.filter(q => ['enviada'].includes(q.state) || (q.state === 'info' && q.infoBack)).length;
+function uCal() {
+  const u = cur(); if (!esCal(u)) return '<div class="empty">Este módulo es solo para el departamento de Calidad e Higiene.</div>';
+  const h = hub(), v = h.cq || 'inicio', act = cqAct();
+  const V = { inicio: cqHome, insp: () => cqSect('insp'), temp: () => cqSect('temp'), bpm: () => cqSect('bpm'), quej: () => cqQuejas('cal'), rep: cqRep, alm: cqAlmView, firma: () => '<h1>Mi firma</h1><p class="sub">La dibujas una sola vez. Al pulsar «Firmar» en cualquier documento se estampa sola, con tu nombre y cargo.</p>' + sigPanel() }[v] || cqHome;
+  return `<div class="cq-hero"><div><h1>CONTROL DE CALIDAD</h1><div class="muted">${esc(CQ_DEPT)}</div></div><button class="btn cq-emg" data-act="cqemg">🚨 Emergencia de cava</button></div>${act.length ? `<div class="cq-alert-b">🚨 Hay ${act.length} alarma(s) de cava activa(s): ${act.map(a => esc(a.cava) + ((a.acks || []).length ? ' (en atención)' : ' (sin atender)')).join(' · ')}</div>` : ''}${v === 'inicio' ? '' : '<button class="btn sm" data-act="cqv" data-v="inicio" style="margin-bottom:10px">← Control de calidad</button>'}${V()}`;
+}
+function cqHome() {
+  const c = k => S[CQ_FORMS[k].coll].length, dr = k => S[CQ_FORMS[k].coll].filter(r => r.state === 'borrador').length, pv = S.calq.concat(S.calt, S.calb).filter(r => r.state === 'firmado' && r.elab && r.elab.uid !== cur().id).length;
+  const card = (k, t, d, b, red) => `<button class="folder" data-act="cqv" data-v="${k}">${b ? `<span class="cq-bdg ${red ? '' : 'g'}">${b}</span>` : ''}<div class="cq-ic">${CQI[k]}</div><b>${t}</b><span>${d}</span></button>`;
+  return `<p class="sub">Elige qué quieres hacer. Todo se guarda en la nube y lo ves igual en PC y en celular.</p><div class="folders">
+  ${card('insp', 'Inspección de canal de res', 'F-PRO-003 · recepción de canales, defectos y temperaturas · ' + c('insp') + ' registro(s)', dr('insp'))}
+  ${card('temp', 'Control semanal de temperaturas', 'F-CAL-004 · cavas, producto, cloro y pH de lunes a sábado · ' + c('temp') + ' semana(s)', dr('temp'))}
+  ${card('bpm', 'Evaluación BPM e infraestructura', 'F-CAL-003 · lista de chequeo de higiene · ' + c('bpm') + ' evaluación(es)', dr('bpm'))}
+  ${card('quej', 'Quejas de clientes', 'Las que envía Atención al cliente: responde y devuélvelas', cqQNew(), 1)}
+  ${card('rep', 'Generar reporte', 'Elige documentos y fechas: el sistema redacta los puntos importantes y arma las gráficas', S.calrep.length ? S.calrep.length : 0)}
+  ${card('alm', 'Alarmas de cava', 'Historial de emergencias y cómo se atendieron', cqAct().length, 1)}
+  ${card('firma', 'Mi firma', S.firmas.some(x => x.id === cur().id) ? 'Firma guardada ✓ (se estampa sola)' : 'Guárdala una vez para firmar los documentos', S.firmas.some(x => x.id === cur().id) ? 0 : '!', 1)}
+  </div>${pv ? `<div class="panel" style="margin-top:16px"><b>${pv}</b> documento(s) firmado(s) por otra persona esperan tu verificación (Verificado por).</div>` : ''}`;
+}
+function cqSect(k) {
+  const h = hub(), F = CQ_FORMS[k];
+  if (h.cqid) { const r = cqFind(F.coll, h.cqid); if (r) return cqEdit(k, r); h.cqid = ''; }
+  const L = cqRecs(k), sub = { insp: 'Cada registro es una recepción de canales: proveedor, temperaturas y los defectos de cada canal.', temp: 'Cada registro es una semana (lunes a sábado) con las lecturas de inicio, intermedio y final.', bpm: 'Cada registro es una inspección de higiene del personal, infraestructura y POES.' }[k];
+  const sum = r => k === 'insp' ? (() => { const c = cqInspCalc(r); return `${c.mx} canales · ${c.con} con defecto (${cqPcs(c.con, c.mx)})`; })() : k === 'temp' ? (() => { const c = cqTCalc(r); return `${c.n} lecturas · ${c.bad} fuera de rango`; })() : (() => { const c = cqBCalc(r); return `Cumplimiento ${c.pc} % · ${c.nc} no conformidad(es)`; })();
+  const ttl = r => k === 'insp' ? `Recepción ${cqFd(r.fecha)} · ${esc(r.prov || 'sin proveedor')}` : k === 'temp' ? `Semana del ${cqFd(r.desde)} al ${cqFd(cqAdd(r.desde, 5))}` : `Inspección ${cqFd(r.fecha)} · ${esc(r.area || '')}`;
+  return `<div class="between"><div><h2 style="margin:0">${F.n}</h2><div class="small">${F.code} · ${sub}</div></div><button class="btn primary" data-act="cqnew" data-k="${k}">+ ${k === 'temp' ? 'Nueva semana' : 'Nuevo registro'}</button></div><div style="height:12px"></div>
+  ${L.length ? L.map(r => `<div class="panel cq-rec"><div class="cq-m"><b>${ttl(r)}</b> ${cqStP(r.state)}<div class="small">${sum(r)}</div><div class="small">Creado por ${esc(r.byName || '')} · ${fp(r.upd || r.ts)}</div></div><div class="cq-a"><button class="btn sm primary" data-act="cqopen" data-k="${k}" data-id="${r.id}">${r.state === 'borrador' ? 'Abrir y llenar' : 'Ver'}</button><button class="btn sm" data-act="cqpdf" data-c="${F.coll}" data-id="${r.id}">PDF</button>${r.state === 'borrador' && r.by === cur().id ? `<button class="btn sm danger" data-act="cqdel" data-c="${F.coll}" data-id="${r.id}">Eliminar</button>` : ''}</div></div>`).join('') : '<div class="empty">Aún no hay registros. Pulsa «Nuevo registro» para empezar.</div>'}`;
+}
+Object.assign(ACT, {
+  cqv: t => { const h = hub(); h.cq = t.dataset.v; h.cqid = ''; h.cqrp = null; h.cqd = 0; window.scrollTo(0, 0); render(); },
+  cqnew: t => {
+    const k = t.dataset.k, u = cur(), now = Date.now(), b = { id: uid(), state: 'borrador', by: u.id, byName: dn(u), ts: now, upd: now };
+    let r; if (k === 'insp') r = { ...b, fecha: todayYmd(), prov: '', placa: '', precinto: '', tIni: '', tMid: '', tFin: '', rows: Array.from({ length: 30 }, () => ({ fb: '', lote: '', d: '0'.repeat(CQ_ND) })), obs: '' };
+    else if (k === 'temp') r = { ...b, desde: cqMon(), planta: 'GILACA - Frigorífico / Hoyo de la Puerta', vals: {}, obsP: {}, obs: '' };
+    else r = { ...b, fecha: todayYmd(), area: 'Planta General / Desposte', items: {}, obs: '' };
+    S[CQ_FORMS[k].coll].push(r); save(); const h = hub(); h.cqid = r.id; h.cqd = Math.min(5, (new Date().getDay() + 6) % 7); render();
+  },
+  cqopen: t => { const h = hub(); h.cqid = t.dataset.id; h.cqd = 0; window.scrollTo(0, 0); render(); },
+  cqback: () => { cqFlush(); hub().cqid = ''; render(); },
+  cqdel: t => { const c = t.dataset.c, r = cqFind(c, t.dataset.id); if (!r || r.state !== 'borrador') return; askConfirm('¿Eliminar este borrador? No se puede deshacer.', () => { S[c] = S[c].filter(x => x.id !== r.id); save(); hub().cqid = ''; render(); }, 'Eliminar'); },
+  cqsign: t => { const c = t.dataset.c, r = cqFind(c, t.dataset.id); if (!r || r.state !== 'borrador' || cqNeedFirma()) return; cqFlush(); askPass('Firmar como «Elaborado por»', () => { const s = cqSig(); if (!s) return; r.elab = s; r.state = 'firmado'; r.upd = Date.now(); save(); toast('Documento firmado: queda pendiente de verificación'); render(); }); },
+  cqver: t => { const c = t.dataset.c, r = cqFind(c, t.dataset.id); if (!r || r.state !== 'firmado' || !r.elab || r.elab.uid === cur().id || cqNeedFirma()) return; askPass('Firmar como «Verificado por»', () => { const s = cqSig(); if (!s) return; r.verif = s; r.state = 'verificado'; r.upd = Date.now(); save(); toast('Documento verificado'); render(); }); },
+  cqreopen: t => { const c = t.dataset.c, r = cqFind(c, t.dataset.id); if (!r || r.state !== 'firmado' || r.elab.uid !== cur().id) return; askConfirm('Se quita tu firma y el documento vuelve a borrador para editarlo.', () => { delete r.elab; r.state = 'borrador'; r.upd = Date.now(); save(); render(); }, 'Quitar firma'); },
+  cqday: t => { hub().cqd = +t.dataset.d; render(); },
+  cqpdf: async t => { toast('Generando PDF…'); try { await cqFormPdf(t.dataset.c, t.dataset.id); } catch (e) { console.error(e); toast('No se pudo generar el PDF: ' + (e.message || e)); } }
+});
+/* encabezado + firmas comunes del editor */
+function cqEdHead(k, r, extra) {
+  const F = CQ_FORMS[k];
+  return `<div class="between" style="flex-wrap:wrap"><div><button class="btn sm" data-act="cqback">← Lista</button> <b style="margin-left:8px">${F.code}</b> ${cqStP(r.state)}</div><div class="row" style="flex-wrap:wrap"><span class="small" id="cqsv">Se guarda solo</span><button class="btn sm" data-act="cqpdf" data-c="${F.coll}" data-id="${r.id}">PDF</button></div></div><h2 style="margin:10px 0 4px">${F.n}</h2><div class="small" style="margin-bottom:10px">Vigencia: ${F.vig} · N.º de versión: ${F.ver}</div>${extra || ''}`;
+}
+const cqIn = (r, key, lbl, type, ex) => `<label>${lbl}<input ${type ? `type="${type}"` : ''} data-cqf="${r._c}|${r.id}|${key}" value="${esc(r[key] == null ? '' : r[key])}" ${r.state !== 'borrador' ? 'disabled' : ''} ${ex || ''}></label>`;
+function cqEdit(k, r) { r._c = CQ_FORMS[k].coll; const html = { insp: cqInspEd, temp: cqTempEd, bpm: cqBpmEd }[k](r); delete r._c; return html; }
+
+/* ---------- F-PRO-003 ---------- */
+function cqInspCalc(r) {
+  const rows = r.rows || [], tot = Array(CQ_ND).fill(0); let con = 0;
+  rows.forEach(x => { let any = 0; for (let j = 0; j < CQ_ND; j++) if (x.d[j] === '1') { tot[j]++; any = 1; } con += any; });
+  return { mx: rows.length, tot, pct: tot.map(t => cqPc(t, rows.length)), con };
+}
+function cqInspEd(r) {
+  const lk = r.state !== 'borrador', dis = lk ? 'disabled' : '', provs = [...new Set(S.calq.map(x => x.prov).filter(Boolean).concat(['MAPACA']))];
+  const body = (r.rows || []).map((x, i) => `<tr><td class="c0">${i + 1}</td><td class="l"><input type="date" data-cqf="calq|${r.id}|r:${i}:fb" value="${esc(x.fb)}" ${dis}></td><td class="l"><input data-cqf="calq|${r.id}|r:${i}:lote" value="${esc(x.lote)}" ${dis} placeholder="Lote"></td>${CQ_DEF.map((_, j) => `<td><button class="cq-x ${x.d[j] === '1' ? 'on' : ''}" data-act="cqtog" data-id="${r.id}" data-r="${i}" data-j="${j}" ${dis} aria-label="${esc(CQ_DEF[j][0])}, canal ${i + 1}">${x.d[j] === '1' ? '1' : ''}</button></td>`).join('')}</tr>`).join('');
+  const c = cqInspCalc(r);
+  return cqEdHead('insp', r) + `<datalist id="cqprov">${provs.map(p => `<option value="${esc(p)}">`).join('')}</datalist><div class="panel"><div class="cq-f">${cqIn(r, 'fecha', 'Fecha de recepción', 'date')}${cqIn(r, 'prov', 'Proveedor', '', 'list="cqprov"')}${cqIn(r, 'placa', 'N.º de placa')}${cqIn(r, 'precinto', 'N.º de precinto')}${cqIn(r, 'tIni', 'Temp. producto inicial (°C)', '', 'inputmode="decimal"')}${cqIn(r, 'tMid', 'Temp. producto mitad (°C)', '', 'inputmode="decimal"')}${cqIn(r, 'tFin', 'Temp. producto final (°C)', '', 'inputmode="decimal"')}</div>
+  ${lk ? '' : `<div class="cq-f" style="margin-top:10px"><label>Fecha de beneficio (a todas las filas vacías)<input type="date" data-cqf="calq|${r.id}|bulk:fb"></label><label>Lote (a todas las filas vacías)<input data-cqf="calq|${r.id}|bulk:lote" placeholder="Lote"></label></div>`}</div>
+  <p class="small">Toca una casilla para marcar el defecto que tiene cada canal (queda en rojo con «1»). Los totales y porcentajes se calculan solos.</p><div id="cqisum">${cqInspSum(r, c)}</div>
+  <div class="cq-gw"><table class="cq-g"><thead><tr><th class="c0 s" rowspan="2">Mx</th><th class="s" rowspan="2" style="min-width:104px">Fecha de beneficio</th><th class="s" rowspan="2" style="min-width:86px">Lote</th>${CQ_DEF.map((d, j) => `<th title="${esc(d[0])}"><span>${esc(d[1])}</span></th>`).join('')}</tr><tr style="display:none"></tr></thead><tbody>${body}</tbody><tfoot><tr><td class="c0" colspan="3">TOTAL</td>${c.tot.map((t, j) => `<td data-tt="${j}">${t}</td>`).join('')}</tr><tr><td class="c0" colspan="3">%</td>${c.pct.map((t, j) => `<td data-tp="${j}">${cqF1(t)}</td>`).join('')}</tr></tfoot></table></div>
+  ${lk ? '' : `<div class="row" style="margin:10px 0;flex-wrap:wrap"><button class="btn" data-act="cqrows" data-id="${r.id}" data-n="10">+ 10 canales</button><button class="btn" data-act="cqrows" data-id="${r.id}" data-n="30">+ 30 canales</button><button class="btn" data-act="cqrows" data-id="${r.id}" data-n="-10">− 10 vacías</button></div>`}
+  <div class="panel cq-f" style="grid-template-columns:1fr">${`<label>Observaciones<textarea rows="3" data-cqf="calq|${r.id}|obs" ${dis}>${esc(r.obs || '')}</textarea></label>`}</div>${cqSigBoxes('calq', r)}`;
+}
+function cqInspSum(r, c) {
+  const top = c.tot.map((t, j) => [t, j]).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0])[0];
+  return `<div class="cq-sum"><div><b>${c.mx}</b><span>Canales inspeccionadas (Mx)</span></div><div><b>${c.con}</b><span>Con algún defecto (${cqPcs(c.con, c.mx)})</span></div><div><b>${c.mx - c.con}</b><span>Sin defectos</span></div><div><b>${top ? cqF1(cqPc(top[0], c.mx)) + ' %' : '—'}</b><span>${top ? 'Defecto principal: ' + esc(CQ_DEF[top[1]][1]) : 'Sin defectos marcados'}</span></div></div>`;
+}
+function cqInspLive(r) {
+  const c = cqInspCalc(r); c.tot.forEach((t, j) => { const a = document.querySelector(`[data-tt="${j}"]`), b = document.querySelector(`[data-tp="${j}"]`); if (a) a.textContent = t; if (b) b.textContent = cqF1(c.pct[j]); });
+  const s = document.getElementById('cqisum'); if (s) s.innerHTML = cqInspSum(r, c);
+}
+Object.assign(ACT, {
+  cqtog: t => { const r = cqFind('calq', t.dataset.id); if (!r || r.state !== 'borrador') return; const i = +t.dataset.r, j = +t.dataset.j, x = r.rows[i], on = x.d[j] !== '1'; x.d = x.d.slice(0, j) + (on ? '1' : '0') + x.d.slice(j + 1); t.classList.toggle('on', on); t.textContent = on ? '1' : ''; r.upd = Date.now(); cqInspLive(r); cqSoon(); },
+  cqrows: t => { const r = cqFind('calq', t.dataset.id); if (!r || r.state !== 'borrador') return; const n = +t.dataset.n; if (n > 0) { if (r.rows.length + n > 120) return toast('Máximo 120 canales por registro'); const last = r.rows[r.rows.length - 1] || {}; for (let i = 0; i < n; i++) r.rows.push({ fb: last.fb || '', lote: last.lote || '', d: '0'.repeat(CQ_ND) }); } else { let q = 0; while (q < -n && r.rows.length > 1 && !/1/.test(r.rows[r.rows.length - 1].d)) { r.rows.pop(); q++; } if (!q) return toast('Las últimas filas tienen defectos marcados'); } r.upd = Date.now(); save(); render(); }
+});
+/* ---------- F-CAL-004 ---------- */
+const cqVk = (p, d, s) => p + '|' + d + '|' + s;
+function cqTCalc(r) {
+  let n = 0, bad = 0, warn = 0; const per = CQ_PAR.map(() => ({ n: 0, bad: 0 })), dev = [], day = Array(6).fill(0);
+  CQ_PAR.forEach((p, pi) => { for (let d = 0; d < 6; d++) for (let s = 0; s < 3; s++) { const v = (r.vals || {})[cqVk(pi, d, s)], st = cqTS(p, v); if (!st) continue; n++; per[pi].n++; if (st === 'bad') { bad++; per[pi].bad++; day[d]++; dev.push({ pi, d, s, v: cqNum(v), p }); } else if (st === 'warn') warn++; } });
+  return { n, bad, warn, per, dev, day, exp: CQ_PAR.length * 18 };
+}
+function cqDevBox(r) {
+  const c = cqTCalc(r), d = hub().cqd || 0, L = c.dev.filter(x => x.d === d);
+  return L.length ? `<div class="cq-alert-b" style="display:block">⚠ ${cqDias[d]}: ${L.length} lectura(s) fuera de rango${L.map(x => `<div style="font-weight:500;margin-top:4px">• ${esc(x.p.n)} (${cqSlots[x.s]}): <b>${cqF1(x.v)}</b> · norma ${esc(x.p.r)} ${x.p.cava && r.state === 'borrador' ? `<button class="btn sm danger" data-act="cqemg" data-cava="${esc(x.p.n.indexOf('Túnel') === 0 ? CQ_CAVAS[2] : x.p.n.indexOf('Terminado') > 0 ? CQ_CAVAS[1] : CQ_CAVAS[0])}" data-temp="${x.v}">🚨 Emergencia</button>` : ''}</div>`).join('')}</div>` : '';
+}
+function cqTempEd(r) {
+  const lk = r.state !== 'borrador', dis = lk ? 'disabled' : '', c = cqTCalc(r), d = Math.min(5, hub().cqd || 0), v = hub().cqd === 6 ? 6 : d;
+  const tabs = `<div class="cq-tabs">${cqDias.map((n, i) => `<button class="${v === i ? 'on' : ''}" data-act="cqday" data-d="${i}">${n.slice(0, 3)} ${cqFd(cqAdd(r.desde, i)).slice(0, 5)}${c.day[i] ? `<i>${c.day[i]}</i>` : ''}</button>`).join('')}<button class="${v === 6 ? 'on' : ''}" data-act="cqday" data-d="6">Resumen semanal</button></div>`;
+  let body;
+  if (v === 6) {
+    const cell = (pi, dd) => { const p = CQ_PAR[pi]; return [0, 1, 2].map(s => (r.vals || {})[cqVk(pi, dd, s)]).map(x => x === undefined || x === '' ? '·' : cqF1(cqNum(x))).join(' | '); };
+    body = `<div class="tw"><table class="cq-res"><thead><tr><th>Variable / parámetro</th><th>Rango normativo</th>${cqDias.map(n => `<th>${n}<br><small>Ini | Int | Fin</small></th>`).join('')}<th>Observaciones / desviaciones</th></tr></thead><tbody>${CQ_PAR.map((p, pi) => `${pi === 0 || CQ_PAR[pi - 1].g !== p.g ? `<tr><th colspan="9" style="text-align:left">${CQ_G[p.g]}</th></tr>` : ''}<tr><td class="nm">${esc(p.n)}</td><td>${esc(p.r)}</td>${cqDias.map((_, dd) => { const bad = [0, 1, 2].some(s => cqTS(p, (r.vals || {})[cqVk(pi, dd, s)]) === 'bad'); return `<td class="${bad ? 'bad' : ''}">${cell(pi, dd)}</td>`; }).join('')}<td><input data-cqf="calt|${r.id}|op:${pi}" value="${esc((r.obsP || {})[pi] || '')}" ${dis}></td></tr>`).join('')}</tbody></table></div>
+    <div class="cq-sum"><div><b>${c.n}</b><span>Lecturas registradas de ${c.exp}</span></div><div><b>${c.bad}</b><span>Fuera de rango</span></div><div><b>${c.n ? cqPcs(c.n - c.bad, c.n) : '—'}</b><span>Dentro de norma</span></div><div><b>${c.bad ? 'Con desviaciones' : c.n ? 'OK' : '—'}</b><span>Estatus de la semana</span></div></div>
+    <div class="panel cq-f" style="grid-template-columns:1fr"><label>Observaciones y no conformidades semanales<textarea rows="4" data-cqf="calt|${r.id}|obs" ${dis}>${esc(r.obs || '')}</textarea></label></div>`;
+  } else {
+    body = `<div id="cqdev">${cqDevBox(r)}</div><div class="panel"><div class="cq-par h"><div>Parámetro</div><div>Rango normativo</div>${cqSlots.map(s => `<div style="text-align:center">${s}</div>`).join('')}</div>${CQ_PAR.map((p, pi) => `${pi === 0 || CQ_PAR[pi - 1].g !== p.g ? `<div class="cq-grp">${CQ_G[p.g]}</div>` : ''}<div class="cq-par"><div class="nm">${esc(p.n)}${p.cava ? ' ❄' : ''}</div><div class="rg">${esc(p.r)}</div>${[0, 1, 2].map(s => { const val = (r.vals || {})[cqVk(pi, v, s)]; return `<input inputmode="decimal" placeholder="${cqSlots[s].slice(0, 3)}." data-cqf="calt|${r.id}|v:${cqVk(pi, v, s)}" value="${esc(val == null ? '' : String(val).replace('.', ','))}" class="${cqTS(p, val)}" ${dis}>`; }).join('')}</div>`).join('')}</div>${v < 5 ? `<button class="btn" data-act="cqday" data-d="${v + 1}">Siguiente día →</button>` : `<button class="btn" data-act="cqday" data-d="6">Ver resumen semanal →</button>`}`;
+  }
+  return cqEdHead('temp', r, `<div class="panel"><div class="cq-f"><label>Semana que inicia el lunes<input type="date" data-cqf="calt|${r.id}|desde" value="${esc(r.desde)}" ${dis}></label><label>Semana<input disabled value="${cqFd(r.desde)} al ${cqFd(cqAdd(r.desde, 5))}"></label>${cqIn(r, 'planta', 'Planta / sede')}<label>Inspector responsable<input disabled value="${esc(r.elab ? r.elab.name : r.byName)}"></label></div></div>`) + tabs + body + cqSigBoxes('calt', r);
+}
+/* ---------- F-CAL-003 ---------- */
+function cqBCalc(r) {
+  let c = 0, nc = 0, na = 0, a = 0, m = 0, b = 0; const sec = CQ_BPM.map(s => ({ c: 0, nc: 0, na: 0 })), ncl = [];
+  CQ_BPM.forEach((s, si) => s[2].forEach(it => { const x = (r.items || {})[it[0]]; if (!x || !x.r) return; if (x.r === 'C') { c++; sec[si].c++; } else if (x.r === 'NA') { na++; sec[si].na++; } else { nc++; sec[si].nc++; if (x.cr === 'A') a++; else if (x.cr === 'M') m++; else b++; ncl.push({ it, x, si }); } }));
+  return { c, nc, na, a, m, b, sec, ncl, done: c + nc + na, pc: c + nc ? Math.round(c / (c + nc) * 100) : 0, st: nc ? 'NC' : c ? 'C' : '' };
+}
+function cqBItem(r, it) {
+  const x = (r.items || {})[it[0]] || {}, lk = r.state !== 'borrador', d = lk ? 'disabled' : '', seg = (lab, key, val) => `<button class="${val} ${x[key] === val ? 'on' : ''}" data-act="cqbpm" data-id="${r.id}" data-i="${it[0]}" data-key="${key}" data-val="${val}" ${d}>${lab}</button>`;
+  return `<div class="cq-it ${x.r === 'NC' ? 'nc' : x.r === 'C' ? 'c' : ''}" id="bi-${it[0].replace('.', '_')}"><div class="between" style="align-items:flex-start;flex-wrap:wrap"><div style="flex:1 1 260px"><b>${it[0]}</b> ${esc(it[1])}<div class="small">Área / personal evaluado: ${esc(it[2])}</div></div><div class="cq-seg" role="group">${seg('C', 'r', 'C')}${seg('NC', 'r', 'NC')}${seg('N/A', 'r', 'NA')}</div></div>${x.r === 'NC' ? `<div style="margin-top:8px"><span class="small">Criticidad: </span><span class="cq-seg">${seg('Baja', 'cr', 'B')}${seg('Media', 'cr', 'M')}${seg('Alta', 'cr', 'A')}</span>${x.cr ? '' : ' <span class="small" style="color:var(--danger)">Elige la criticidad</span>'}<textarea rows="2" placeholder="Hallazgo detectado y acción correctiva sugerida" data-cqf="calb|${r.id}|bh:${it[0]}" ${d}>${esc(x.h || '')}</textarea></div>` : ''}</div>`;
+}
+function cqBSum(r) { const c = cqBCalc(r); return `<div class="cq-sum"><div><b>${c.done}/${CQ_BI.length}</b><span>Criterios evaluados</span></div><div><b>${c.pc} %</b><span>Cumplimiento (C / C+NC)</span></div><div><b>${c.nc}</b><span>No conformidades (${c.a} alta · ${c.m} media · ${c.b} baja)</span></div><div><b>${c.st === 'NC' ? 'NC' : c.st === 'C' ? 'C' : '—'}</b><span>Estatus global</span></div></div>`; }
+function cqBpmEd(r) {
+  const dis = r.state !== 'borrador' ? 'disabled' : '';
+  return cqEdHead('bpm', r, `<div class="small" style="margin-bottom:8px">AUDITORÍA DE HIGIENE DEL PERSONAL, INFRAESTRUCTURA Y POES (G.O. 36.081 / LOPCYMAT)</div><div class="panel"><div class="cq-f">${cqIn(r, 'fecha', 'Fecha de inspección', 'date')}${cqIn(r, 'area', 'Área / sección')}<label>Inspector responsable<input disabled value="${esc(r.elab ? r.elab.name : r.byName)}"></label></div></div><div id="cqbsum">${cqBSum(r)}</div>`) + CQ_BPM.map(s => `<h3 style="margin:18px 0 8px;color:var(--accent)">${s[0]}</h3>${s[2].map(it => cqBItem(r, it)).join('')}`).join('') + `<div class="panel cq-f" style="grid-template-columns:1fr"><label>Observaciones generales / compromisos de acción correctiva<textarea rows="4" data-cqf="calb|${r.id}|obs" ${dis}>${esc(r.obs || '')}</textarea></label></div>` + cqSigBoxes('calb', r);
+}
+ACT.cqbpm = t => {
+  const r = cqFind('calb', t.dataset.id); if (!r || r.state !== 'borrador') return; const it = CQ_BI.find(x => x[0] === t.dataset.i); r.items = r.items || {}; const x = r.items[it[0]] = r.items[it[0]] || {};
+  const key = t.dataset.key, val = t.dataset.val; x[key] = x[key] === val ? '' : val; if (key === 'r' && x.r !== 'NC') { x.cr = ''; } r.upd = Date.now();
+  const e = document.getElementById('bi-' + it[0].replace('.', '_')); if (e) e.outerHTML = cqBItem(r, it); const s = document.getElementById('cqbsum'); if (s) s.innerHTML = cqBSum(r); cqSoon();
+};
+/* ---- campos que se guardan solos ---- */
+document.addEventListener('change', e => {
+  const t = e.target.closest && e.target.closest('[data-cqf]'); if (!t) return; const [c, id, key] = t.dataset.cqf.split('|'), r = c && cqFind(c, id); if (!r || r.state !== 'borrador') return;
+  let v = t.value; const sv = document.getElementById('cqsv');
+  if (key.startsWith('v:')) { const n = cqNum(v); r.vals = r.vals || {}; const k = key.slice(2); if (v.trim() === '') delete r.vals[k]; else if (n == null) { t.value = ''; return toast('Escribe solo números'); } else r.vals[k] = n; const [pi] = k.split('|'); t.className = cqTS(CQ_PAR[+pi], r.vals[k]); const dv = document.getElementById('cqdev'); if (dv) dv.innerHTML = cqDevBox(r); if (t.className === 'bad' && CQ_PAR[+pi].cava) toast('⚠ Fuera de rango en una cava: puedes activar la emergencia'); }
+  else if (key.startsWith('op:')) { r.obsP = r.obsP || {}; r.obsP[key.slice(3)] = v; }
+  else if (key.startsWith('r:')) { const [, i, f] = key.split(':'); r.rows[+i][f] = v; }
+  else if (key.startsWith('bulk:')) { const f = key.slice(5); r.rows.forEach(x => { if (!x[f]) x[f] = v; }); r.upd = Date.now(); save(); return render(); }
+  else if (key.startsWith('bh:')) { r.items = r.items || {}; (r.items[key.slice(3)] = r.items[key.slice(3)] || {}).h = v; }
+  else if (key === 'desde') { r.desde = cqMon(v || todayYmd()); r.upd = Date.now(); save(); return render(); }
+  else if (['tIni', 'tMid', 'tFin'].includes(key)) r[key] = v.replace(',', '.');
+  else r[key] = v;
+  r.upd = Date.now(); if (sv) sv.textContent = 'Guardando…'; cqSoon(); setTimeout(() => { const s = document.getElementById('cqsv'); if (s) s.textContent = 'Guardado ✓'; }, 900);
+});
+
+/* ============================ ALARMAS (historial dentro del módulo) ============================ */
+function cqAlmView() {
+  const L = S.calalm.slice().sort((a, b) => b.ts - a.ts), cl = L.filter(a => a.cierre && !a.cierre.err), t = cl.length ? Math.round(cl.reduce((s, a) => s + (a.cierre.ts - a.ts), 0) / cl.length / 60000) : 0;
+  return `<h2 style="margin:0 0 4px">Alarmas de cava</h2><p class="sub">Cada vez que alguien activa la emergencia, le suena la alarma al Supervisor de Infraestructura y al Gerente de Mantenimiento. Solo ellos la desactivan, después de ir a evaluar la cava.</p><div class="cq-sum"><div><b>${L.length}</b><span>Alarmas en total</span></div><div><b>${cqAct().length}</b><span>Activas ahora</span></div><div><b>${cl.length ? t + ' min' : '—'}</b><span>Duración promedio hasta desactivarla</span></div></div>${L.length ? L.map(cqAlmRow).join('') : '<div class="empty">Aún no se ha activado ninguna alarma.</div>'}`;
+}
+
+/* ============================ QUEJAS DE CLIENTES ============================ */
+const CQQS = { enviada: ['En Calidad', 'warn'], info: ['Calidad pide más datos', 'danger'], respondida: ['Respondida · falta avisar al cliente', 'ok'], cerrada: ['Cerrada · enviada al cliente', 'gray'] };
+const cqQP = s => `<span class="pill ${(CQQS[s] || [s, 'gray'])[1]}">${(CQQS[s] || [s])[0]}</span>`;
+const cqSz = n => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+const cqFiles = (L, lbl) => (L && L.length) ? `<div class="small" style="margin-top:6px"><b>${lbl}</b></div><div class="row" style="flex-wrap:wrap;gap:6px">${L.map(f => `<button class="btn sm" data-act="cqfile" data-k="${esc(f.id)}" data-n="${esc(f.name)}" data-m="${esc(f.mime || '')}">📎 ${esc(f.name.length > 28 ? f.name.slice(0, 26) + '…' : f.name)} <span class="muted">${cqSz(f.size || 0)}</span></button>`).join('')}</div>` : '';
+async function cqUpFiles(inp) {
+  const out = []; for (const f of [...((inp && inp.files) || [])]) {
+    const ext = ((f.name.match(/\.[A-Za-z0-9]{1,6}$/) || [''])[0]).toLowerCase(), id = 'calq-' + uid() + ext; let b = f;
+    if (/^image\//.test(f.type)) { try { b = await imgBlob(f); } catch (e) { b = f; } }
+    await idbPut(id, b); out.push({ id, name: f.name, size: b.size || f.size, mime: f.type || '' });
+  } return out;
+}
+function cqQuejas(side) {
+  const u = cur(), h = hub(), f = h.cqq || (side === 'cal' ? 'por' : 'env');
+  const TB = side === 'cal' ? [['por', 'Por responder', q => q.state === 'enviada'], ['esp', 'Esperando datos', q => q.state === 'info'], ['resp', 'Respondidas', q => q.state === 'respondida'], ['cerr', 'Cerradas', q => q.state === 'cerrada']] : [['env', 'En Calidad', q => ['enviada', 'info'].includes(q.state)], ['resp', 'Por enviar al cliente', q => q.state === 'respondida'], ['cerr', 'Cerradas', q => q.state === 'cerrada']];
+  const cur1 = TB.find(x => x[0] === f) || TB[0], L = S.calqj.filter(cur1[2]).sort((a, b) => b.ts - a.ts);
+  const card = q => `<div class="panel stack"><div class="between" style="flex-wrap:wrap"><div><b>${esc(q.cliente)}</b> <span class="small">· ${esc(q.no)}</span></div>${cqQP(q.state)}</div><div class="small">${esc(q.tipo)} · ${esc(q.canal || '')} · recibida ${fp(q.ts)} por ${esc(q.byName)}${q.seen ? ' · <b>Calidad la vio</b> ' + fp(q.seen.ts) : ''}</div><div>${esc((q.desc || '').slice(0, 220))}${(q.desc || '').length > 220 ? '…' : ''}</div>${cqFiles(q.files, 'Archivos de la queja')}<div class="row" style="flex-wrap:wrap;gap:6px"><button class="btn sm" data-act="cqqver" data-id="${q.id}">Ver detalle</button>${side === 'cal' && ['enviada', 'info'].includes(q.state) ? `<button class="btn sm primary" data-act="cqqresp" data-id="${q.id}">Responder</button><button class="btn sm" data-act="cqqinfo" data-id="${q.id}">Pedir más datos</button>` : ''}${side === 'ac' && q.state === 'info' ? `<button class="btn sm primary" data-act="cqqadd" data-id="${q.id}">Enviar los datos</button>` : ''}${q.resp ? `<button class="btn sm" data-act="cqqpdf" data-id="${q.id}">PDF de respuesta</button>` : ''}${side === 'ac' && q.state === 'respondida' ? `<button class="btn sm primary" data-act="cqqsend" data-id="${q.id}">Ya se la envié al cliente</button>` : ''}</div></div>`;
+  return `<div class="between" style="flex-wrap:wrap"><div><h2 style="margin:0">Quejas de clientes</h2><p class="sub" style="margin:4px 0 0">${side === 'cal' ? 'Atención al cliente te envía la queja; tú la respondes (con texto y archivos) y se la devuelves para que ella la haga llegar al cliente.' : 'Registra la queja del cliente (escrita o con un archivo) y se envía a Calidad e Higiene. Cuando respondan, descarga la respuesta y envíasela al cliente.'}</p></div><div class="row"><button class="btn" data-act="refresh">Actualizar</button>${side === 'ac' ? '<button class="btn primary" data-act="cqqnew">+ Nueva queja</button>' : ''}</div></div><div class="cq-tabs">${TB.map(x => `<button class="${x[0] === cur1[0] ? 'on' : ''}" data-act="cqqtab" data-t="${x[0]}">${x[1]}<i>${S.calqj.filter(x[2]).length}</i></button>`).join('')}</div>${L.length ? L.map(card).join('') : '<div class="empty">No hay quejas en esta bandeja.</div>'}`;
+}
+const cqQuejasAC = () => cqQuejas('ac');
+const cqACBadge = () => S.calqj.filter(q => q.state === 'respondida' || q.state === 'info').length;
+const cqQh = (q, a) => { (q.hist = q.hist || []).push({ a, by: dn(cur()), ts: Date.now() }); };
+Object.assign(ACT, {
+  cqqtab: t => { hub().cqq = t.dataset.t; render(); },
+  cqfile: async t => { toast('Abriendo archivo…'); const b = await idbGet(t.dataset.k); if (!b) return toast('No se pudo abrir el archivo'); const url = URL.createObjectURL(b), m = t.dataset.m || b.type || ''; if (/^image\/|pdf/.test(m)) window.open(url, '_blank'); else { const a = document.createElement('a'); a.href = url; a.download = t.dataset.n || 'archivo'; a.style.display = 'none'; document.body.appendChild(a); a.click(); a.remove(); } setTimeout(() => URL.revokeObjectURL(url), 60000); },
+  cqqnew: () => {
+    const cl = [...new Set(S.clientes.map(c => c.nombre).filter(Boolean))];
+    openModal(`<div class="modal wide"><form data-form="cqqnew"><div class="modal-h"><h2 style="margin:0">Nueva queja de cliente</h2><div class="small">Se envía a Calidad e Higiene (Sandra Chacón y su equipo).</div></div><div class="modal-b stack"><datalist id="cqcl">${cl.map(c => `<option value="${esc(c)}">`).join('')}</datalist>
+    <div class="cq-f"><label>Cliente<input name="cliente" list="cqcl" required></label><label>¿Cómo la recibiste?<select name="canal">${CQ_QCH.map(c => `<option>${c}</option>`).join('')}</select></label><label>Tipo de queja<select name="tipo">${CQ_QT.map(c => `<option>${c}</option>`).join('')}</select></label><label>Fecha del problema<input type="date" name="fecha" value="${todayYmd()}"></label><label>Producto<input name="prod"></label><label>Lote / N.º de ticket<input name="lote"></label></div>
+    <label>Lo que dice el cliente<textarea name="desc" rows="5" placeholder="Escribe la queja tal como la contó el cliente. Si tienes un archivo, adjúntalo abajo."></textarea></label>
+    <label>Archivos de la queja (foto, PDF, Word, captura de WhatsApp…)<input type="file" name="files" multiple></label></div><div class="modal-f"><button type="button" class="btn" data-act="close">Cancelar</button><button class="btn primary">Enviar a Calidad</button></div></form></div>`);
+  },
+  cqqver: t => {
+    const q = cqFind('calqj', t.dataset.id); if (!q) return; const u = cur();
+    if (esCal(u) && !q.seen) { q.seen = { by: dn(u), ts: Date.now() }; cqQh(q, 'Calidad vio la queja'); save(); }
+    const r = q.resp;
+    openModal(`<div class="modal wide"><div class="modal-h"><h2 style="margin:0">${esc(q.cliente)} <span class="small">· ${esc(q.no)}</span></h2>${cqQP(q.state)}</div><div class="modal-b stack"><div class="small">${esc(q.tipo)} · ${esc(q.canal || '')} · problema del ${cqFd(q.fecha)} · producto: ${esc(q.prod || '—')} · lote/ticket: ${esc(q.lote || '—')}<br>Recibida ${fp(q.ts)} por ${esc(q.byName)}</div><div class="panel" style="margin:0;white-space:pre-wrap">${esc(q.desc || '(sin texto: ver archivos)')}</div>${cqFiles(q.files, 'Archivos de la queja')}
+    ${(q.info || []).map(i => `<div class="panel" style="margin:0"><b>${esc(i.who)}</b> <span class="small">${fp(i.ts)}</span><div>${esc(i.t)}</div>${cqFiles(i.files, 'Archivos')}</div>`).join('')}
+    ${r ? `<div class="panel" style="margin:0;border-left:4px solid var(--ok)"><b>Respuesta de Calidad</b> <span class="small">${fp(r.ts)} · ${esc(r.firma.name)}</span>${r.causa ? `<div><b>Análisis / causa:</b> ${esc(r.causa)}</div>` : ''}${r.acc ? `<div><b>Acción correctiva:</b> ${esc(r.acc)}</div>` : ''}<div style="white-space:pre-wrap"><b>Respuesta al cliente:</b> ${esc(r.text)}</div>${cqFiles(r.files, 'Archivos de la respuesta')}</div>` : ''}
+    ${q.sent ? `<div class="small">✔ Enviada al cliente por ${esc(q.sent.by)} · ${fp(q.sent.ts)} · vía ${esc(q.sent.via)}${q.sent.nota ? ' · ' + esc(q.sent.nota) : ''}</div>` : ''}
+    <div class="small"><b>Historial</b>${(q.hist || []).map(h => `<div>${fp(h.ts)} · ${esc(h.a)} · ${esc(h.by)}</div>`).join('')}</div></div><div class="modal-f">${q.resp ? `<button class="btn" data-act="cqqpdf" data-id="${q.id}">PDF de respuesta</button>` : ''}<button class="btn" data-act="close">Cerrar</button></div></div>`);
+
+  },
+  cqqresp: t => {
+    const q = cqFind('calqj', t.dataset.id); if (!q || !esCal(cur())) return; if (!q.seen) { q.seen = { by: dn(cur()), ts: Date.now() }; cqQh(q, 'Calidad vio la queja'); save(); }
+    openModal(`<div class="modal wide"><form data-form="cqqresp" data-id="${q.id}"><div class="modal-h"><h2 style="margin:0">Responder · ${esc(q.cliente)} <span class="small">${esc(q.no)}</span></h2><div class="small">${esc(q.tipo)} — ${esc((q.desc || '').slice(0, 120))}</div></div><div class="modal-b stack">
+    <label>Análisis / causa encontrada<textarea name="causa" rows="2"></textarea></label><label>Acción correctiva tomada<textarea name="acc" rows="2"></textarea></label><label>Respuesta para el cliente (obligatoria)<textarea name="text" rows="5" required></textarea></label>
+    <label>Archivos de la respuesta (informe, carta, fotos…)<input type="file" name="files" multiple></label><div class="small">Al enviar se estampa tu firma como «Elaborado por» y la respuesta vuelve a Atención al cliente.</div></div><div class="modal-f"><button type="button" class="btn" data-act="close">Cancelar</button><button class="btn primary">Firmar y enviar a Atención al cliente</button></div></form></div>`);
+  },
+  cqqinfo: t => { const q = cqFind('calqj', t.dataset.id); if (!q) return; openModal(`<div class="modal"><form data-form="cqqinfo" data-id="${q.id}"><div class="modal-h"><h2 style="margin:0">Pedir más datos</h2></div><div class="modal-b stack"><label>¿Qué necesitas saber del cliente?<textarea name="t" rows="4" required placeholder="Ej.: lote exacto, fotos del empaque, hora de recepción…"></textarea></label></div><div class="modal-f"><button type="button" class="btn" data-act="close">Cancelar</button><button class="btn primary">Enviar a Atención al cliente</button></div></form></div>`); },
+  cqqadd: t => { const q = cqFind('calqj', t.dataset.id); if (!q) return; const last = (q.info || []).filter(i => i.kind === 'ask').pop(); openModal(`<div class="modal"><form data-form="cqqadd" data-id="${q.id}"><div class="modal-h"><h2 style="margin:0">Enviar los datos a Calidad</h2>${last ? `<div class="small">Calidad pidió: ${esc(last.t)}</div>` : ''}</div><div class="modal-b stack"><label>Datos del cliente<textarea name="t" rows="4" required></textarea></label><label>Archivos (opcional)<input type="file" name="files" multiple></label></div><div class="modal-f"><button type="button" class="btn" data-act="close">Cancelar</button><button class="btn primary">Enviar</button></div></form></div>`); },
+  cqqsend: t => { const q = cqFind('calqj', t.dataset.id); if (!q) return; openModal(`<div class="modal"><form data-form="cqqsend" data-id="${q.id}"><div class="modal-h"><h2 style="margin:0">Respuesta enviada al cliente</h2><div class="small">Descarga primero la respuesta (PDF y archivos) y envíasela a ${esc(q.cliente)}.</div></div><div class="modal-b stack"><div class="row" style="flex-wrap:wrap"><button type="button" class="btn sm" data-act="cqqpdf" data-id="${q.id}">PDF de respuesta</button></div>${cqFiles(q.resp && q.resp.files, 'Archivos de la respuesta')}<label>¿Cómo se la enviaste?<select name="via">${CQ_QCH.map(c => `<option>${c}</option>`).join('')}</select></label><label>Nota (opcional)<input name="nota"></label></div><div class="modal-f"><button type="button" class="btn" data-act="close">Cancelar</button><button class="btn primary">Marcar como enviada</button></div></form></div>`); },
+  cqqpdf: async t => { const q = cqFind('calqj', t.dataset.id); if (!q) return; toast('Generando PDF…'); try { await cqQuejaPdf(q); } catch (e) { console.error(e); toast('No se pudo generar el PDF'); } }
+});
+function render0() { /* los modales no requieren re-render; se guarda lo visto */ }
+const cqBusy = f => { const b = f.querySelector('button:not([type=button])'); if (b) { b.disabled = true; b.dataset.t0 = b.textContent; b.textContent = 'Enviando…'; } return () => { if (b) { b.disabled = false; b.textContent = b.dataset.t0; } }; };
+FORM.cqqnew = async f => {
+  const u = cur(), off = cqBusy(), desc = f.desc.value.trim(); if (!desc && !(f.files.files || []).length) { off(); return toast('Escribe la queja o adjunta un archivo'); }
+  let files; try { files = await cqUpFiles(f.files); } catch (e) { off(); return toast('No se pudo subir el archivo. Revisa tu conexión'); }
+  const now = Date.now(), d = new Date(), no = 'QC-' + String(d.getFullYear()).slice(2) + cqPad(d.getMonth() + 1) + cqPad(d.getDate()) + '-' + uid().slice(0, 4).toUpperCase();
+  S.calqj.push({ id: uid(), no, state: 'enviada', cliente: f.cliente.value.trim(), canal: f.canal.value, tipo: f.tipo.value, fecha: f.fecha.value, prod: f.prod.value.trim(), lote: f.lote.value.trim(), desc, files, by: u.id, byName: dn(u), ts: now, hist: [{ a: 'Queja registrada y enviada a Calidad', by: dn(u), ts: now }] });
+  save(); closeModal(); toast('Queja enviada a Calidad e Higiene'); hub().cqq = 'env'; render();
+};
+FORM.cqqresp = async f => {
+  const q = cqFind('calqj', f.dataset.id), u = cur(); if (!q || !esCal(u)) return; if (cqNeedFirma()) return;
+  const off = cqBusy(f); let files; try { files = await cqUpFiles(f.files); } catch (e) { off(); return toast('No se pudo subir el archivo'); }
+  const data = { causa: f.causa.value.trim(), acc: f.acc.value.trim(), text: f.text.value.trim(), files };
+  askPass('Firmar la respuesta como «Elaborado por»', () => { const s = cqSig(); if (!s) return; q.resp = { ...data, ts: Date.now(), firma: s }; q.state = 'respondida'; cqQh(q, 'Calidad respondió y firmó'); save(); toast('Respuesta enviada a Atención al cliente'); render(); });
+};
+FORM.cqqinfo = f => { const q = cqFind('calqj', f.dataset.id), u = cur(); if (!q) return; (q.info = q.info || []).push({ kind: 'ask', who: dn(u), t: f.t.value.trim(), ts: Date.now() }); q.state = 'info'; cqQh(q, 'Calidad pidió más datos'); save(); closeModal(); toast('Enviado a Atención al cliente'); render(); };
+FORM.cqqadd = async f => { const q = cqFind('calqj', f.dataset.id), u = cur(); if (!q) return; const off = cqBusy(f); let files; try { files = await cqUpFiles(f.files); } catch (e) { off(); return toast('No se pudo subir el archivo'); } (q.info = q.info || []).push({ kind: 'ans', who: dn(u), t: f.t.value.trim(), files, ts: Date.now() }); q.state = 'enviada'; cqQh(q, 'Atención al cliente envió los datos'); save(); closeModal(); toast('Datos enviados a Calidad'); render(); };
+FORM.cqqsend = f => { const q = cqFind('calqj', f.dataset.id), u = cur(); if (!q) return; q.sent = { by: dn(u), ts: Date.now(), via: f.via.value, nota: f.nota.value.trim() }; q.state = 'cerrada'; cqQh(q, 'Respuesta enviada al cliente (' + f.via.value + ')'); save(); closeModal(); toast('Queja cerrada'); render(); };
+
+/* ============================ PDF (formularios, quejas) ============================ */
+const cqU = s => String(s == null ? '' : s).replace(/≤/g, '<=').replace(/≥/g, '>=').replace(/[✍✔✓❄]/g, '');
+async function cqP(o) {
+  await loadLib(PDF_URL, 'jspdf'); const d = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: o.orient || 'p' });
+  const P = { d, o, W: d.internal.pageSize.getWidth(), H: d.internal.pageSize.getHeight(), m: 12, y: 0, pg: 1 }; cqPHead(P); return P;
+}
+function cqPHead(P) {
+  const { d, W, m, o } = P, y = m, rw = 50, cw = W - 2 * m - 34 - rw, cx = m + 34 + cw / 2;
+  d.setDrawColor(40); d.setLineWidth(.3); d.setTextColor(20); d.rect(m, y, W - 2 * m, 18); d.line(m + 34, y, m + 34, y + 18); d.line(W - m - rw, y, W - m - rw, y + 18);
+  try { d.addImage(LOGO, 'PNG', m + 2, y + 4.9, 30, 8.1); } catch (e) { }
+  d.setFont('helvetica', 'bold'); d.setFontSize(o.sub ? 10.5 : 12); const tl = d.splitTextToSize(o.title, cw - 4); d.text(tl, cx, y + (o.sub ? 6 : 9) - (tl.length > 1 ? 2.2 : 0), { align: 'center' });
+  if (o.sub) { d.setFont('helvetica', 'normal'); d.setFontSize(6.8); d.text(d.splitTextToSize(o.sub, cw - 4), cx, y + 14, { align: 'center' }); }
+  d.setFontSize(8); d.setFont('helvetica', 'bold'); d.text('CÓDIGO: ' + o.code, W - m - rw + 2, y + 5.5); d.setFont('helvetica', 'normal'); d.text('N.º de versión: ' + (o.ver || '—'), W - m - rw + 2, y + 10); d.text('Vigencia: ' + (o.vig || '—'), W - m - rw + 2, y + 14.5);
+  P.y = y + 22;
+}
+function cqNeed(P, h) { if (P.y + h > P.H - P.m - 6) { P.d.addPage(); P.pg++; cqPHead(P); return true; } return false; }
+function cqTxt(P, s, fs, bold, x) { const { d } = P; d.setFont('helvetica', bold ? 'bold' : 'normal'); d.setFontSize(fs || 9); d.setTextColor(20); const L = d.splitTextToSize(cqU(s), P.W - P.m - (x || P.m)), lh = (fs || 9) * .43; L.forEach(l => { cqNeed(P, lh + 1); d.text(l, x || P.m, P.y + lh); P.y += lh + .7; }); P.y += 1; }
+function cqTbl(P, cols, rows, o) {
+  o = o || {}; const { d } = P, fs = o.fs || 7.5, lh = fs * .42, tw = cols.reduce((a, c) => a + c.w, 0);
+  const head = () => { const hh = o.hh || 7; cqNeed(P, hh + 8); let x = P.m; d.setFont('helvetica', 'bold'); d.setFontSize(fs); d.setFillColor(232, 235, 240); d.setDrawColor(120); d.setLineWidth(.2); cols.forEach(c => { d.setFillColor(232, 235, 240); d.rect(x, P.y, c.w, hh, 'FD'); d.setTextColor(20); d.text(d.splitTextToSize(cqU(c.h), c.w - 1.6), x + c.w / 2, P.y + 3.2, { align: 'center' }); x += c.w; }); P.y += hh; };
+  head();
+  rows.forEach((r, ri) => {
+    if (r && r.sec) { cqNeed(P, 8) && head(); d.setFillColor(250, 226, 224); d.rect(P.m, P.y, tw, 6, 'FD'); d.setFont('helvetica', 'bold'); d.setFontSize(fs); d.setTextColor(120, 10, 5); d.text(cqU(r.sec), P.m + 1.5, P.y + 4.1); P.y += 6; return; }
+    d.setFont('helvetica', 'normal'); d.setFontSize(fs); const cells = cols.map((c, i) => d.splitTextToSize(cqU(r[i]), c.w - 1.8)), h = Math.max(5.2, Math.max(...cells.map(c => c.length)) * lh + 2.4);
+    if (cqNeed(P, h + 1)) head(); let x = P.m;
+    cols.forEach((c, i) => { const f = o.fill && o.fill(ri, i, r[i], r); if (f) { d.setFillColor(f[0], f[1], f[2]); d.rect(x, P.y, c.w, h, 'FD'); } else d.rect(x, P.y, c.w, h); d.setTextColor(f && f[3] ? f[3] : 20); d.setFont('helvetica', f && f[4] ? 'bold' : 'normal'); const al = c.a === 'c'; d.text(cells[i], al ? x + c.w / 2 : x + .9, P.y + 3.6, { align: al ? 'center' : 'left' }); x += c.w; });
+    P.y += h;
+  }); P.y += 2;
+}
+function cqPSig(P, elab, verif) {
+  cqNeed(P, 44); const { d, W, m } = P, cw = (W - 2 * m - 16) / 2; P.y += 4;
+  [['Elaborado por', elab], ['Verificado por', verif]].forEach(([lbl, s], i) => {
+    const x = m + i * (cw + 16), y = P.y; d.setFont('helvetica', 'bold'); d.setFontSize(9); d.setTextColor(20); d.text(lbl + ':', x, y + 3);
+    if (s && s.img) { try { d.addImage(s.img, 'PNG', x + 2, y + 5, 38, 14); } catch (e) { } }
+    d.setDrawColor(20); d.setLineWidth(.3); d.line(x, y + 21, x + cw, y + 21); d.setFont('helvetica', 'normal'); d.setFontSize(8.5);
+    if (s) { d.text(d.splitTextToSize(s.name + ' — ' + s.cargo, cw), x, y + 25); d.setFontSize(7.5); d.setTextColor(90); d.text('Firmado digitalmente el ' + fp(s.ts), x, y + 30.5); } else { d.setTextColor(120); d.text('(pendiente de firma)', x, y + 25); }
+  }); P.y += 34;
+}
+function cqPEnd(P, name) {
+  const { d } = P, n = d.getNumberOfPages(); for (let i = 1; i <= n; i++) { d.setPage(i); d.setFont('helvetica', 'normal'); d.setFontSize(7.5); d.setTextColor(110); d.text('GilApp · Control de Calidad · Ganadería Industrial Los Andes, C.A. · generado ' + fp(Date.now()), P.m, P.H - 6); d.text('Página ' + i + ' de ' + n, P.W - P.m, P.H - 6, { align: 'right' }); }
+  d.save(name);
+}
+async function cqFormPdf(coll, id) {
+  const r = cqFind(coll, id); if (!r) return; const k = Object.keys(CQ_FORMS).find(x => CQ_FORMS[x].coll === coll), F = CQ_FORMS[k];
+  const base = { title: F.n.toUpperCase(), code: F.code, ver: F.ver, vig: F.vig, orient: k === 'bpm' ? 'p' : 'l' };
+  if (k === 'bpm') base.sub = 'AUDITORÍA DE HIGIENE DEL PERSONAL, INFRAESTRUCTURA Y POES (G.O. 36.081 / LOPCYMAT)'; if (k === 'temp') base.sub = 'SEGUIMIENTO DIARIO DE LUNES A SÁBADO (TEMPERATURAS INICIO / INTERMEDIO / FINAL Y CLORO DE AGUA)';
+  const P = await cqP(base), { d } = P;
+  if (k === 'insp') {
+    const c = cqInspCalc(r), dw = (P.W - 2 * P.m - 45) / CQ_ND, info = () => { cqTxt(P, `Fecha de recepción: ${cqFd(r.fecha)}     Proveedor: ${r.prov || ''}     N.º de placa: ${r.placa || ''}     N.º de precinto: ${r.precinto || ''}`, 8.5, true); P.y -= 1; cqTxt(P, `Temperatura de producto inicial: ${r.tIni || ''}     mitad: ${r.tMid || ''}     final: ${r.tFin || ''}`, 8.5, true); };
+    const thead = () => { const hh = 31; cqNeed(P, hh + 8); let x = P.m; d.setFillColor(232, 235, 240); d.setDrawColor(120); d.setLineWidth(.2); d.setFont('helvetica', 'bold'); d.setFontSize(6.5); d.setTextColor(20);[['Mx', 8], ['Fecha de beneficio', 17], ['Lote', 20]].forEach(([l, w]) => { d.setFillColor(232, 235, 240); d.rect(x, P.y, w, hh, 'FD'); d.text(d.splitTextToSize(l, w - 1), x + w / 2, P.y + hh / 2, { align: 'center' }); x += w; }); CQ_DEF.forEach(df => { d.setFillColor(232, 235, 240); d.rect(x, P.y, dw, hh, 'FD'); d.text(df[1], x + dw / 2 + 1.1, P.y + hh - 1.5, { angle: 90 }); x += dw; }); P.y += hh; };
+    info(); thead(); const rh = 4;
+    (r.rows || []).forEach((x, i) => { if (cqNeed(P, rh + 14)) { info(); thead(); } let cx = P.m; d.setFont('helvetica', 'normal'); d.setFontSize(7); d.setDrawColor(120); d.rect(cx, P.y, 8, rh); d.text(String(i + 1), cx + 4, P.y + 2.9, { align: 'center' }); cx += 8; d.rect(cx, P.y, 17, rh); d.text(x.fb ? cqFd(x.fb) : '', cx + 8.5, P.y + 2.9, { align: 'center' }); cx += 17; d.rect(cx, P.y, 20, rh); d.text(String(x.lote || '').slice(0, 14), cx + 10, P.y + 2.9, { align: 'center' }); cx += 20; for (let j = 0; j < CQ_ND; j++) { if (x.d[j] === '1') { d.setFillColor(255, 214, 210); d.rect(cx, P.y, dw, rh, 'FD'); d.setTextColor(150, 10, 5); d.setFont('helvetica', 'bold'); d.text('1', cx + dw / 2, P.y + 2.9, { align: 'center' }); d.setFont('helvetica', 'normal'); } else d.rect(cx, P.y, dw, rh); cx += dw; } P.y += rh; });
+    cqNeed(P, 14); [['TOTAL', c.tot.map(String)], ['% (sobre ' + c.mx + ' canales)', c.pct.map(cqF1)]].forEach(([l, v]) => { d.setFillColor(232, 235, 240); d.setFont('helvetica', 'bold'); d.setFontSize(7); d.rect(P.m, P.y, 45, 5, 'FD'); d.setTextColor(20); d.text(l, P.m + 2, P.y + 3.5); let cx = P.m + 45; v.forEach(t => { d.setFillColor(232, 235, 240); d.rect(cx, P.y, dw, 5, 'FD'); d.setTextColor(20); d.text(t, cx + dw / 2, P.y + 3.5, { align: 'center' }); cx += dw; }); P.y += 5; });
+    P.y += 3; cqTxt(P, `Total de canales (Mx): ${c.mx}   ·   Canales con algún defecto: ${c.con} (${cqPcs(c.con, c.mx)})`, 8.5, true); if (r.obs) cqTxt(P, 'Observaciones: ' + r.obs, 8.5);
+  } else if (k === 'temp') {
+    cqTxt(P, `Semana del: ${cqFd(r.desde)} al ${cqFd(cqAdd(r.desde, 5))}     Planta / sede: ${r.planta || ''}     Inspector responsable: ${r.elab ? r.elab.name : r.byName}     Estatus: ${cqTCalc(r).bad ? 'CON DESVIACIONES' : 'OK'}`, 8.5, true);
+    const cols = [{ w: 46, h: 'Variable / parámetro' }, { w: 27, h: 'Rango normativo', a: 'c' }, ...cqDias.map(n => ({ w: 28, h: n.toUpperCase() + '\nIni | Int | Fin', a: 'c' })), { w: 30, h: 'Observaciones / desviaciones' }], rows = [];
+    CQ_PAR.forEach((p, pi) => { if (pi === 0 || CQ_PAR[pi - 1].g !== p.g) rows.push({ sec: CQ_G[p.g] }); rows.push([p.n, p.r, ...cqDias.map((_, dd) => [0, 1, 2].map(s => { const v = (r.vals || {})[cqVk(pi, dd, s)]; return v == null ? '·' : cqF1(cqNum(v)); }).join(' | ')), (r.obsP || {})[pi] || '']); });
+    const idx = []; CQ_PAR.forEach((p, pi) => { if (pi === 0 || CQ_PAR[pi - 1].g !== p.g) idx.push(-1); idx.push(pi); });
+    cqTbl(P, cols, rows, { fs: 7, hh: 9, fill: (ri, ci) => { const pi = idx[ri]; if (pi < 0 || ci < 2 || ci > 7) return null; const p = CQ_PAR[pi]; return [0, 1, 2].some(s => cqTS(p, (r.vals || {})[cqVk(pi, ci - 2, s)]) === 'bad') ? [255, 214, 210, 150, true] : null; } });
+    cqTxt(P, 'OBSERVACIONES Y NO CONFORMIDADES SEMANALES: ' + (r.obs || ''), 8.5);
+  } else {
+    cqTxt(P, `Fecha de inspección: ${cqFd(r.fecha)}     Área / sección: ${r.area || ''}     Inspector responsable: ${r.elab ? r.elab.name : r.byName}     Estatus global: ${cqBCalc(r).st === 'NC' ? 'NC' : cqBCalc(r).st === 'C' ? 'C' : '—'}`, 8.5, true);
+    const cols = [{ w: 9, h: 'Ítem', a: 'c' }, { w: 70, h: 'Criterio de evaluación / requisito normativo' }, { w: 30, h: 'Área / personal evaluado' }, { w: 8, h: 'C', a: 'c' }, { w: 8, h: 'NC', a: 'c' }, { w: 8, h: 'N/A', a: 'c' }, { w: 12, h: 'Crit. B/M/A', a: 'c' }, { w: 41, h: 'Hallazgo y acción correctiva sugerida' }], rows = [], meta = [];
+    CQ_BPM.forEach(s => { rows.push({ sec: s[0] }); s[2].forEach(it => { const x = (r.items || {})[it[0]] || {}; rows.push([it[0], it[1], it[2], x.r === 'C' ? 'X' : '', x.r === 'NC' ? 'X' : '', x.r === 'NA' ? 'X' : '', x.r === 'NC' ? { B: 'B', M: 'M', A: 'A' }[x.cr] || '' : '', x.h || '']); }); });
+    cqTbl(P, cols, rows, { fs: 7, fill: (ri, ci, v, row) => (ci === 4 && v === 'X') ? [255, 214, 210, 150, true] : (ci === 3 && v === 'X') ? [214, 240, 224, 6, true] : null });
+    const c = cqBCalc(r); cqTxt(P, `Cumplimiento: ${c.pc} %  ·  C: ${c.c}  NC: ${c.nc}  N/A: ${c.na}`, 8.5, true); cqTxt(P, 'OBSERVACIONES GENERALES / COMPROMISOS DE ACCIÓN CORRECTIVA: ' + (r.obs || ''), 8.5);
+  }
+  cqPSig(P, r.elab, r.verif); cqPEnd(P, F.code + '_' + (r.fecha || r.desde || 'registro') + '.pdf');
+}
+async function cqQuejaPdf(q) {
+  const P = await cqP({ title: 'RESPUESTA A QUEJA DE CLIENTE', code: q.no, ver: '01', vig: fdt(todayYmd()) }), r = q.resp || {};
+  cqTbl(P, [{ w: 45, h: 'Dato' }, { w: 141, h: 'Detalle' }], [['Cliente', q.cliente], ['Queja registrada', fp(q.ts) + ' por ' + q.byName + ' (' + q.canal + ')'], ['Tipo de queja', q.tipo], ['Fecha del problema', cqFd(q.fecha)], ['Producto', q.prod || '—'], ['Lote / N.º de ticket', q.lote || '—'], ['Archivos recibidos', (q.files || []).map(f => f.name).join(', ') || '—']], { fs: 8.5 });
+  cqTxt(P, 'DESCRIPCIÓN DE LA QUEJA', 9.5, true); cqTxt(P, q.desc || '(ver archivos adjuntos)', 9);
+  if (r.text) { if (r.causa) { cqTxt(P, 'ANÁLISIS / CAUSA', 9.5, true); cqTxt(P, r.causa, 9); } if (r.acc) { cqTxt(P, 'ACCIÓN CORRECTIVA', 9.5, true); cqTxt(P, r.acc, 9); } cqTxt(P, 'RESPUESTA AL CLIENTE', 9.5, true); cqTxt(P, r.text, 9); if ((r.files || []).length) cqTxt(P, 'Archivos de la respuesta: ' + r.files.map(f => f.name).join(', '), 8.5); } else cqTxt(P, 'Aún sin respuesta de Calidad e Higiene.', 9);
+  cqPSig(P, r.firma || null, q.verif || null); cqPEnd(P, 'Queja_' + q.no + '.pdf');
+}
+
+/* ============================ GENERAR REPORTE ============================ */
+const CQ_RD = { insp: 'Inspección de canal de res en recepción (F-PRO-003)', temp: 'Control semanal de temperaturas (F-CAL-004)', bpm: 'Evaluación BPM e infraestructura (F-CAL-003)' };
+const cqJoin = a => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1];
+const cqRk = (k, r) => k === 'insp' ? cqFd(r.fecha) + ' · ' + (r.prov || 'sin proveedor') : k === 'temp' ? 'Semana ' + cqFd(r.desde) + ' al ' + cqFd(cqAdd(r.desde, 5)) : cqFd(r.fecha) + ' · ' + (r.area || '');
+const cqRd = (k, r) => k === 'temp' ? r.desde : r.fecha;
+function cqRp() { const h = hub(); return h.cqrp = h.cqrp || { on: {}, ids: {}, from: '', to: '', umbral: 10, incl: { res: 1, graf: 1, tab: 1, obs: 1 }, title: 'Reporte de Control de Calidad e Higiene', notes: '', model: null, elab: null, verif: null, sid: '' }; }
+const cqInRange = (k, r, rp) => { const d = cqRd(k, r) || ''; return (!rp.from || d >= rp.from) && (!rp.to || d <= rp.to); };
+function cqRep() {
+  const rp = cqRp(); if (rp.model) return cqRepView(rp);
+  const u = cur(), pk = k => `<div><button class="cq-pk ${rp.on[k] ? 'on' : ''}" data-act="cqrptog" data-k="${k}" style="width:100%"><b>${rp.on[k] ? '☑' : '☐'} ${CQ_RD[k]}</b><span class="small">${S[CQ_FORMS[k].coll].length} registro(s) guardado(s)</span></button>${rp.on[k] ? `<div style="margin-top:6px"><div class="small">Elige cuáles registros alimentan el reporte:</div>${cqRecs(k).filter(r => cqInRange(k, r, rp)).map(r => `<label class="cq-chk"><input type="checkbox" data-act="cqrpid" data-k="${k}" data-id="${r.id}" ${rp.ids[k] && rp.ids[k][r.id] ? 'checked' : ''}> ${esc(cqRk(k, r))} ${cqStP(r.state)}</label>`).join('') || '<div class="small">No hay registros en ese rango de fechas.</div>'}</div>` : ''}</div>`;
+  const n = Object.keys(rp.on).filter(k => rp.on[k]).reduce((a, k) => a + Object.keys(rp.ids[k] || {}).filter(i => rp.ids[k][i]).length, 0);
+  return `<h2 style="margin:0">Generar reporte</h2><p class="sub">1) Elige los documentos y los registros · 2) decide qué incluir · 3) el sistema redacta los puntos importantes y arma las gráficas. Luego lo descargas en PDF o Excel.</p>
+  <div class="panel"><b>Rango de fechas</b><div class="cq-f" style="margin-top:6px"><label>Desde<input type="date" data-cqrp="from" value="${rp.from}"></label><label>Hasta<input type="date" data-cqrp="to" value="${rp.to}"></label></div><div class="row" style="flex-wrap:wrap;margin-top:8px"><button class="btn sm" data-act="cqrpq" data-q="sem">Esta semana</button><button class="btn sm" data-act="cqrpq" data-q="mes">Este mes</button><button class="btn sm" data-act="cqrpq" data-q="todo">Todo</button></div></div>
+  <h3>1. Documentos</h3><div class="cq-pick">${['insp', 'temp', 'bpm'].map(pk).join('')}</div>
+  <h3>2. Qué incluir</h3><div class="panel"><div class="row" style="flex-wrap:wrap;gap:14px">${[['res', 'Resumen explicado con palabras'], ['graf', 'Gráficas'], ['tab', 'Tablas de detalle'], ['obs', 'Observaciones y hallazgos']].map(([o, l]) => `<label class="cq-chk" style="margin:0"><input type="checkbox" data-act="cqrpopt" data-o="${o}" ${rp.incl[o] ? 'checked' : ''}> ${l}</label>`).join('')}</div><div class="cq-f" style="margin-top:10px"><label>Título del reporte<input data-cqrp="title" value="${esc(rp.title)}"></label><label>Umbral de atención por defecto (% de canales)<input type="number" min="1" max="100" data-cqrp="umbral" value="${rp.umbral}"></label></div><label style="margin-top:8px">Comentarios del inspector (se agregan al final)<textarea rows="3" data-cqrp="notes" style="width:100%">${esc(rp.notes)}</textarea></label></div>
+  <div class="row" style="flex-wrap:wrap"><button class="btn primary" data-act="cqrpgo" ${n ? '' : 'disabled'}>Generar reporte (${n} registro${n === 1 ? '' : 's'})</button></div>
+  ${S.calrep.length ? `<h3 style="margin-top:22px">Reportes guardados</h3>${S.calrep.slice().sort((a, b) => b.ts - a.ts).map(x => `<div class="panel cq-rec"><div class="cq-m"><b>${esc(x.title)}</b> ${x.verif ? '<span class="pill ok">Verificado</span>' : x.elab ? '<span class="pill warn">Firmado · por verificar</span>' : '<span class="pill gray">Sin firmar</span>'}<div class="small">${fp(x.ts)} · ${esc(x.byName)}</div></div><div class="cq-a"><button class="btn sm primary" data-act="cqrpopen" data-id="${x.id}">Abrir</button></div></div>`).join('')}` : ''}`;
+}
+document.addEventListener('change', e => { const t = e.target.closest && e.target.closest('[data-cqrp]'); if (!t) return; const rp = cqRp(), k = t.dataset.cqrp; rp[k] = k === 'umbral' ? Math.max(1, +t.value || 10) : t.value; if (k === 'from' || k === 'to') render(); });
+Object.assign(ACT, {
+  cqrptog: t => { const rp = cqRp(), k = t.dataset.k; rp.on[k] = !rp.on[k]; if (rp.on[k] && !rp.ids[k]) { rp.ids[k] = {}; cqRecs(k).filter(r => cqInRange(k, r, rp)).forEach(r => rp.ids[k][r.id] = true); } render(); },
+  cqrpid: t => { const rp = cqRp(), k = t.dataset.k; (rp.ids[k] = rp.ids[k] || {})[t.dataset.id] = t.checked; const b = document.querySelector('[data-act="cqrpgo"]'); if (b) { const n = Object.keys(rp.on).filter(x => rp.on[x]).reduce((a, x) => a + Object.keys(rp.ids[x] || {}).filter(i => rp.ids[x][i]).length, 0); b.disabled = !n; b.textContent = 'Generar reporte (' + n + ' registro' + (n === 1 ? '' : 's') + ')'; } },
+  cqrpopt: t => { cqRp().incl[t.dataset.o] = t.checked ? 1 : 0; },
+  cqrpq: t => { const rp = cqRp(), q = t.dataset.q, td = todayYmd(); if (q === 'sem') { rp.from = cqMon(td); rp.to = cqAdd(rp.from, 6); } else if (q === 'mes') { rp.from = td.slice(0, 8) + '01'; rp.to = td; } else rp.from = rp.to = ''; ['insp', 'temp', 'bpm'].forEach(k => { if (rp.on[k]) { rp.ids[k] = {}; cqRecs(k).filter(r => cqInRange(k, r, rp)).forEach(r => rp.ids[k][r.id] = true); } }); render(); },
+  cqrpgo: async t => { t.disabled = true; t.textContent = 'Armando el reporte…'; try { const rp = cqRp(); rp.model = await cqRepBuild(rp); rp.elab = null; rp.verif = null; rp.sid = ''; window.scrollTo(0, 0); render(); } catch (e) { console.error(e); toast('No se pudo armar el reporte: ' + (e.message || e)); render(); } },
+  cqrpback: () => { cqRp().model = null; render(); },
+  cqrpopen: async t => { const x = cqFind('calrep', t.dataset.id); if (!x) return; toast('Abriendo reporte…'); try { const rp = cqRp(); Object.assign(rp, JSON.parse(JSON.stringify(x.rp))); rp.model = await cqRepBuild(rp); rp.elab = x.elab || null; rp.verif = x.verif || null; rp.sid = x.id; render(); } catch (e) { console.error(e); toast('No se pudo abrir'); } },
+  cqrpsign: t => { const rp = cqRp(); if (cqNeedFirma()) return; askPass('Firmar el reporte como «Elaborado por»', () => { rp.elab = cqSig(); cqRpSave(rp); render(); }); },
+  cqrpver: () => { const rp = cqRp(); if (!rp.sid || !rp.elab || rp.elab.uid === cur().id || cqNeedFirma()) return; askPass('Firmar el reporte como «Verificado por»', () => { rp.verif = cqSig(); cqRpSave(rp); render(); toast('Reporte verificado'); }); },
+  cqrpsave: () => { cqRpSave(cqRp()); toast('Reporte guardado'); render(); },
+  cqrppdf: async () => { toast('Generando PDF…'); try { await cqRepPdf(cqRp()); } catch (e) { console.error(e); toast('No se pudo generar el PDF: ' + (e.message || e)); } },
+  cqrpxls: async () => { toast('Generando Excel…'); try { await cqRepXlsx(cqRp()); } catch (e) { console.error(e); toast('No se pudo generar el Excel: ' + (e.message || e)); } }
+});
+function cqRpSave(rp) {
+  const u = cur(), snap = { on: rp.on, ids: rp.ids, from: rp.from, to: rp.to, umbral: rp.umbral, incl: rp.incl, title: rp.title, notes: rp.notes }; let x = rp.sid && cqFind('calrep', rp.sid);
+  if (!x) { x = { id: uid(), by: u.id, byName: dn(u), ts: Date.now() }; S.calrep.push(x); rp.sid = x.id; }
+  x.title = rp.title; x.rp = JSON.parse(JSON.stringify(snap)); x.elab = rp.elab || null; x.verif = rp.verif || null; x.upd = Date.now(); save();
+}
+const CQ_DIM = {};
+async function cqChart(cfg, w, h) {
+  await loadLib(CHART_URL, 'Chart'); const c = document.createElement('canvas'); c.width = w || 900; c.height = h || 400;
+  cfg.options = Object.assign({ responsive: false, animation: false, devicePixelRatio: 1, plugins: {} }, cfg.options || {}); cfg.options.plugins = Object.assign({ legend: { labels: { font: { size: 12 } } } }, cfg.options.plugins);
+  cfg.plugins = [{ id: 'bg', beforeDraw: ch => { const x = ch.ctx; x.save(); x.globalCompositeOperation = 'destination-over'; x.fillStyle = '#fff'; x.fillRect(0, 0, ch.width, ch.height); x.restore(); } }];
+  const ch = new Chart(c, cfg), img = c.toDataURL('image/png'); ch.destroy(); CQ_DIM[img] = [c.width, c.height]; return img;
+}
+const CQ_COL = ['#b3120b', '#2563eb', '#e0a100', '#2e9e6b', '#7c3aed', '#0891b2', '#db2777', '#64748b'];
+function cqRepSel(rp) { const o = {}; ['insp', 'temp', 'bpm'].forEach(k => { o[k] = rp.on[k] ? cqRecs(k).filter(r => rp.ids[k] && rp.ids[k][r.id]).sort((a, b) => (cqRd(k, a) || '').localeCompare(cqRd(k, b) || '')) : []; }); return o; }
+async function cqRepBuild(rp) {
+  const sel = cqRepSel(rp), blocks = [], concl = [], all = [].concat(sel.insp, sel.temp, sel.bpm); if (!all.length) throw new Error('Elige al menos un registro');
+  if (sel.insp.length) blocks.push(await cqRInsp(sel.insp, rp, concl)); if (sel.temp.length) blocks.push(await cqRTemp(sel.temp, rp, concl)); if (sel.bpm.length) blocks.push(await cqRBpm(sel.bpm, rp, concl));
+  const ds = all.map(r => r.fecha || r.desde).filter(Boolean).sort(), pend = all.filter(r => r.state === 'borrador').length;
+  return { title: rp.title, period: cqFd(ds[0]) + ' al ' + cqFd(ds[ds.length - 1]), ts: Date.now(), blocks, concl, notes: rp.notes, pend, incl: rp.incl, n: all.length };
+}
+/* --- F-PRO-003 --- */
+async function cqRInsp(recs, rp, concl) {
+  const B = { h: 'Inspección de canal de res en recepción (F-PRO-003)', kpis: [], ps: [], bl: [], charts: [], tables: [] }, I = recs.map(r => ({ r, c: cqInspCalc(r) })), N = I.reduce((a, x) => a + x.c.mx, 0), con = I.reduce((a, x) => a + x.c.con, 0), tot = CQ_DEF.map((_, j) => I.reduce((a, x) => a + x.c.tot[j], 0)), um = rp.umbral;
+  const top = tot.map((t, j) => ({ t, j, p: cqPc(t, N) })).filter(x => x.t > 0).sort((a, b) => b.t - a.t), provs = [...new Set(recs.map(r => r.prov).filter(Boolean))];
+  B.kpis = [[recs.length, 'Recepciones'], [N, 'Canales inspeccionadas'], [cqPcs(con, N), 'Con algún defecto'], [top[0] ? top[0].p + ' %' : '0 %', top[0] ? CQ_DEF[top[0].j][1] : 'Defecto principal']];
+  B.ps.push(`Se analizaron ${recs.length} recepción(es) de canales de res (${cqJoin(I.map(x => cqFd(x.r.fecha)))}) del proveedor ${cqJoin(provs) || 'sin registrar'}, con un total de ${N} canales inspeccionados.`);
+  B.ps.push(`${con} canales (${cqPcs(con, N)}) presentaron al menos un defecto y ${N - con} (${cqPcs(N - con, N)}) llegaron sin observaciones.`);
+  if (top.length) B.ps.push('Los defectos más frecuentes fueron ' + cqJoin(top.slice(0, 3).map(x => `${CQ_DEF[x.j][0].toLowerCase()} (${x.t} canales, ${cqF1(x.p)} %)`)) + '.'); else B.ps.push('No se marcó ningún defecto en las canales inspeccionadas.');
+  const alto = top.filter(x => x.p >= um); B.ps.push(alto.length ? `Superan el umbral de atención del ${um} %: ${cqJoin(alto.map(x => CQ_DEF[x.j][0].toLowerCase() + ' (' + cqF1(x.p) + ' %)'))}. Requieren acción con el proveedor.` : `Ningún defecto supera el umbral de atención del ${um} %.`);
+  if (I.length > 1) { const a = I[0], b = I[I.length - 1], pa = cqPc(a.c.con, a.c.mx), pb = cqPc(b.c.con, b.c.mx), df = Math.round((pb - pa) * 10) / 10; B.ps.push(`Entre la recepción del ${cqFd(a.r.fecha)} y la del ${cqFd(b.r.fecha)}, la proporción de canales con defectos pasó de ${cqF1(pa)} % a ${cqF1(pb)} %: ${df < 0 ? 'mejoró ' + cqF1(-df) + ' puntos' : df > 0 ? 'empeoró ' + cqF1(df) + ' puntos' : 'sin cambios'}.`); }
+  I.forEach(x => { const m = x.c.tot.map((t, j) => [t, j]).sort((a, b) => b[0] - a[0])[0]; B.bl.push(`${cqFd(x.r.fecha)} · ${x.r.prov || 's/proveedor'}: ${x.c.mx} canales, ${x.c.con} con defecto (${cqPcs(x.c.con, x.c.mx)})${m && m[0] ? '; principal: ' + CQ_DEF[m[1]][1].toLowerCase() + ' (' + cqPcs(m[0], x.c.mx) + ')' : ''}${x.r.tIni !== '' && x.r.tIni != null ? '; temperatura de producto ' + cqF1(cqNum(x.r.tIni)) + ' / ' + cqF1(cqNum(x.r.tMid)) + ' / ' + cqF1(cqNum(x.r.tFin)) + ' °C' : ''}.`); });
+  const hot = I.filter(x => cqNum(x.r.tIni) > 7); if (hot.length) B.ps.push(`Atención: la temperatura inicial del producto superó 7 °C en ${cqJoin(hot.map(x => cqFd(x.r.fecha)))}.`);
+  const ds = top.length ? top.slice(0, 12).map(x => x.j) : [0, 1, 2, 3, 4, 5, 6, 7];
+  B.charts.push({ t: 'Porcentaje de defectos por recepción (sobre canales inspeccionadas)', img: await cqChart({ type: 'bar', data: { labels: ds.map(j => CQ_DEF[j][1]), datasets: I.map((x, i) => ({ label: cqFd(x.r.fecha), data: ds.map(j => cqPc(x.c.tot[j], x.c.mx)), backgroundColor: CQ_COL[i % 8] })) }, options: { scales: { y: { beginAtZero: true, title: { display: true, text: '% de canales' } }, x: { ticks: { font: { size: 10 } } } } } }, 980, 420) });
+  if (top.length) { let ac = 0; const T = top.slice(0, 10), ts = top.reduce((a, x) => a + x.t, 0); B.charts.push({ t: 'Pareto de defectos (conteo y acumulado)', img: await cqChart({ data: { labels: T.map(x => CQ_DEF[x.j][1]), datasets: [{ type: 'bar', label: 'Canales con el defecto', data: T.map(x => x.t), backgroundColor: '#b3120b', yAxisID: 'y' }, { type: 'line', label: '% acumulado', data: T.map(x => { ac += x.t; return cqPc(ac, ts); }), borderColor: '#1f2937', backgroundColor: '#1f2937', yAxisID: 'y1', tension: .2 }] }, options: { scales: { y: { beginAtZero: true }, y1: { position: 'right', min: 0, max: 100, grid: { drawOnChartArea: false } }, x: { ticks: { font: { size: 10 } } } } } }, 980, 400) }); }
+  if (I.some(x => x.r.tIni !== '' && x.r.tIni != null)) B.charts.push({ t: 'Temperatura del producto en la recepción (°C)', img: await cqChart({ type: 'bar', data: { labels: I.map(x => cqFd(x.r.fecha)), datasets: [['Inicial', 'tIni'], ['Mitad', 'tMid'], ['Final', 'tFin']].map(([l, k], i) => ({ label: l, data: I.map(x => cqNum(x.r[k])), backgroundColor: CQ_COL[i + 1] })) }, options: { scales: { y: { title: { display: true, text: '°C' } } } } }, 900, 340) });
+  const dn2 = CQ_DEF.map((d, j) => j).filter(j => tot[j] > 0 || I.length < 3).slice(0, 19);
+  B.tables.push({ t: 'Resumen: % de defectos por recepción', head: ['Criterio', ...I.map(x => cqFd(x.r.fecha)), 'Total %'], rows: dn2.map(j => [CQ_DEF[j][0], ...I.map(x => cqF1(cqPc(x.c.tot[j], x.c.mx))), cqF1(cqPc(tot[j], N))]) });
+  if (top[0]) concl.push(`Recepción de canales: ${cqPcs(con, N)} con algún defecto; el principal es ${CQ_DEF[top[0].j][0].toLowerCase()} (${cqF1(top[0].p)} %).`); if (alto.length) concl.push(`Hay ${alto.length} defecto(s) sobre el umbral de ${um} % en recepción: conviene reportarlo al proveedor.`);
+  return B;
+}
+/* --- F-CAL-004 --- */
+async function cqRTemp(recs, rp, concl) {
+  const B = { h: 'Control semanal de temperaturas y parámetros (F-CAL-004)', kpis: [], ps: [], bl: [], charts: [], tables: [] }, C = recs.map(r => ({ r, c: cqTCalc(r) })), n = C.reduce((a, x) => a + x.c.n, 0), bad = C.reduce((a, x) => a + x.c.bad, 0), ex = C.reduce((a, x) => a + x.c.exp, 0);
+  const per = CQ_PAR.map((p, i) => ({ p, i, n: C.reduce((a, x) => a + x.c.per[i].n, 0), bad: C.reduce((a, x) => a + x.c.per[i].bad, 0) })), worst = per.filter(x => x.bad).sort((a, b) => b.bad - a.bad);
+  B.kpis = [[recs.length, 'Semanas'], [n, 'Lecturas registradas'], [bad, 'Fuera de rango'], [n ? cqPcs(n - bad, n) : '—', 'Dentro de norma']];
+  B.ps.push(`Se revisaron ${recs.length} semana(s) (${cqJoin(C.map(x => cqFd(x.r.desde) + ' al ' + cqFd(cqAdd(x.r.desde, 5))))}). Se registraron ${n} lecturas de ${ex} posibles (completitud ${cqPcs(n, ex)}): ${n - bad} (${cqPcs(n - bad, n)}) dentro del rango normativo y ${bad} (${cqPcs(bad, n)}) fuera de rango.`);
+  if (worst.length) B.ps.push('Los parámetros con más desviaciones fueron ' + cqJoin(worst.slice(0, 3).map(x => `${x.p.n.toLowerCase()} (${x.bad} de ${x.n} lecturas)`)) + '.'); else if (n) B.ps.push('Todas las lecturas registradas estuvieron dentro del rango normativo.');
+  const cv = worst.filter(x => x.p.cava); if (cv.length) B.ps.push('Atención en cavas y cámaras: ' + cqJoin(cv.map(x => `${x.p.n} con ${x.bad} lectura(s) fuera de ${x.p.r}`)) + '.');
+  C.forEach(x => B.bl.push(`Semana del ${cqFd(x.r.desde)}: ${x.c.n} lecturas, ${x.c.bad} fuera de rango${x.r.obs ? '. Observación: ' + x.r.obs : ''}.`));
+  const t0 = C[0].r.desde, t1 = cqAdd(C[C.length - 1].r.desde, 6), al = S.calalm.filter(a => { const d = cqYmd(new Date(a.ts)); return d >= t0 && d <= t1 && !(a.cierre && a.cierre.err); });
+  if (al.length) { const cl = al.filter(a => a.cierre); B.ps.push(`En el período se activaron ${al.length} alarma(s) de cava (${cqJoin(al.map(a => a.cava.toLowerCase()))}); ${cl.length} ya fueron desactivadas${cl.length ? ', con un tiempo promedio de atención de ' + Math.round(cl.reduce((s, a) => s + (a.cierre.ts - a.ts), 0) / cl.length / 60000) + ' min' : ''}.`); concl.push(`Se activaron ${al.length} alarma(s) de cava en el período.`); }
+  const days = []; C.forEach(x => { for (let d = 0; d < 6; d++) days.push({ l: cqFd(cqAdd(x.r.desde, d)).slice(0, 5), r: x.r, d }); });
+  const dm = pi => days.map(y => { const v = [0, 1, 2].map(s => cqNum((y.r.vals || {})[cqVk(pi, y.d, s)])).filter(z => z != null); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length * 10) / 10 : null; });
+  if (n) { B.charts.push({ t: 'Temperatura promedio diaria de cavas y túnel (°C)', img: await cqChart({ type: 'line', data: { labels: days.map(x => x.l), datasets: [2, 3, 4].map((pi, i) => ({ label: CQ_PAR[pi].n + ' (norma ' + CQ_PAR[pi].r + ')', data: dm(pi), borderColor: CQ_COL[i], backgroundColor: CQ_COL[i], spanGaps: true, tension: .25 })) }, options: { scales: { y: { title: { display: true, text: '°C' } } } } }, 980, 400) });
+    const pp = per.filter(x => x.n); B.charts.push({ t: 'Cumplimiento del rango normativo por parámetro (%)', img: await cqChart({ type: 'bar', data: { labels: pp.map(x => x.p.n), datasets: [{ label: '% dentro de norma', data: pp.map(x => cqPc(x.n - x.bad, x.n)), backgroundColor: pp.map(x => x.bad ? '#e0a100' : '#2e9e6b') }] }, options: { indexAxis: 'y', scales: { x: { min: 0, max: 100 } }, plugins: { legend: { display: false } } } }, 980, 80 + pp.length * 34) });
+    B.charts.push({ t: 'Lecturas dentro y fuera de norma', img: await cqChart({ type: 'doughnut', data: { labels: ['Dentro de norma', 'Fuera de rango'], datasets: [{ data: [n - bad, bad], backgroundColor: ['#2e9e6b', '#b3120b'] }] } }, 420, 300) }); }
+  B.tables.push({ t: 'Cumplimiento por parámetro', head: ['Parámetro', 'Rango normativo', 'Lecturas', 'Fuera de rango', '% en norma'], rows: per.map(x => [x.p.n, x.p.r, x.n, x.bad, x.n ? cqF1(cqPc(x.n - x.bad, x.n)) : '—']) });
+  const dev = []; C.forEach(x => x.c.dev.forEach(y => dev.push([cqFd(cqAdd(x.r.desde, y.d)) + ' ' + cqDias[y.d].slice(0, 3), y.p.n, cqSlots[y.s], cqF1(y.v), y.p.r]))); if (dev.length) B.tables.push({ t: 'Lecturas fuera de rango' + (dev.length > 40 ? ' (primeras 40 de ' + dev.length + ')' : ''), head: ['Fecha', 'Parámetro', 'Momento', 'Valor', 'Norma'], rows: dev.slice(0, 40) });
+  concl.push(`Temperaturas: ${n ? cqPcs(n - bad, n) : '—'} de las lecturas dentro de norma${worst[0] ? '; el parámetro con más desviaciones es ' + worst[0].p.n.toLowerCase() : ''}.`);
+  return B;
+}
+/* --- F-CAL-003 --- */
+async function cqRBpm(recs, rp, concl) {
+  const B = { h: 'Evaluación BPM e infraestructura (F-CAL-003)', kpis: [], ps: [], bl: [], charts: [], tables: [] }, E = recs.map(r => ({ r, c: cqBCalc(r) })), sec = CQ_BPM.map((s, i) => ({ n: s[1], c: E.reduce((a, x) => a + x.c.sec[i].c, 0), nc: E.reduce((a, x) => a + x.c.sec[i].nc, 0), na: E.reduce((a, x) => a + x.c.sec[i].na, 0) }));
+  const C = sec.reduce((a, s) => a + s.c, 0), NC = sec.reduce((a, s) => a + s.nc, 0), A = E.reduce((a, x) => a + x.c.a, 0), M = E.reduce((a, x) => a + x.c.m, 0), Bj = E.reduce((a, x) => a + x.c.b, 0), pc = cqPc(C, C + NC);
+  B.kpis = [[recs.length, 'Evaluaciones'], [cqF1(pc) + ' %', 'Cumplimiento'], [NC, 'No conformidades'], [A, 'De criticidad alta']];
+  B.ps.push(`Se realizaron ${recs.length} evaluación(es) de BPM e infraestructura (${cqJoin(E.map(x => cqFd(x.r.fecha)))}). El cumplimiento global fue de ${cqF1(pc)} %: ${C} criterios conformes y ${NC} no conformes.`);
+  B.ps.push(NC ? `De las no conformidades, ${A} son de criticidad alta, ${M} media y ${Bj} baja.` : 'No se registraron no conformidades.');
+  const low = sec.filter(s => s.nc).sort((a, b) => cqPc(a.c, a.c + a.nc) - cqPc(b.c, b.c + b.nc)); if (low.length) B.ps.push('Secciones con menor cumplimiento: ' + cqJoin(low.slice(0, 3).map(s => `${s.n.toLowerCase()} (${cqF1(cqPc(s.c, s.c + s.nc))} %)`)) + '.');
+  if (E.length > 1) { const a = E[0].c.pc, b = E[E.length - 1].c.pc; B.ps.push(`El cumplimiento pasó de ${a} % a ${b} % entre la primera y la última evaluación (${b > a ? 'mejora' : b < a ? 'retroceso' : 'sin cambios'}).`); }
+  const ncs = []; E.forEach(x => x.c.ncl.forEach(y => ncs.push([cqFd(x.r.fecha), y.it[0] + ' ' + y.it[1], y.it[2], { A: 'Alta', M: 'Media', B: 'Baja' }[y.x.cr] || '—', y.x.h || '']))); ncs.sort((a, b) => ['Alta', 'Media', 'Baja', '—'].indexOf(a[3]) - ['Alta', 'Media', 'Baja', '—'].indexOf(b[3]));
+  if (rp.incl.obs) E.forEach(x => { if (x.r.obs) B.bl.push(`${cqFd(x.r.fecha)} · compromisos: ${x.r.obs}`); });
+  B.charts.push({ t: 'Criterios conformes y no conformes por sección', img: await cqChart({ type: 'bar', data: { labels: sec.map(s => s.n), datasets: [{ label: 'Conforme', data: sec.map(s => s.c), backgroundColor: '#2e9e6b' }, { label: 'No conforme', data: sec.map(s => s.nc), backgroundColor: '#b3120b' }, { label: 'No aplica', data: sec.map(s => s.na), backgroundColor: '#94a3b8' }] }, options: { scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true } } } }, 900, 380) });
+  if (NC) B.charts.push({ t: 'Criticidad de las no conformidades', img: await cqChart({ type: 'doughnut', data: { labels: ['Alta', 'Media', 'Baja'], datasets: [{ data: [A, M, Bj], backgroundColor: ['#b3120b', '#e0a100', '#2e9e6b'] }] } }, 420, 300) });
+  if (E.length > 1) B.charts.push({ t: '% de cumplimiento por evaluación', img: await cqChart({ type: 'line', data: { labels: E.map(x => cqFd(x.r.fecha)), datasets: [{ label: '% cumplimiento', data: E.map(x => x.c.pc), borderColor: '#b3120b', backgroundColor: '#b3120b', tension: .25 }] }, options: { scales: { y: { min: 0, max: 100 } } } }, 900, 320) });
+  if (ncs.length) B.tables.push({ t: 'No conformidades detectadas', head: ['Fecha', 'Criterio', 'Área', 'Criticidad', 'Hallazgo / acción'], rows: ncs });
+  concl.push(`BPM: cumplimiento de ${cqF1(pc)} % con ${NC} no conformidad(es)${A ? ', ' + A + ' de criticidad alta que requieren acción inmediata' : ''}.`);
+  return B;
+}
+/* --- vista previa y exportación --- */
+function cqRepSig(rp) { const b = (l, s) => `<div><b>${l}:</b> ${s ? esc(s.name) + ' — ' + esc(s.cargo) : ''}<br>${s ? `<img src="${s.img}" alt="Firma"><br><span style="font-size:11px;color:#667085">${fp(s.ts)}</span>` : '<span style="color:#98a2b3">(pendiente de firma)</span>'}</div>`; return `<div class="sg">${b('Elaborado por', rp.elab)}${b('Verificado por', rp.verif)}</div>`; }
+function cqRepBody(m, rp) {
+  return `<h1 style="margin:0;color:#b3120b">${esc(m.title)}</h1><div style="color:#667085;font-size:13px">Período: ${m.period} · ${m.n} registro(s) · generado ${fp(m.ts)}</div>${m.pend ? `<div class="small" style="color:#9a6700">Incluye ${m.pend} registro(s) aún en borrador.</div>` : ''}${m.blocks.map(b => `<h2>${esc(b.h)}</h2><div class="kpi">${b.kpis.map(k => `<div><b>${esc(String(k[0]))}</b><span>${esc(k[1])}</span></div>`).join('')}</div>${m.incl.res ? b.ps.map(p => `<p>${esc(p)}</p>`).join('') : ''}${m.incl.obs && b.bl.length ? `<h3>Detalle por registro</h3><ul>${b.bl.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${m.incl.graf ? b.charts.map(c => `<h3>${esc(c.t)}</h3><img src="${c.img}" alt="${esc(c.t)}">`).join('') : ''}${m.incl.tab ? b.tables.map(t => `<h3>${esc(t.t)}</h3><div class="tw2"><table><thead><tr>${t.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map(c => `<td>${esc(String(c))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`).join('') : ''}`).join('')}<h2>Puntos importantes y conclusiones</h2><ul>${m.concl.map(c => `<li>${esc(c)}</li>`).join('') || '<li>Sin hallazgos relevantes.</li>'}</ul>${m.notes ? `<h3>Comentarios del inspector</h3><p>${esc(m.notes)}</p>` : ''}${cqRepSig(rp)}`;
+}
+function cqRepView(rp) {
+  const u = cur(), can = rp.sid && rp.elab && !rp.verif && rp.elab.uid !== u.id;
+  return `<div class="between" style="flex-wrap:wrap"><button class="btn sm" data-act="cqrpback">← Cambiar selección</button><div class="row" style="flex-wrap:wrap"><button class="btn sm primary" data-act="cqrppdf">Descargar PDF</button><button class="btn sm" data-act="cqrpxls">Descargar Excel</button>${rp.elab ? '' : '<button class="btn sm primary" data-act="cqrpsign">✍ Firmar (Elaborado por)</button>'}${rp.sid ? '' : '<button class="btn sm" data-act="cqrpsave">Guardar en historial</button>'}${can ? '<button class="btn sm primary" data-act="cqrpver">✔ Verificar y firmar</button>' : ''}</div></div><div class="cq-paper">${cqRepBody(rp.model, rp)}</div>`;
+}
+async function cqRepPdf(rp) {
+  const m = rp.model, P = await cqP({ title: m.title.toUpperCase(), sub: 'Período: ' + m.period, code: 'REP-CAL', ver: '01', vig: fdt(todayYmd()) }), { d } = P, cw = P.W - 2 * P.m;
+  m.blocks.forEach(b => {
+    cqNeed(P, 30); d.setFillColor(179, 18, 11); d.rect(P.m, P.y, cw, 7, 'F');  d.setFont('helvetica', 'bold'); d.setFontSize(10.5); d.setTextColor(255); d.text(b.h, P.m + 2, P.y + 5); P.y += 10;
+    const kw = cw / b.kpis.length; cqNeed(P, 16); b.kpis.forEach((k, i) => { const x = P.m + i * kw; d.setDrawColor(200); d.rect(x + 1, P.y, kw - 2, 13); d.setTextColor(179, 18, 11); d.setFont('helvetica', 'bold'); d.setFontSize(12); d.text(String(k[0]), x + kw / 2, P.y + 6, { align: 'center' }); d.setTextColor(90); d.setFont('helvetica', 'normal'); d.setFontSize(6.8); d.text(d.splitTextToSize(k[1], kw - 4), x + kw / 2, P.y + 9.6, { align: 'center' }); }); P.y += 17;
+    if (m.incl.res) b.ps.forEach(p => cqTxt(P, p, 9));
+    if (m.incl.obs && b.bl.length) { cqTxt(P, 'Detalle por registro', 9.5, true); b.bl.forEach(x => cqTxt(P, '• ' + x, 8.5, false, P.m + 2)); }
+    if (m.incl.graf) b.charts.forEach(c => { const dm = CQ_DIM[c.img] || [900, 380], w = Math.min(cw, 170, dm[0] * .19), h = w * dm[1] / dm[0]; cqNeed(P, h + 10); cqTxt(P, c.t, 9, true); d.addImage(c.img, 'PNG', P.m + (cw - w) / 2, P.y, w, h); P.y += h + 3; });
+    if (m.incl.tab) b.tables.forEach(t => { cqTxt(P, t.t, 9, true); const n = t.head.length, f = n > 4 ? 52 : 48, rest = (cw - f) / (n - 1); cqTbl(P, t.head.map((h, i) => ({ w: i ? rest : f, h, a: i ? 'c' : 'l' })), t.rows, { fs: 7 }); });
+  });
+  cqNeed(P, 30); cqTxt(P, 'PUNTOS IMPORTANTES Y CONCLUSIONES', 10.5, true); (m.concl.length ? m.concl : ['Sin hallazgos relevantes.']).forEach(c => cqTxt(P, '• ' + c, 9, false, P.m + 2)); if (m.notes) { cqTxt(P, 'Comentarios del inspector', 9.5, true); cqTxt(P, m.notes, 9); }
+  cqPSig(P, rp.elab, rp.verif); cqPEnd(P, 'Reporte_Calidad_' + todayYmd() + '.pdf');
+}
+async function cqRepXlsx(rp) {
+  await loadLib(XLS_URL, 'ExcelJS'); const m = rp.model, wb = new ExcelJS.Workbook(), hd = { font: { bold: true, color: { argb: 'FFFFFFFF' } }, fill: { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFB3120B' } } };
+  const w0 = wb.addWorksheet('Resumen'); w0.columns = [{ width: 120 }]; w0.addRow([m.title]).font = { bold: true, size: 16, color: { argb: 'FFB3120B' } }; w0.addRow(['Período: ' + m.period + ' · generado ' + fp(m.ts)]); w0.addRow([]);
+  m.blocks.forEach(b => { const r = w0.addRow([b.h]); r.font = { bold: true, size: 13 }; b.kpis.forEach(k => w0.addRow([k[1] + ': ' + k[0]])); b.ps.forEach(p => { const x = w0.addRow([p]); x.alignment = { wrapText: true, vertical: 'top' }; }); b.bl.forEach(p => w0.addRow(['• ' + p]).alignment = { wrapText: true }); w0.addRow([]); });
+  w0.addRow(['PUNTOS IMPORTANTES Y CONCLUSIONES']).font = { bold: true, size: 13 }; m.concl.forEach(c => w0.addRow(['• ' + c]).alignment = { wrapText: true }); if (m.notes) w0.addRow(['Comentarios: ' + m.notes]); w0.addRow([]); w0.addRow(['Elaborado por: ' + (rp.elab ? rp.elab.name + ' — ' + rp.elab.cargo : '')]); w0.addRow(['Verificado por: ' + (rp.verif ? rp.verif.name + ' — ' + rp.verif.cargo : '')]);
+  m.blocks.forEach((b, i) => { const ws = wb.addWorksheet(['Inspección', 'Temperaturas', 'BPM'][['F-PRO', 'F-CAL-004', 'F-CAL-003'].findIndex(c => b.h.indexOf(c) >= 0)] || 'Datos ' + i); let row = 1;
+    b.tables.forEach(t => { ws.getCell(row, 1).value = t.t; ws.getCell(row, 1).font = { bold: true }; row++; t.head.forEach((h, c) => { const x = ws.getCell(row, c + 1); x.value = h; Object.assign(x, hd); }); row++; t.rows.forEach(r => { r.forEach((v, c) => { const x = ws.getCell(row, c + 1), n = typeof v === 'string' && /^-?\d+(,\d+)?$/.test(v) ? parseFloat(v.replace(',', '.')) : v; x.value = n; x.alignment = { wrapText: true, vertical: 'top' }; }); row++; }); row += 2; });
+    ws.columns.forEach((c, k) => c.width = k ? 18 : 46);
+    b.charts.forEach(c => { const id = wb.addImage({ base64: c.img, extension: 'png' }); ws.addImage(id, { tl: { col: 8, row: Math.max(0, b.charts.indexOf(c) * 22) }, ext: { width: 600, height: 280 } }); }); });
+  const buf = await wb.xlsx.writeBuffer(), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })); a.download = 'Reporte_Calidad_' + todayYmd() + '.xlsx'; document.body.appendChild(a); a.click(); a.remove();
+}
+
+/* ============================ CONEXIÓN CON EL RESTO DEL APLICATIVO ============================ */
+/* notificaciones: nuevas quejas, respuestas y cierre de alarmas */
+function cqNotif(u, o) {
+  if (esCal(u)) S.calqj.filter(q => q.state === 'enviada').forEach(q => o.push(['cq|' + q.id + '|' + (q.info || []).length, 'Nueva queja de cliente: ' + q.cliente, q.tipo + ' · ' + q.no]));
+  if (u.role === 'tk_crea') S.calqj.forEach(q => { if (q.state === 'respondida') o.push(['cr|' + q.id, 'Calidad respondió la queja de ' + q.cliente + ': envíasela al cliente', q.no]); if (q.state === 'info') o.push(['cr|' + q.id + '|i' + (q.info || []).length, 'Calidad pide más datos de la queja de ' + q.cliente, ((q.info || []).filter(i => i.kind === 'ask').pop() || {}).t || '']); });
+  if (cqIssuer(u)) S.calalm.filter(a => a.by === u.id && a.cierre && !a.cierre.err && Date.now() - a.cierre.ts < 864e5).forEach(a => o.push(['cx|' + a.id, 'Alarma de ' + a.cava + ' desactivada por ' + a.cierre.cargo, a.cierre.causa]));
+}
+Object.assign(NMOD, { cq: 'cal', cr: 'own', cx: 'cal' }); MODN.cal = 'Control de calidad';
+const _cqNB = nItemsBase; nItemsBase = function () { const o = _cqNB(), u = cur(); try { if (u) cqNotif(u, o); } catch (e) { } return o; };
+/* pintar widget / alarma después de cada render y tras cada recarga de datos */
+const _cqRender = render; render = function () { cqFlush(); _cqRender(); try { cqWidget(); cqAlarmSync(); } catch (e) { console.error(e); } };
+const _cqNS = notifyScan; notifyScan = function () { _cqNS(); try { cqWidget(); cqAlarmSync(); } catch (e) { } };
+const _cqLR = liveRefresh; liveRefresh = async function () {
+  if (CQ_PEND) return; await _cqLR();
+  try { const u = ui.user && cur(); if (u && ui.uview === 'cal' && esCal(u) && !$('#modal').innerHTML && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) { const h = hub(); if (!h.cqid && !h.cqrp_model_open && ['inicio', 'quej', 'alm'].includes(h.cq || 'inicio')) render(); } } catch (e) { }
+};
+const _cqLo = ACT.logout; ACT.logout = t => { cqSiren(false); CQ_NOTI.clear(); ['cqa', 'cqw'].forEach(i => { const e = document.getElementById(i); if (e) e.remove(); }); document.body.classList.remove('cq-alert', 'cq-bar'); _cqLo(t); };
+setTimeout(() => { try { if (ui.user) { cqWidget(); cqAlarmSync(); } } catch (e) { } }, 1500);
 
 </script>
 </body>
